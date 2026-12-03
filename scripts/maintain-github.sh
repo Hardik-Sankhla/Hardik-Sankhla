@@ -34,7 +34,14 @@ cd "$REPO"
 git pull --ff-only origin main >/dev/null 2>&1 || log "warn: main pull skipped"
 git fetch origin output:output >/dev/null 2>&1 || log "warn: output fetch skipped"
 
-# ---- 1. Sync profile README → root README ----
+# ---- 0b. Add cache-busting ?v=<today> to Pac-Man image URLs (forces browsers to re-fetch) ----
+# Remove any existing ?v= param, then append today's date. Applied to profile/README.md
+# (source of truth); sync step copies it to README.md next.
+log "step 0b: cache-busting Pac-Man image URLs (?v=$TODAY)"
+sed -i "s|pacman-contribution-graph\(-dark\)\?\.svg?v=[^\"' )]*|pacman-contribution-graph\1.svg|g" profile/README.md
+sed -i "s|pacman-contribution-graph\(-dark\)\?\.svg|pacman-contribution-graph\1.svg?v=$TODAY|g" profile/README.md
+
+# ---- 1. Sync profile README → root README (carries the ?v= param) ----
 log "step 1/3: syncing profile README"
 node "$REPO/scripts/sync-profile-readme.mjs" >> "$LOG" 2>&1 || { log "ERROR: sync-profile-readme.mjs failed"; exit 1; }
 
@@ -53,7 +60,7 @@ cd "$WT"
   --gameTheme github-dark --output pacman-contribution-graph-dark.svg >/dev/null
 cd "$REPO"
 
-# ---- 3. Commit + push main (README changes only when they differ) ----
+# ---- 3. Commit + push main (README changes + ?v= param only when they differ) ----
 log "step 3/3: committing main"
 git -C "$REPO" add -A
 if ! git -C "$REPO" diff --cached --quiet; then
