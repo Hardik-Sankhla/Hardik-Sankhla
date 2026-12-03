@@ -45,14 +45,19 @@ sed -i "s|pacman-contribution-graph\(-dark\)\?\.svg|pacman-contribution-graph\1.
 log "step 1/3: syncing profile README"
 node "$REPO/scripts/sync-profile-readme.mjs" >> "$LOG" 2>&1 || { log "ERROR: sync-profile-readme.mjs failed"; exit 1; }
 
-# ---- 2. Regenerate Pac-Man contribution graph (light + dark) from REAL GitHub data ----
-log "step 2/3: regenerating Pac-Man contribution graph from real GitHub data"
+# ---- 2. Regenerate Pac-Man contribution graph (light + dark) ----
+log "step 2/3: regenerating Pac-Man contribution graph"
 WT="$(mktemp -d)/pacman-wt"
 trap 'rm -rf "$WT"' EXIT
 git worktree add --detach --force "$WT" output >/dev/null 2>&1 \
   || git worktree add --detach "$WT" output >/dev/null
 cd "$WT"
-node "$REPO/scripts/contribution-graph.mjs" "$WT" >/dev/null
+"$REPO/scripts/pacman-graph/node_modules/.bin/pacman-contribution-graph" \
+  --game pacman --platform github --username Hardik-Sankhla \
+  --gameTheme github --output pacman-contribution-graph.svg >/dev/null
+"$REPO/scripts/pacman-graph/node_modules/.bin/pacman-contribution-graph" \
+  --game pacman --platform github --username Hardik-Sankhla \
+  --gameTheme github-dark --output pacman-contribution-graph-dark.svg >/dev/null
 cd "$REPO"
 
 # ---- 3. Commit + push main (README changes + ?v= param only when they differ) ----
