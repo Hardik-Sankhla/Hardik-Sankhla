@@ -8,3 +8,4 @@ dist/
 site/
 .vercel
 .env*.local
+scripts/pacman-graph/cron.log
