@@ -9,3 +9,4 @@ site/
 .vercel
 .env*.local
 scripts/pacman-graph/cron.log
+scripts/maintain-github/cron.log
