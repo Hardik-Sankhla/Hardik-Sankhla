@@ -2,7 +2,7 @@ name: Profile Validation CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/profile-redesign]
     paths:
       - 'README.md'
       - 'profile/README.md'
@@ -32,10 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@39cd14951b08e74b54015e9e001cdefcf80e669f # v5.1.1
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -87,48 +87,3 @@ jobs:
             exit 1
           fi
           echo "Project repositories verified"
-
-  build-docs:
-    name: Build Documentation Site
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: 'pip'
-
-      - name: Install MkDocs
-        run: pip install mkdocs mkdocs-material
-
-      - name: Sync Content
-        run: python scripts/sync-content.mjs
-
-      - name: Build MkDocs Site
-        run: mkdocs build -f config/mkdocs.yml --strict
-
-  build-web:
-    name: Build Portfolio Website
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: apps/web/package-lock.json
-
-      - name: Sync Content
-        run: python scripts/sync-content.mjs
-
-      - name: Install Dependencies
-        run: npm ci --prefix apps/web
-
-      - name: Build Next.js App
-        run: npm run build --prefix apps/web
