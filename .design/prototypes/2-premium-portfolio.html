@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype 2: Premium AI Portfolio</title>
+<style>
+:root {
+  --bg: #0a0f1a;
+  --bg-elevated: #111827;
+  --bg-card: #1a1f2e;
+  --fg: #f1f5f9;
+  --fg-muted: #94a3b8;
+  --accent: #06b6d4;
+  --accent-glow: rgba(6, 182, 212, 0.4);
+  --accent-dim: #0891b2;
+  --amber: #fbbf24;
+  --amber-dim: #f59e0b;
+  --border: #2d3748;
+  --border-bright: #3d4a5c;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --bg-elevated: #ffffff;
+    --bg-card: #f1f5f9;
+    --fg: #0f172a;
+    --fg-muted: #64748b;
+    --accent: #0891b2;
+    --accent-glow: rgba(6, 182, 212, 0.3);
+    --accent-dim: #0e7490;
+    --amber: #b45309;
+    --amber-dim: #d97706;
+    --border: #e2e8f0;
+    --border-bright: #cbd5e1;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px var(--accent-glow); } 50% { box-shadow: 0 0 40px var(--accent-glow); } }
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { 50% { border-color: transparent } }
+body { font-family: var(--font-body); background: var(--bg); color: var(--fg); line-height: 1.7; min-height: 100vh; }
+.background { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.grid-pattern { position: absolute; inset: 0; background-image:
+  linear-gradient(var(--border) 1px, transparent 1px),
+  linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px; opacity: 0.15; animation: grid-drift 20s linear infinite; }
+@keyframes grid-drift { 0% { transform: translate(0,0); } 100% { transform: translate(60px,60px); } }
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; animation: float 6s ease-in-out infinite; }
+.orb-1 { top: 10%; left: 10%; width: 300px; height: 300px; background: var(--accent); animation-delay: 0s; }
+.orb-2 { bottom: 15%; right: 10%; width: 250px; height: 250px; background: var(--amber); animation-delay: -3s; }
+.container { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
+.hero { text-align: center; margin-bottom: 3rem; padding: 2rem 0; }
+.hero-name { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-title { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--fg-muted); font-weight: 400; margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero-badges { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.badge-pill { padding: 0.5rem 1.25rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; border: 1px solid var(--border); background: var(--bg-card); color: var(--fg); transition: all 0.2s; }
+.badge-pill:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px var(--accent-glow); }
+.badge-pill.primary { border-color: var(--accent); background: rgba(6,182,212,0.1); color: var(--accent); }
+.section { margin-bottom: 3rem; }
+.section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.section-number { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--accent); opacity: 0.5; }
+.section-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+.section-divider { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), var(--accent), transparent); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: all 0.3s; position: relative; overflow: hidden; }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--amber)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.card:hover { border-color: var(--border-bright); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+.card:hover::before { transform: scaleX(1); }
+.card-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-dim)); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--bg); }
+.card-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.card-desc { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.tag { padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.7rem; font-weight: 500; font-family: var(--font-mono); border: 1px solid var(--border); background: var(--bg); color: var(--fg-muted); }
+.tag.ai { border-color: #a371f7; background: rgba(163,113,247,0.1); color: #c4b5fd; }
+.tag.backend { border-color: var(--accent); background: rgba(6,182,212,0.1); color: #67e8f9; }
+.tag.data { border-color: var(--amber); background: rgba(251,191,36,0.1); color: #fde047; }
+.tag.infra { border-color: #22c55e; background: rgba(34,197,94,0.1); color: #86efac; }
+.card-link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: gap 0.2s; }
+.card-link:hover { gap: 0.6rem; }
+.focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.focus-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; text-align: center; transition: all 0.3s; }
+.focus-item:hover { border-color: var(--accent); background: rgba(6,182,212,0.05); }
+.focus-icon { width: 48px; height: 48px; margin: 0 auto 0.75rem; color: var(--accent); opacity: 0.8; }
+.focus-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+.focus-desc { font-size: 0.8rem; color: var(--fg-muted); }
+.tech-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.tech-category { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+.tech-category-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tech-tag { padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; font-family: var(--font-mono); font-weight: 500; border: 1px solid var(--border); background: var(--bg); color: var(--fg); transition: all 0.2s; }
+.tech-tag:hover { border-color: var(--accent); color: var(--accent); }
+.experience-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; border-left: 3px solid var(--accent); }
+.experience-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
+.experience-role { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+.experience-company { color: var(--accent); font-weight: 500; }
+.experience-period { color: var(--fg-muted); font-size: 0.85rem; font-family: var(--font-mono); white-space: nowrap; }
+.experience-details { color: var(--fg-muted); font-size: 0.875rem; line-height: 1.6; }
+.experience-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.footer { text-align: center; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; }
+.footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.footer-links a { color: var(--fg-muted); text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 6px; transition: all 0.2s; }
+.footer-links a:hover { color: var(--accent); border-color: var(--accent); background: rgba(6,182,212,0.1); }
+.quote { font-family: var(--font-display); font-size: 1rem; color: var(--fg-muted); font-style: italic; opacity: 0.8; }
+@media (max-width: 600px) {
+  .container { padding: 2rem 1rem; }
+  .hero { padding: 1rem 0; }
+  .card-grid { grid-template-columns: 1fr; }
+  .tech-categories { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="background">
+<div class="grid-pattern"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+</div>
+<div class="container">
+<header class="hero">
+<h1 class="hero-name">Hardik Sankhla</h1>
+<p class="hero-title">AI Systems Engineer · LLM Engineering · Agentic AI · Backend Infrastructure</p>
+<div class="hero-badges">
+<span class="badge-pill primary">Jodhpur, India</span>
+<span class="badge-pill">UTC+5:30</span>
+<span class="badge-pill">Open to Opportunities</span>
+</div>
+<div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+<a class="badge-pill" href="https://hardik-sankhla.vercel.app" target="_blank" style="text-decoration:none;">Portfolio</a>
+<a class="badge-pill" href="https://github.com/Hardik-Sankhla" target="_blank" style="text-decoration:none;">GitHub</a>
+<a class="badge-pill" href="https://linkedin.com/in/hardik-sankhla" target="_blank" style="text-decoration:none;">LinkedIn</a>
+<a class="badge-pill" href="mailto:datascientist.hardiksankhla@gmail.com" style="text-decoration:none;">Email</a>
+</div>
+</header>
+
+<section class="section">
+<div class="section-header">
+<span class="section-number">01</span>
+<h2 class="section-title">Current Engineering Focus</h2>
+<div class="section-divider"></div>
+</div>
+<div class="focus-grid">
+<div class="focus-item">
+<svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+<div class="focus-title">LLM Systems & RAG</div>
+<div class="focus-desc">Retrieval-augmented generation, evaluation frameworks, production deployment</div>
+</div>
+<div class="focus-item">
+<svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+<div class="focus-title">Agentic AI</div>
+<div class="focus-desc">Multi-agent orchestration, LangGraph, AutoGen, tool integration patterns</div>
+</div>
+<div class="focus-item">
+<svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+<div class="focus-title">Backend Engineering</div>
+<div class="focus-desc">FastAPI, PostgreSQL, Redis, async patterns, API design</div>
+</div>
+<div class="focus-item">
+<svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+<div class="focus-title">AI Infrastructure</div>
+<div class="focus-desc">Observability (OTel), container orchestration, CI/CD, cost optimization</div>
+</div>
+<div class="focus-item">
+<svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+<div class="focus-title">Production ML</div>
+<div class="focus-desc">MLOps pipelines, model monitoring, automated retraining, A/B testing</div>
+</div>
+<div class="focus-item">
+<svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+<div class="focus-title">Research Engineering</div>
+<div class="focus-desc">System design, reproducibility, benchmarking, technical writing</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-header">
+<span class="section-number">02</span>
+<h2 class="section-title">Featured Engineering Projects</h2>
+<div class="section-divider"></div>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<h3 class="card-title">AI-Powered Chatbot</h3>
+<p class="card-desc">Context-aware support assistant with retrieval, memory, and safety guardrails. Production-ready RAG pipeline with automated evaluation framework.</p>
+<div class="card-tags"><span class="tag ai">LangChain</span><span class="tag ai">OpenAI</span><span class="tag backend">FastAPI</span><span class="tag data">PostgreSQL</span></div>
+<a class="card-link" href="#">github.com/Hardik-Sankhla/ai-powered-chatbot →</a>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+<h3 class="card-title">LLM Evaluation & Observability Pipeline</h3>
+<p class="card-desc">Telemetry framework for LLM releases. OpenTelemetry integration, automated regression detection, cost/latency tracking, custom metrics.</p>
+<div class="card-tags"><span class="tag backend">FastAPI</span><span class="tag infra">OpenTelemetry</span><span class="tag data">PostgreSQL</span><span class="tag ai">LangGraph</span></div>
+<a class="card-link" href="#">github.com/Hardik-Sankhla/llm-eval-observability →</a>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<h3 class="card-title">Predictive Maintenance MLOps System</h3>
+<p class="card-desc">End-to-end MLOps pipeline with automated retraining, drift detection, Airflow orchestration. XGBoost model serving with Docker.</p>
+<div class="card-tags"><span class="tag data">XGBoost</span><span class="tag infra">Airflow</span><span class="tag infra">Docker</span><span class="tag backend">FastAPI</span></div>
+<a class="card-link" href="#">github.com/Hardik-Sankhla/predictive-maintenance-mlops →</a>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+<h3 class="card-title">ML Recommendation API Platform</h3>
+<p class="card-desc">Low-latency personalized recommendation service. Redis caching, FastAPI async endpoints, A/B testing infrastructure, real-time inference.</p>
+<div class="card-tags"><span class="tag data">scikit-learn</span><span class="tag infra">Redis</span><span class="tag backend">FastAPI</span><span class="tag data">Pandas</span></div>
+<a class="card-link" href="#">github.com/Hardik-Sankhla/ml-recommendation-api →</a>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+<h3 class="card-title">Computer Vision System</h3>
+<p class="card-desc">Real-time quality inspection pipeline with YOLOv8 and OpenCV. TensorFlow deployment, edge optimization, monitoring dashboard.</p>
+<div class="card-tags"><span class="tag ai">YOLOv8</span><span class="tag ai">TensorFlow</span><span class="tag ai">OpenCV</span><span class="tag data">NumPy</span></div>
+<a class="card-link" href="#">github.com/Hardik-Sankhla/computer-vision-system →</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-header">
+<span class="section-number">03</span>
+<h2 class="section-title">Technical Ecosystem</h2>
+<div class="section-divider"></div>
+</div>
+<div class="tech-categories">
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Languages & Core</div>
+<div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Bash</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Backend Engineering</div>
+<div class="tech-tags"><span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span><span class="tech-tag">RabbitMQ</span><span class="tech-tag">Celery</span><span class="tech-tag">Nginx</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AI / LLM Engineering</div>
+<div class="tech-tags"><span class="tech-tag">LangChain</span><span class="tech-tag">LangGraph</span><span class="tech-tag">AutoGen</span><span class="tech-tag">CrewAI</span><span class="tech-tag">Ollama</span><span class="tech-tag">ChromaDB</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Machine Learning</div>
+<div class="tech-tags"><span class="tech-tag">PyTorch</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">XGBoost</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><cylinder cx="12" cy="12" r="4" h="8"/></svg>Databases</div>
+<div class="tech-tags"><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span><span class="tech-tag">ChromaDB</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>Infrastructure</div>
+<div class="tech-tags"><span class="tech-tag">AWS</span><span class="tech-tag">Docker</span><span class="tech-tag">Linux</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Terraform</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Observability</div>
+<div class="tech-tags"><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Grafana</span><span class="tech-tag">Loki</span><span class="tech-tag">Prometheus</span><span class="tech-tag">MLflow</span></div>
+</div>
+<div class="tech-category">
+<div class="tech-category-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><cloud cx="12" cy="12" w="16" h="10"/></svg>Cloud & Platform</div>
+<div class="tech-tags"><span class="tech-tag">AWS</span><span class="tech-tag">Vercel</span><span class="tech-tag">GitHub Pages</span></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-header">
+<span class="section-number">04</span>
+<h2 class="section-title">Engineering Journey</h2>
+<div class="section-divider"></div>
+</div>
+<div class="experience-item">
+<div class="experience-header">
+<div>
+<div class="experience-role">AI Engineer</div>
+<div class="experience-company">Gyan Netra (Gyannetra Pvt Ltd)</div>
+</div>
+<span class="experience-period">Sep 2025 – Feb 2026 · Paid Internship</span>
+</div>
+<div class="experience-details">Building LLM applications, agentic workflows, and backend infrastructure. Stack: FastAPI, PostgreSQL, Redis, RabbitMQ, Celery, OpenTelemetry, Docker, AWS.</div>
+<div class="experience-tags"><span class="tag backend">FastAPI</span><span class="tag data">PostgreSQL</span><span class="tag infra">Redis</span><span class="tag infra">RabbitMQ</span><span class="tag infra">OpenTelemetry</span><span class="tag infra">Docker</span></div>
+</div>
+
+<div class="experience-item">
+<div class="experience-header">
+<div>
+<div class="experience-role">AI Intern (Phased)</div>
+<div class="experience-company">Gyan Netra (Gyannetra Pvt Ltd)</div>
+</div>
+<span class="experience-period">Nov 2024 – Aug 2025</span>
+</div>
+<div class="experience-details">Phase 1 (Nov 2024–Apr 2025, Unpaid): Self-driven FastAPI backend development, CRUD APIs, database design. Phase 2 (May–Aug 2025, Paid): Production debugging, AI-assisted development, observability (LGTM), Redis/RabbitMQ/Celery integration.</div>
+<div class="experience-tags"><span class="tag backend">FastAPI</span><span class="tag data">PostgreSQL</span><span class="tag infra">Redis</span><span class="tag infra">RabbitMQ</span><span class="tag infra">Celery</span><span class="tag infra">Grafana</span><span class="tag infra">Loki</span></div>
+</div>
+
+<div class="experience-item">
+<div class="experience-header">
+<div>
+<div class="experience-role">Training / Coursework</div>
+<div class="experience-company">School of AI</div>
+</div>
+<span class="experience-period">Apr – Sep 2025 · Unpaid</span>
+</div>
+<div class="experience-details">Agentic AI patterns: AutoGen, LangGraph, CrewAI, AutoGPT. Multi-agent orchestration, RAG pipelines, evaluation frameworks.</div>
+<div class="experience-tags"><span class="tag ai">AutoGen</span><span class="tag ai">LangGraph</span><span class="tag ai">CrewAI</span><span class="tag ai">RAG</span></div>
+</div>
+
+<div class="experience-item">
+<div class="experience-header">
+<div>
+<div class="experience-role">AWS Cloud Computing Intern</div>
+<div class="experience-company">LinuxWorld Informatics</div>
+</div>
+<span class="experience-period">Jul – Sep 2023 · Paid Training</span>
+</div>
+<div class="experience-details">Infrastructure: EC2, EBS, S3, EFS, snapshots, IAM, VPC. AI Services: Rekognition, Comprehend, Transcribe, Translate, Forecast.</div>
+<div class="experience-tags"><span class="tech-tag">AWS</span><span class="tech-tag">EC2</span><span class="tech-tag">S3</span><span class="tech-tag">IAM</span><span class="tech-tag">VPC</span></div>
+</div>
+
+<div class="experience-item">
+<div class="experience-header">
+<div>
+<div class="experience-role">Frontend Developer Intern</div>
+<div class="experience-company">SEED Infotech Ltd</div>
+</div>
+<span class="experience-period">May – Jun 2023 · Paid Training</span>
+</div>
+<div class="experience-details">Responsive UIs: HTML, CSS, Bootstrap, JavaScript. User engagement optimization.</div>
+<div class="experience-tags"><span class="tech-tag">HTML/CSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Bootstrap</span></div>
+</div>
+
+<div class="experience-item">
+<div class="experience-header">
+<div>
+<div class="experience-role">B.Tech CSE (Data Science)</div>
+<div class="experience-company">JIET Institute of Design & Technology, Jodhpur</div>
+</div>
+<span class="experience-period">2021 – 2025</span>
+</div>
+<div class="experience-details">Degree completion / final academic documentation pending verification. Roll: 21EJDDS137. Enrollment: 21E1JDDSM40P010.</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-header">
+<span class="section-number">05</span>
+<h2 class="section-title">Currently Building</h2>
+<div class="section-divider"></div>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+<h3 class="card-title">Agentic Evaluation Framework</h3>
+<p class="card-desc">Custom metrics and benchmarking for multi-agent systems using LangGraph. Automated regression detection for agent behaviors.</p>
+<div class="card-tags"><span class="tag ai">LangGraph</span><span class="tag ai">AutoGen</span><span class="tag data">Custom Metrics</span></div>
+</div>
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<h3 class="card-title">Production RAG Benchmarking</h3>
+<p class="card-desc">Standardized evaluation suite for RAG pipelines: retrieval accuracy, generation quality, latency, cost. CI/CD integration.</p>
+<div class="card-tags"><span class="tag ai">RAG</span><span class="tag backend">FastAPI</span><span class="tag infra">CI/CD</span></div>
+</div>
+<div class="card">
+<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg></div>
+<h3 class="card-title">Distributed Tracing for Agents</h3>
+<p class="card-desc">OpenTelemetry instrumentation for multi-agent workflows. Cross-agent context propagation, span correlation, performance analysis.</p>
+<div class="card-tags"><span class="tag infra">OpenTelemetry</span><span class="tag ai">LangGraph</span><span class="tag infra">Grafana</span></div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-links">
+<a href="https://hardik-sankhla.vercel.app" target="_blank">Portfolio</a>
+<a href="https://github.com/Hardik-Sankhla" target="_blank">GitHub</a>
+<a href="https://linkedin.com/in/hardik-sankhla" target="_blank">LinkedIn</a>
+<a href="mailto:datascientist.hardiksankhla@gmail.com">Email</a>
+</div>
+<p class="quote">"I build systems that think, models that evolve, and algorithms that predict."</p>
+</footer>
+</div>
+</body>
+</html>
