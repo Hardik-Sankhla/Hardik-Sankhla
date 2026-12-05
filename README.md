@@ -12,9 +12,15 @@ Jodhpur, India · UTC+5:30
 
 </div>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-light.svg">
+  <img alt="Hardik Sankhla — AI Systems Engineer" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-static.svg" width="100%">
+</picture>
+
 ---
 
-## Current Engineering Focus
+## 🎯 Current Engineering Focus
 
 | Area | Description |
 |------|-------------|
@@ -27,7 +33,17 @@ Jodhpur, India · UTC+5:30
 
 ---
 
-## Featured Engineering Projects
+## 🏗️ System Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture-static.svg">
+  <img alt="AI Systems Engineering Architecture" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture-static.svg" width="100%">
+</picture>
+
+---
+
+## 🚀 Featured Engineering Projects
 
 ### Tier 1: Canonical Engineering Projects
 
@@ -79,35 +95,17 @@ Hands-on implementations of agentic AI patterns: multi-agent orchestration, tool
 
 ---
 
-## Technical Ecosystem
+## 🛠️ Technical Ecosystem
 
-### Languages & Core
-`Python` `SQL` `JavaScript` `TypeScript` `Bash`
-
-### Backend Engineering
-`FastAPI` `PostgreSQL` `Redis` `RabbitMQ` `Celery` `Nginx`
-
-### AI / LLM Engineering
-`LangChain` `LangGraph` `AutoGen` `CrewAI` `Ollama` `ChromaDB` `OpenAI API`
-
-### Machine Learning
-`PyTorch` `TensorFlow` `scikit-learn` `XGBoost` `Pandas` `NumPy`
-
-### Databases
-`PostgreSQL` `Redis` `ChromaDB`
-
-### Infrastructure
-`AWS` `Docker` `Linux` `GitHub Actions` `Terraform`
-
-### Observability
-`OpenTelemetry` `Grafana` `Loki` `Prometheus` `MLflow`
-
-### Cloud & Platform
-`AWS` `Vercel` `GitHub Pages`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/technology-stack.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/technology-stack-static.svg">
+  <img alt="Technical Ecosystem" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/technology-stack-static.svg" width="100%">
+</picture>
 
 ---
 
-## Engineering Journey
+## 📈 Engineering Journey
 
 ### AI Engineer — Gyan Netra (Gyannetra Pvt Ltd)
 **Sep 2025 – Feb 2026** · Paid Internship  
@@ -138,7 +136,7 @@ Roll: 21EJDDS137 · Enrollment: 21E1JDDSM40P010
 
 ---
 
-## Currently Building
+## 🔨 Currently Building
 
 | Project | Description | Stack |
 |---------|-------------|-------|
@@ -148,7 +146,7 @@ Roll: 21EJDDS137 · Enrollment: 21E1JDDSM40P010
 
 ---
 
-## Connect
+## 🔗 Connect
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-hardik--sankhla.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://hardik-sankhla.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-Hardik--Sankhla-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hardik-Sankhla)
