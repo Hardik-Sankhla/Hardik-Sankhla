@@ -1,0 +1,134 @@
+name: Profile Validation CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'profile/README.md'
+      - 'assets/profile/**'
+      - 'scripts/validate-*.py'
+      - '.github/workflows/profile-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'profile/README.md'
+      - 'assets/profile/**'
+      - 'scripts/validate-*.py'
+      - '.github/workflows/profile-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Profile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install validation dependencies
+        run: pip install --quiet aiohttp
+
+      - name: Validate README
+        run: python scripts/validate-readme.py
+
+      - name: Validate SVG Assets
+        run: python scripts/validate-svgs.py
+
+      - name: Validate External Links
+        run: python scripts/validate-links.py
+
+      - name: Validate Content Sync
+        run: |
+          python -c "
+            import sys
+            with open('README.md') as f1, open('profile/README.md') as f2:
+                if f1.read() != f2.read():
+                    print('ERROR: README.md and profile/README.md are not synchronized')
+                    sys.exit(1)
+            print('README files are synchronized')
+          "
+
+      - name: Check for Pac-Man References
+        run: |
+          if grep -r -i "pacman\|pac-man" README.md profile/README.md .github/workflows/ 2>/dev/null | grep -v ".disabled"; then
+            echo "ERROR: Pac-Man references found"
+            exit 1
+          fi
+          echo "No Pac-Man references found"
+
+      - name: Validate Education Claim
+        run: |
+          if grep -i "degree awarded" README.md profile/README.md; then
+            echo "ERROR: Unverified 'degree awarded' claim found"
+            exit 1
+          fi
+          echo "Education claim verified"
+
+      - name: Validate Project Repositories
+        run: |
+          KNOWN_404S="emlpy|prolog|invoice-extraction|agent_observatory"
+          if grep -oE 'github\.com/Hardik-Sankhla/[^/\s)\]]+' README.md profile/README.md | grep -iE "$KNOWN_404S"; then
+            echo "ERROR: Known 404 repository still referenced"
+            exit 1
+          fi
+          echo "Project repositories verified"
+
+  build-docs:
+    name: Build Documentation Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install MkDocs
+        run: pip install mkdocs mkdocs-material
+
+      - name: Sync Content
+        run: python scripts/sync-content.mjs
+
+      - name: Build MkDocs Site
+        run: mkdocs build -f config/mkdocs.yml --strict
+
+  build-web:
+    name: Build Portfolio Website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Sync Content
+        run: python scripts/sync-content.mjs
+
+      - name: Install Dependencies
+        run: npm ci --prefix apps/web
+
+      - name: Build Next.js App
+        run: npm run build --prefix apps/web

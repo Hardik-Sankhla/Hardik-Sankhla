@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype 1: Terminal Engineering</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg-elevated: #161b22;
+  --fg: #e6edf3;
+  --fg-muted: #8b949e;
+  --accent: #58a6ff;
+  --accent-dim: #1f6feb;
+  --border: #30363d;
+  --terminal-green: #3fb950;
+  --terminal-amber: #d29922;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Monaco, monospace;
+  --font-ui: system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-elevated: #f6f8fa;
+    --fg: #24292f;
+    --fg-muted: #656d76;
+    --accent: #0969da;
+    --accent-dim: #0969da;
+    --border: #d0d7de;
+    --terminal-green: #2da44e;
+    --terminal-amber: #9a6700;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-ui); background: var(--bg); color: var(--fg); line-height: 1.6; min-height: 100vh; padding: 2rem 1rem; }
+.container { max-width: 960px; margin: 0 auto; }
+.terminal-window { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.3); margin-bottom: 2rem; }
+.terminal-header { background: var(--bg); border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; display: flex; gap: 0.5rem; align-items: center; }
+.terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-red { background: #ff5f57; } .dot-yellow { background: #ffbd2e; } .dot-green { background: #28ca42; }
+.terminal-title { margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-muted); }
+.terminal-body { padding: 1.5rem; font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
+.prompt { color: var(--terminal-green); }
+.prompt-user { color: var(--accent); }
+.prompt-path { color: var(--terminal-amber); }
+.prompt-symbol { color: var(--fg-muted); }
+.command { color: var(--fg); }
+.output { color: var(--fg-muted); margin-left: 1.5rem; }
+.section-title { color: var(--accent); font-weight: 600; margin: 1.5rem 0 0.75rem; }
+.key { color: var(--terminal-amber); }
+.string { color: var(--terminal-green); }
+.comment { color: var(--fg-muted); font-style: italic; }
+.badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); margin: 0.15rem; }
+.badge-lang { background: var(--accent-dim); color: #fff; }
+.badge-ai { background: #a371f7; color: #fff; }
+.badge-infra { background: var(--terminal-green); color: #fff; }
+.badge-data { background: var(--terminal-amber); color: #fff; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; transition: border-color 0.2s, transform 0.2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+.card-title { font-weight: 600; font-size: 1rem; }
+.card-repo { font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-muted); text-decoration: none; }
+.card-repo:hover { color: var(--accent); }
+.card-desc { color: var(--fg-muted); font-size: 0.875rem; margin-bottom: 0.75rem; line-height: 1.5; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.footer-links a { color: var(--fg-muted); text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+@media (max-width: 600px) {
+  body { padding: 1rem; }
+  .terminal-body { font-size: 0.8rem; padding: 1rem; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div class="terminal-window">
+<div class="terminal-header">
+<div class="terminal-dot dot-red"></div>
+<div class="terminal-dot dot-yellow"></div>
+<div class="terminal-dot dot-green"></div>
+<span class="terminal-title">~/hardik-sankhla/profile$</span>
+</div>
+<div class="terminal-body"><span class="prompt"><span class="prompt-user">hardik@jodhpur</span>:<span class="prompt-path">~/profile</span><span class="prompt-symbol">$</span></span> <span class="command">cat README.md</span>
+
+<span class="output"># Hardik Sankhla
+AI Systems Engineer
+LLM Systems · Agentic AI · Backend Infrastructure · Observability
+Jodhpur, India | UTC+5:30
+
+[LinkedIn]  [GitHub]  [Email]  [Portfolio]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CURRENT_FOCUS=(
+  "LLM Engineering & RAG Systems"
+  "Agentic AI / Multi-Agent Orchestration"
+  "Backend Systems (FastAPI, PostgreSQL, Redis)"
+  "AI Infrastructure & Observability (OTel, LGTM)"
+  "Production ML Systems & Evaluation"
+)
+
+echo "Building reliable AI systems that scale."
+</span>
+
+<span class="prompt"><span class="prompt-user">hardik@jodhpur</span>:<span class="prompt-path">~/profile</span><span class="prompt-symbol">$</span></span> <span class="command">ls -la projects/</span>
+
+<span class="output">
+total 5
+drwxr-xr-x  5 hardik  staff  160 Dec  6 09:00 .
+drwxr-xr-x  8 hardik  staff  256 Dec  6 09:00 ..
+-rw-r--r--  1 hardik  staff  2048 Dec  6 09:00 ai-powered-chatbot.md
+-rw-r--r--  1 hardik  staff  2048 Dec  6 09:00 llm-eval-observability.md
+-rw-r--r--  1 hardik  staff  2048 Dec  6 09:00 predictive-maintenance-mlops.md
+-rw-r--r--  1 hardik  staff  2048 Dec  6 09:00 ml-recommendation-api.md
+-rw-r--r--  1 hardik  staff  2048 Dec  6 09:00 computer-vision-system.md
+</span>
+
+<span class="prompt"><span class="prompt-user">hardik@jodhpur</span>:<span class="prompt-path">~/profile</span><span class="prompt-symbol">$</span></span> <span class="command">python3 -c "
+<span class="string">'print(\"Education: B.Tech CSE (Data Science) — JIET, Jodhpur\")</span>
+<span class="string">'print(\"Status: Degree completion / final academic documentation pending verification\")</span>
+<span class="string">'print(\"Experience: Gyan Netra (Sep 2025–Feb 2026, Paid AI Engineer)\")</span>
+<span class="string">'print(\"        Gyan Netra (Nov 2024–Aug 2025, Phased Internship)\")</span>
+<span class="string">'print(\"        School of AI (Apr–Sep 2025, Training/Coursework)\")</span>
+<span class="string">'print(\"        LinuxWorld (Jul–Sep 2023, Cloud Training)\")</span>
+<span class="string">'print(\"        SEED Infotech (May–Jun 2023, Frontend Training)\")</span>
+"
+</span>
+
+<span class="output">
+Education: B.Tech CSE (Data Science) — JIET, Jodhpur
+Status: Degree completion / final academic documentation pending verification
+Experience: Gyan Netra (Sep 2025–Feb 2026, Paid AI Engineer)
+        Gyan Netra (Nov 2024–Aug 2025, Phased Internship)
+        School of AI (Apr–Sep 2025, Training/Coursework)
+        LinuxWorld (Jul–Sep 2023, Cloud Training)
+        SEED Infotech (May–Jun 2023, Frontend Training)
+</span>
+</div>
+</div>
+
+<div class="terminal-window">
+<div class="terminal-header">
+<div class="terminal-dot dot-red"></div>
+<div class="terminal-dot dot-yellow"></div>
+<div class="terminal-dot dot-green"></div>
+<span class="terminal-title">~/hardik-sankhla/profile$</span>
+</div>
+<div class="terminal-body">
+<div class="section-title">FEATURED ENGINEERING PROJECTS</div>
+
+<div class="card-grid">
+<div class="card">
+<div class="card-header">
+<span class="card-title">AI-Powered Chatbot</span>
+<a class="card-repo" href="#">github.com/Hardik-Sankhla/ai-powered-chatbot</a>
+</div>
+<div class="card-desc">Context-aware support assistant with retrieval, memory, and safety guardrails. Production-ready RAG pipeline with evaluation framework.</div>
+<div class="card-tags">
+<span class="badge badge-lang">Python</span><span class="badge badge-ai">LangChain</span><span class="badge badge-ai">OpenAI</span><span class="badge badge-lang">FastAPI</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<span class="card-title">LLM Evaluation & Observability</span>
+<a class="card-repo" href="#">github.com/Hardik-Sankhla/llm-eval-observability</a>
+</div>
+<div class="card-desc">Evaluation and telemetry framework for LLM releases. OpenTelemetry integration, automated regression detection, cost tracking.</div>
+<div class="card-tags">
+<span class="badge badge-lang">Python</span><span class="badge badge-infra">OpenTelemetry</span><span class="badge badge-data">PostgreSQL</span><span class="badge badge-lang">FastAPI</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<span class="card-title">Predictive Maintenance MLOps</span>
+<a class="card-repo" href="#">github.com/Hardik-Sankhla/predictive-maintenance-mlops</a>
+</div>
+<div class="card-desc">End-to-end MLOps pipeline with automated retraining, drift detection, and Airflow orchestration. XGBoost model serving with Docker.</div>
+<div class="card-tags">
+<span class="badge badge-lang">Python</span><span class="badge badge-data">XGBoost</span><span class="badge badge-infra">Airflow</span><span class="badge badge-infra">Docker</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<span class="card-title">ML Recommendation API Platform</span>
+<a class="card-repo" href="#">github.com/Hardik-Sankhla/ml-recommendation-api</a>
+</div>
+<div class="card-desc">Low-latency personalized recommendation service. Redis caching, FastAPI async endpoints, A/B testing infrastructure.</div>
+<div class="card-tags">
+<span class="badge badge-lang">Python</span><span class="badge badge-data">scikit-learn</span><span class="badge badge-infra">Redis</span><span class="badge badge-lang">FastAPI</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<span class="card-title">Computer Vision System</span>
+<a class="card-repo" href="#">github.com/Hardik-Sankhla/computer-vision-system</a>
+</div>
+<div class="card-desc">Real-time quality inspection pipeline with YOLOv8 and OpenCV. TensorFlow deployment, edge optimization, monitoring.</div>
+<div class="card-tags">
+<span class="badge badge-lang">Python</span><span class="badge badge-ai">YOLOv8</span><span class="badge badge-ai">TensorFlow</span><span class="badge badge-ai">OpenCV</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="terminal-window">
+<div class="terminal-header">
+<div class="terminal-dot dot-red"></div>
+<div class="terminal-dot dot-yellow"></div>
+<div class="terminal-dot dot-green"></div>
+<span class="terminal-title">~/hardik-sankhla/profile$</span>
+</div>
+<div class="terminal-body">
+<div class="section-title">TECHNICAL ECOSYSTEM</div>
+
+<span class="key">Languages:</span>      <span class="string">Python</span> <span class="string">SQL</span> <span class="string">JavaScript</span> <span class="string">TypeScript</span> <span class="string">Bash</span>
+<span class="key">Backend:</span>        <span class="string">FastAPI</span> <span class="string">PostgreSQL</span> <span class="string">Redis</span> <span class="string">RabbitMQ</span> <span class="string">Celery</span> <span class="string">Nginx</span>
+<span class="key">AI / LLM:</span>       <span class="string">LangChain</span> <span class="string">LangGraph</span> <span class="string">AutoGen</span> <span class="string">CrewAI</span> <span class="string">Ollama</span> <span class="string">ChromaDB</span> <span class="string">OpenAI API</span>
+<span class="key">ML / Data:</span>      <span class="string">PyTorch</span> <span class="string">TensorFlow</span> <span class="string">scikit-learn</span> <span class="string">XGBoost</span> <span class="string">Pandas</span> <span class="string">NumPy</span>
+<span class="key">Infrastructure:</span>   <span class="string">AWS</span> <span class="string">Docker</span> <span class="string">Linux</span> <span class="string">Git</span> <span class="string">GitHub Actions</span>
+<span class="key">Observability:</span>   <span class="string">OpenTelemetry</span> <span class="string">Grafana</span> <span class="string">Loki</span> <span class="string">Prometheus</span> <span class="string">MLflow</span>
+
+<div class="section-title">GITHUB ACTIVITY</div>
+<span class="prompt"><span class="prompt-user">hardik@jodhpur</span>:<span class="prompt-path">~/profile</span><span class="prompt-symbol">$</span></span> <span class="command">gh api user/repos --jq '.[] | select(.fork==false) | {name, stargazers_count, language, pushed_at}' | head -20</span>
+
+<span class="output">
+relay-connect              ★12  Python    2026-11-28
+OpportunityOS              ★8   Python    2026-11-15
+AiOS                       ★5   Python    2026-10-20
+SCHOOL-OF-AI               ★15  Python    2026-09-30
+CNN-Plastic-Waste          ★7   Python    2026-08-15
+Mastering-Agentic-Patterns ★22  Python    2026-09-10
+PREDICT-EMPLOYEE-RETENTION ★6   Python    2026-07-20
+HOUSE-PRICE-PREDICTION     ★4   Python    2026-06-15
+Message-Using-Python       ★3   Python    2026-05-10
+</span>
+
+<div class="section-title">CURRENTLY BUILDING</div>
+<span class="output">▸ Agentic evaluation framework (LangGraph + custom metrics)
+▸ Production RAG benchmarking suite
+▸ Distributed tracing for multi-agent systems</span>
+</div>
+</div>
+
+<div class="footer-links">
+<a href="https://hardik-sankhla.vercel.app" target="_blank">Portfolio</a>
+<a href="https://github.com/Hardik-Sankhla" target="_blank">GitHub</a>
+<a href="https://linkedin.com/in/hardik-sankhla" target="_blank">LinkedIn</a>
+<a href="mailto:datascientist.hardiksankhla@gmail.com">Email</a>
+</div>
+
+<p style="text-align:center; margin-top:2rem; color:var(--fg-muted); font-size:0.85rem; font-family:var(--font-mono);">
+"I build systems that think, models that evolve, and algorithms that predict."
+</p>
+</div>
+</body>
+</html>

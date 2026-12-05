@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">AI Systems Engineering Architecture</title>
+  <desc id="arch-desc">Layered architecture diagram showing LLM engineering, backend infrastructure, observability, and MLOps layers</desc>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#0d1117"/>
+  
+  <defs>
+    <linearGradient id="layer-bg-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1f2e"/>
+      <stop offset="100%" stop-color="#111620"/>
+    </linearGradient>
+    <linearGradient id="layer-bg-2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="layer-bg-3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1f2e"/>
+      <stop offset="100%" stop-color="#111620"/>
+    </linearGradient>
+    <linearGradient id="layer-bg-4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+    <linearGradient id="amber-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d29922"/>
+      <stop offset="100%" stop-color="#ffb800"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 Z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+  
+  <!-- Layer 1: Applications / Interfaces -->
+  <rect x="50" y="30" width="900" height="100" rx="12" fill="url(#layer-bg-1)" stroke="#30363d" stroke-width="1"/>
+  <text x="80" y="55" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600" fill="#58a6ff">APPLICATIONS &amp; INTERFACES</text>
+  <g transform="translate(80, 75)" font-family="JetBrains Mono, monospace" font-size="11" fill="#e6edf3">
+    <rect x="0" y="0" width="200" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Chat / API Clients</text>
+    <rect x="220" y="0" width="180" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Dashboard / UI</text>
+    <rect x="420" y="0" width="180" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Webhooks / Events</text>
+    <rect x="620" y="0" width="150" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">CLI / SDKs</text>
+    <rect x="790" y="0" width="150" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Scheduled Jobs</text>
+  </g>
+  
+  <!-- Layer 2: API Gateway & Orchestration -->
+  <rect x="50" y="150" width="900" height="100" rx="12" fill="url(#layer-bg-2)" stroke="#30363d" stroke-width="1"/>
+  <text x="80" y="175" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600" fill="#58a6ff">API GATEWAY &amp; ORCHESTRATION</text>
+  <g transform="translate(80, 195)" font-family="JetBrains Mono, monospace" font-size="11" fill="#e6edf3">
+    <rect x="0" y="0" width="220" height="30" rx="4" fill="#1f6feb" fill-opacity="0.2" stroke="#1f6feb"/>
+    <text x="10" y="20">FastAPI Gateway (Async)</text>
+    <rect x="240" y="0" width="180" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Auth / Rate Limit</text>
+    <rect x="440" y="0" width="200" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Request Routing</text>
+    <rect x="660" y="0" width="180" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">LangGraph Orchestrator</text>
+    <rect x="860" y="0" width="150" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Celery Workers</text>
+  </g>
+  
+  <!-- Layer 3: Core AI/ML Services -->
+  <rect x="50" y="270" width="900" height="100" rx="12" fill="url(#layer-bg-3)" stroke="#30363d" stroke-width="1"/>
+  <text x="80" y="295" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffb800">CORE AI / ML SERVICES</text>
+  <g transform="translate(80, 315)" font-family="JetBrains Mono, monospace" font-size="11" fill="#e6edf3">
+    <rect x="0" y="0" width="180" height="30" rx="4" fill="#a371f7" fill-opacity="0.2" stroke="#a371f7"/>
+    <text x="10" y="20">RAG Pipeline</text>
+    <rect x="200" y="0" width="180" height="30" rx="4" fill="#a371f7" fill-opacity="0.2" stroke="#a371f7"/>
+    <text x="10" y="20">Agent Runtime</text>
+    <rect x="400" y="0" width="180" height="30" rx="4" fill="#a371f7" fill-opacity="0.2" stroke="#a371f7"/>
+    <text x="10" y="20">Evaluation Harness</text>
+    <rect x="600" y="0" width="160" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Embedding Service</text>
+    <rect x="780" y="0" width="160" height="30" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="10" y="20">Model Registry</text>
+  </g>
+  
+  <!-- Layer 4: Data & Infrastructure -->
+  <rect x="50" y="390" width="900" height="90" rx="12" fill="url(#layer-bg-4)" stroke="#30363d" stroke-width="1"/>
+  <text x="80" y="415" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600" fill="#3fb950">DATA &amp; INFRASTRUCTURE</text>
+  <g transform="translate(80, 435)" font-family="JetBrains Mono, monospace" font-size="11" fill="#e6edf3">
+    <rect x="0" y="0" width="150" height="25" rx="3" fill="#21262d" stroke="#30363d"/>
+    <text x="8" y="17">PostgreSQL</text>
+    <rect x="170" y="0" width="130" height="25" rx="3" fill="#21262d" stroke="#30363d"/>
+    <text x="8" y="17">Redis</text>
+    <rect x="320" y="0" width="150" height="25" rx="3" fill="#21262d" stroke="#30363d"/>
+    <text x="8" y="17">ChromaDB</text>
+    <rect x="490" y="0" width="130" height="25" rx="3" fill="#21262d" stroke="#30363d"/>
+    <text x="8" y="17">RabbitMQ</text>
+    <rect x="640" y="0" width="130" height="25" rx="3" fill="#21262d" stroke="#30363d"/>
+    <text x="8" y="17">Object Store</text>
+    <rect x="790" y="0" width="150" height="25" rx="3" fill="#21262d" stroke="#30363d"/>
+    <text x="8" y="17">Docker / K8s</text>
+  </g>
+  
+  <!-- Cross-cutting: Observability -->
+  <rect x="50" y="50" width="100" height="420" rx="8" fill="url(#accent-grad)" fill-opacity="0.05" stroke="#58a6ff" stroke-width="1" stroke-dasharray="5,5"/>
+  <text x="65" y="80" transform="rotate(-90, 65, 80)" font-family="Space Grotesk, system-ui, sans-serif" font-size="12" font-weight="600" fill="#58a6ff" fill-opacity="0.8">OBSERVABILITY (OpenTelemetry)</text>
+  
+  <!-- Cross-cutting: Security -->
+  <rect x="940" y="50" width="100" height="420" rx="8" fill="url(#amber-grad)" fill-opacity="0.05" stroke="#d29922" stroke-width="1" stroke-dasharray="5,5"/>
+  <text x="975" y="450" transform="rotate(90, 975, 450)" font-family="Space Grotesk, system-ui, sans-serif" font-size="12" font-weight="600" fill="#d29922" fill-opacity="0.8">SECURITY &amp; COMPLIANCE</text>
+  
+  <!-- Connection arrows between layers -->
+  <g stroke="#58a6ff" stroke-width="1.5" fill="none" marker-end="url(#arrow)" opacity="0.6">
+    <path d="M 500 130 L 500 150"/>
+    <path d="M 500 250 L 500 270"/>
+    <path d="M 500 370 L 500 390"/>
+  </g>
+</svg>

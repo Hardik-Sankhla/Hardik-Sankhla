@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Prototype Comparison</title>
+<style>
+:root { --bg: #0a0f1a; --fg: #e8edf5; --fg-muted: #8b9cb3; --accent: #00d4ff; --border: #1e2a3a; --card: #111926; --font: system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--fg); min-height: 100vh; padding: 2rem 1rem; }
+.container { max-width: 1400px; margin: 0 auto; }
+h1 { text-align: center; margin-bottom: 0.5rem; font-size: 2rem; }
+.subtitle { text-align: center; color: var(--fg-muted); margin-bottom: 2rem; }
+.proto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; }
+.proto-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.proto-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.proto-header { padding: 1.5rem; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, rgba(0,212,255,0.1), transparent); }
+.proto-header h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.proto-header .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin-right: 0.5rem; }
+.badge-rec { background: var(--accent); color: #000; }
+.badge-opt { background: #fbbf24; color: #000; }
+.proto-header p { color: var(--fg-muted); font-size: 0.9rem; }
+.proto-preview { padding: 1rem; }
+.proto-preview iframe { width: 100%; height: 500px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.proto-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--border); display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.btn { padding: 0.5rem 1.2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border); background: var(--bg); color: var(--fg); transition: all 0.2s; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { border-color: var(--accent); background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,212,255,0.05)); color: var(--accent); }
+.comparison-table { margin-top: 3rem; overflow-x: auto; }
+.comparison-table table { width: 100%; border-collapse: collapse; }
+.comparison-table th, .comparison-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+.comparison-table th { background: rgba(0,212,255,0.1); color: var(--accent); font-weight: 600; }
+.comparison-table td { color: var(--fg-muted); }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+.check { color: var(--accent); }
+.cross { color: #f87171; }
+@media (max-width: 900px) {
+  .proto-grid { grid-template-columns: 1fr; }
+  .proto-preview iframe { height: 400px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Design Prototype Comparison</h1>
+<p class="subtitle">Three visual concepts for the GitHub profile redesign. <strong>Prototype 3 (Hybrid)</strong> is the approved direction.</p>
+
+<div class="proto-grid">
+<div class="proto-card">
+<div class="proto-header">
+<h2>Prototype 1: Terminal Engineering</h2>
+<span class="badge badge-opt">Option</span>
+<p>Command-line aesthetic, monospace-first, engineering terminal simulation</p>
+</div>
+<div class="proto-preview">
+<iframe src="1-terminal-engineering.html" title="Terminal Engineering Prototype"></iframe>
+</div>
+<div class="proto-footer">
+<a class="btn" href="1-terminal-engineering.html" target="_blank">View Fullscreen</a>
+<a class="btn" href="#" onclick="alert('Not selected')">Select</a>
+</div>
+</div>
+
+<div class="proto-card">
+<div class="proto-header">
+<h2>Prototype 2: Premium AI Portfolio</h2>
+<span class="badge badge-opt">Option</span>
+<p>Clean modern layout, gradient orbs, card-based, premium feel</p>
+</div>
+<div class="proto-preview">
+<iframe src="2-premium-portfolio.html" title="Premium Portfolio Prototype"></iframe>
+</div>
+<div class="proto-footer">
+<a class="btn" href="2-premium-portfolio.html" target="_blank">View Fullscreen</a>
+<a class="btn" href="#" onclick="alert('Not selected')">Select</a>
+</div>
+</div>
+
+<div class="proto-card">
+<div class="proto-header">
+<h2>Prototype 3: Hybrid Engineering Portfolio</h2>
+<span class="badge badge-rec">APPROVED</span>
+<p>Terminal-inspired + Premium portfolio + Subtle AI elements — Midnight graphite, electric cyan, amber accents</p>
+</div>
+<div class="proto-preview">
+<iframe src="3-hybrid-engineering.html" title="Hybrid Engineering Prototype"></iframe>
+</div>
+<div class="proto-footer">
+<a class="btn btn-primary" href="3-hybrid-engineering.html" target="_blank">View Fullscreen</a>
+<a class="btn btn-primary" href="#">Selected ✓</a>
+</div>
+</div>
+</div>
+
+<div class="comparison-table">
+<h2 style="margin-bottom:1rem;">Design Decision Matrix</h2>
+<table>
+<thead>
+<tr><th>Criterion</th><th>Proto 1: Terminal</th><th>Proto 2: Premium</th><th>Proto 3: Hybrid ✓</th></tr>
+</thead>
+<tbody>
+<tr><td>Visual Distinctiveness</td><td class="check">★★★★★ Unique</td><td class="check">★★★★☆ Modern</td><td class="check">★★★★★ Best of both</td></tr>
+<tr><td>GitHub README Compatibility</td><td class="check">★★★★★ Native MD</td><td class="cross">★★☆☆☆ Needs HTML</td><td class="check">★★★★☆ MD + SVG</td></tr>
+<tr><td>Mobile Rendering</td><td class="check">★★★★☆ Good</td><td class="check">★★★★★ Excellent</td><td class="check">★★★★★ Excellent</td></tr>
+<tr><td>Light/Dark Theme Support</td><td class="check">★★★★★ Native</td><td class="check">★★★★★ CSS vars</td><td class="check">★★★★★ CSS vars</td></tr>
+<tr><td>Animation Support (SVG)</td><td class="cross">★★☆☆☆ Limited</td><td class="check">★★★★☆ CSS/JS</td><td class="check">★★★★★ SVG + CSS</td></tr>
+<tr><td>Engineering Credibility</td><td class="check">★★★★★ High</td><td class="cross">★★★☆☆ Generic</td><td class="check">★★★★★ High + Polish</td></tr>
+<tr><td>Maintainability</td><td class="check">★★★★★ Markdown</td><td class="cross">★★☆☆☆ HTML only</td><td class="check">★★★★☆ MD + Assets</td></tr>
+<tr><td>Accessibility</td><td class="check">★★★★★ Semantic</td><td class="check">★★★★☆ ARIA ready</td><td class="check">★★★★★ Semantic + ARIA</td></tr>
+<tr><td>Load Performance</td><td class="check">★★★★★ Tiny</td><td class="cross">★★★☆☆ Fonts/Orbs</td><td class="check">★★★★☆ Optimized</td></tr>
+<tr><td>Matches Approved Direction</td><td class="cross">Partial</td><td class="cross">Partial</td><td class="check">✓ Full Match</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="margin-top: 3rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px;">
+<h3 style="margin-bottom: 1rem; color: var(--accent);">Decision: Prototype 3 (Hybrid) Selected</h3>
+<p style="color: var(--fg-muted); line-height: 1.7;">
+The hybrid direction combines the <strong>engineering credibility</strong> of the terminal aesthetic with the <strong>visual polish</strong> of a premium portfolio, adding <strong>subtle AI-themed accents</strong> (gradient orbs, cyan/amber palette, scanline animation) that reinforce the AI systems engineering positioning without being gaudy.
+</p>
+<p style="color: var(--fg-muted); line-height: 1.7; margin-top: 0.75rem;">
+Implementation will use <strong>Markdown + custom SVG assets</strong> for GitHub README compatibility, with static fallbacks for all animated elements. The design uses CSS custom properties for seamless light/dark theme support.
+</p>
+</div>
+</div>
+</body>
+</html>

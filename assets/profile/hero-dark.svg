@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Hardik Sankhla — AI Systems Engineer</title>
+  <desc id="hero-desc">Terminal-style hero banner showing engineering focus areas</desc>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#0d1117"/>
+  
+  <!-- Grid pattern -->
+  <defs>
+    <pattern id="grid-dark" patternUnits="userSpaceOnUse" width="40" height="40">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.5"/>
+    </pattern>
+    <linearGradient id="accent-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="50%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#ffb800"/>
+    </linearGradient>
+    <linearGradient id="text-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6edf3"/>
+      <stop offset="50%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#ffb800"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#grid-dark)"/>
+  
+  <!-- Scanline effect -->
+  <line x1="0" y1="0" x2="1200" y2="0" stroke="url(#accent-gradient)" stroke-width="1" opacity="0.3">
+    <animate attributeName="y1" values="0;280;0" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="0;280;0" dur="4s" repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Terminal header -->
+  <g transform="translate(60, 40)">
+    <!-- Window controls -->
+    <circle cx="8" cy="8" r="7" fill="#ff5f57"/>
+    <circle cx="28" cy="8" r="7" fill="#ffbd2e"/>
+    <circle cx="48" cy="8" r="7" fill="#28ca42"/>
+    
+    <!-- Terminal title -->
+    <text x="80" y="16" font-family="JetBrains Mono, Fira Code, monospace" font-size="12" fill="#8b949e">~/hardik-sankhla/profile$</text>
+  </g>
+  
+  <!-- Main content -->
+  <g transform="translate(60, 90)" font-family="JetBrains Mono, Fira Code, monospace">
+    <!-- Prompt line -->
+    <text x="0" y="0" fill="#3fb950" font-size="14">hardik@jodhpur</text>
+    <text x="130" y="0" fill="#8b949e" font-size="14">:</text>
+    <text x="140" y="0" fill="#d29922" font-size="14">~/profile</text>
+    <text x="250" y="0" fill="#8b949e" font-size="14">$</text>
+    <text x="270" y="0" fill="#e6edf3" font-size="14"> cat focus.txt</text>
+    
+    <!-- Output lines -->
+    <text x="20" y="35" fill="url(#text-gradient)" font-size="16" font-weight="600">Hardik Sankhla</text>
+    <text x="20" y="60" fill="#8b949e" font-size="13">AI Systems Engineer</text>
+    <text x="20" y="80" fill="#58a6ff" font-size="13">LLM Engineering · Agentic AI · Backend Infrastructure · Observability</text>
+    <text x="20" y="105" fill="#8b949e" font-size="12">Jodhpur, India · UTC+5:30</text>
+    
+    <!-- Focus areas as terminal output -->
+    <text x="20" y="140" fill="#58a6ff" font-size="13">CURRENT_FOCUS=(</text>
+    <text x="40" y="165" fill="#e6edf3" font-size="12">"LLM Systems &amp; RAG"</text>
+    <text x="40" y="188" fill="#e6edf3" font-size="12">"Agentic AI / Multi-Agent Orchestration"</text>
+    <text x="40" y="211" fill="#e6edf3" font-size="12">"Backend Systems (FastAPI, PostgreSQL, Redis)"</text>
+    <text x="40" y="234" fill="#e6edf3" font-size="12">"AI Infrastructure &amp; Observability (OTel, LGTM)"</text>
+    <text x="40" y="257" fill="#e6edf3" font-size="12">"Production ML Systems &amp; Evaluation"</text>
+    <text x="20" y="280" fill="#58a6ff" font-size="13">)</text>
+  </g>
+  
+  <!-- Bottom tagline -->
+  <text x="600" y="265" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" fill="#8b949e" font-style="italic">"I build systems that think, models that evolve, and algorithms that predict."</text>
+  
+  <!-- Cursor blink -->
+  <rect x="400" y="165" width="8" height="18" fill="#58a6ff" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;0;0.8" dur="1s" repeatCount="indefinite"/>
+  </rect>
+</svg>
