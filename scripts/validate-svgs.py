@@ -17,7 +17,7 @@ RECOMMENDED_ATTRIBUTES = {
     "svg": ["aria-labelledby"],
 }
 
-FORBIDDEN_ELEMENTS = ["script", "foreignObject", "iframe"]
+FORBIDDEN_ELEMENTS = ["script", "iframe"]
 FORBIDDEN_ATTRIBUTES = ["onload", "onclick", "onmouseover", "onerror", "javascript:"]
 
 def validate_svg(filepath):

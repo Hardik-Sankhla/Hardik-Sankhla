@@ -1,0 +1,25 @@
+# Hermes Daily GitHub Profile Maintenance
+# Schedule: Daily at 09:00 Asia/Kolkata (IST)
+# Runs: scripts/daily-maintenance.py
+
+[unit]
+description = Daily GitHub Profile Health Check
+after = [network-online.target]
+
+[service]
+type = oneshot
+working_directory = /home/hardik-sankhla/github-profile-audit
+exec_start = /home/hardik-sankhla/.hermes/installs/default/venv/bin/python scripts/daily-maintenance.py
+environment = [
+    "HOME=/home/hardik-sankhla",
+    "PATH=/home/hardik-sankhla/.hermes/installs/default/venv/bin:/usr/local/bin:/usr/bin:/bin",
+]
+
+[timer]
+on_calendar = *-*-* 09:00:00
+timezone = Asia/Kolkata
+persistent = true
+description = Daily GitHub Profile Maintenance at 09:00 IST
+
+[install]
+wanted_by = timers.target
