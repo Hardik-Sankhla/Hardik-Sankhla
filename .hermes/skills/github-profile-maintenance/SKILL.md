@@ -1,43 +1,39 @@
 ---
 name: github-profile-maintenance
-description: Daily GitHub profile health checks and maintenance via Hermes
+description: Daily GitHub profile health checks, visual regression, link rot detection, and monthly creative refresh via Hermes
 category: productivity
 ---
 
 # GitHub Profile Maintenance Skill
 
-Daily automated maintenance for the GitHub profile repository (Hardik-Sankhla/Hardik-Sankhla).
+Automated maintenance for the GitHub profile repository (`Hardik-Sankhla/Hardik-Sankhla`).
 
-## Schedule
-- **Frequency:** Daily at 09:00 Asia/Kolkata (IST)
-- **Script:** `scripts/daily-maintenance.py`
-- **Reports:** `.maintenance/reports/health-YYYY-MM-DD.md`
+## Schedules
+- **Daily Health Check:** Daily at 09:00 Asia/Kolkata (IST) via `scripts/daily-maintenance.py`
+- **Monthly Creative Refresh:** 1st of each month at 09:30 Asia/Kolkata (IST) via `scripts/monthly-refresh.py`
+- **Reports:** `.maintenance/reports/health-YYYY-MM-DD.md` and `.maintenance/reports/monthly-refresh-YYYY-MM.md`
 
 ## Checks Performed
-1. **Repository Health** - Git status, branch sync, uncommitted changes
-2. **README Health** - Validation, sync between profile/README.md and README.md, Pac-Man detection
-3. **Project Monitoring** - Featured repository link extraction
-4. **Asset Health** - SVG validation, file existence, size checks
-5. **Actions Health** - Workflow file existence, disabled workflow detection
-6. **Content Accuracy** - Education claims, placeholder content, date freshness
+1. **Repository Health** — Git status, branch sync, uncommitted changes
+2. **README Health** — Validation (`validate-readme.py`), `profile/README.md` <-> `README.md` sync, Pac-Man removal
+3. **Project Monitoring** — Featured repository and canonical case-study URL extraction
+4. **Asset Health** — Active SVG XML validation (`validate-svgs.py`), `<500 KB` check, theme readiness, `prefers-reduced-motion`, static fallbacks, zero `<foreignObject>`/`<script>`
+5. **Visual Regression** — Compares active SVGs against approved `.maintenance/baselines/svg-baselines.json` hashes and `viewBox` dimensions
+6. **Link Rot Detector** — Probes all project URLs, `shields.io` badge endpoints, portfolio URL, and raw SVG targets
+7. **Actions Health** — Workflow file presence and disabled workflow audit
+8. **Content Accuracy** — Education claim verification, placeholders, monthly refresh freshness
 
 ## Issue Classification
-- **P0:** Security or critical repository failure → CRITICAL status
-- **P1:** Broken visuals, incorrect info, critical broken links → WARNING status
-- **P2:** Outdated content, non-critical automation issues
-- **P3:** Cosmetic improvements, optional enhancements
+- **P0:** Security or critical repository failure -> `CRITICAL` status
+- **P1:** Broken visuals, missing baseline asset, 404 link, incorrect info -> `WARNING` status
+- **P2:** Visual baseline drift, untracked SVG, non-critical automation issues
+- **P3:** Cosmetic improvements or offline probe notices
 
-## Actions
-- **Automatic:** Report generation, issue detection
-- **Manual (require approval):** Content updates, workflow fixes, branch merges
-
-## Integration
-- Runs via Hermes cron timer
-- Reports stored in `.maintenance/reports/`
-- Can be triggered manually: `python scripts/daily-maintenance.py`
+## Commands
+- Run daily check: `python3 scripts/daily-maintenance.py`
+- Update approved SVG baselines: `python3 scripts/daily-maintenance.py --update-baselines`
+- Run monthly creative refresh suggestions: `python3 scripts/monthly-refresh.py`
 
 ## Configuration
-Timer file: `.hermes/cron/github-profile-maintenance.timer`
-- Uses project's Python venv
-- Runs from repo root
-- Persistent across reboots
+- Daily timer: `.hermes/cron/github-profile-maintenance.timer`
+- Monthly timer: `.hermes/cron/github-profile-monthly-refresh.timer`

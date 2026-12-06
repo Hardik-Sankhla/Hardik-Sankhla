@@ -1,222 +1,133 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-labelledby="tech-title tech-desc">
-  <title id="tech-title">Technical Ecosystem</title>
-  <desc id="tech-desc">Categorized technology stack visualization with proficiency indicators (static)</desc>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 388" width="840" height="388" role="img" aria-labelledby="tech-title tech-desc">
+  <title id="tech-title">Technical Ecosystem — 3x3 Kinetic Bento Mosaic</title>
+  <desc id="tech-desc">3x3 Kinetic Bento grid categorizing languages, LLM/RAG, agentic AI, backend, databases, ML, observability, cloud, and exposure tools (static fallback)</desc>
   <style>
+    :root {
+      --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+    }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1117; }
-      .card-bg { fill: #1a1f2e; }
-      .card-border { stroke: #30363d; }
-      .text-primary { fill: #e6edf3; }
-      .text-secondary { fill: #8b949e; }
-      .section-title { fill: #58a6ff; }
-      .tag-primary { fill: #1f6feb; stroke: #1f6feb; }
-      .tag-ai { fill: #a371f7; stroke: #a371f7; }
-      .tag-amber { fill: #d29922; stroke: #d29922; }
-      .tag-green { fill: #3fb950; stroke: #3fb950; }
-      .tag-secondary { fill: #21262d; stroke: #30363d; }
-      .legend-primary { fill: #58a6ff; }
-      .legend-ai { fill: #c4b5fd; }
-      .legend-ml { fill: #fde047; }
-      .legend-exposure { fill: #8b949e; }
+      :root {
+        --canvas: #09090B; --bento: #18181B; --sub: #121216; --border: #27272A; --border-soft: #3F3F46; --text: #FAFAFA; --muted: #A1A1AA; --subtle-text: #71717A; --grad-start: #8B5CF6; --grad-end: #06B6D4; --cyan: #06B6D4; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --blue: #3B82F6; --primary-text: #FAFAFA; --ai-text: #DDD6FE; --ml-text: #FDE68A; --exp-fill: #27272A; --exp-stroke: #3F3F46; --exp-text: #A1A1AA;
+      }
     }
-
     @media (prefers-color-scheme: light) {
-      .bg { fill: #ffffff; }
-      .card-bg { fill: #f6f8fa; }
-      .card-border { stroke: #d0d7de; }
-      .text-primary { fill: #24292f; }
-      .text-secondary { fill: #656d76; }
-      .section-title { fill: #0969da; }
-      .tag-primary { fill: #0969da; stroke: #0969da; }
-      .tag-ai { fill: #8957e5; stroke: #8957e5; }
-      .tag-amber { fill: #9a6700; stroke: #9a6700; }
-      .tag-green { fill: #2da44e; stroke: #2da44e; }
-      .tag-secondary { fill: #f6f8fa; stroke: #d0d7de; }
-      .legend-primary { fill: #0969da; }
-      .legend-ai { fill: #a5b4fc; }
-      .legend-ml { fill: #fde047; }
-      .legend-exposure { fill: #656d76; }
+      :root {
+        --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+      }
     }
+    .bg-canvas { fill: var(--canvas); }
+    .bg-bento { fill: var(--bento); stroke: var(--border); stroke-width: 1; }
+    .bg-bento-dashed { fill: var(--bento); stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bg-sub { fill: var(--sub); stroke: var(--border); stroke-width: 1; }
+    .text-main { fill: var(--text); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .text-muted { fill: var(--muted); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .text-mono { fill: var(--text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-mono-muted { fill: var(--muted); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .divider { stroke: var(--border); stroke-width: 1; }
+    .pill-primary-bg { fill: url(#grad-pill); stroke: var(--grad-end); stroke-opacity: 0.55; stroke-width: 1; }
+    .pill-primary-txt { fill: var(--primary-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .pill-ai-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill-ml-bg { fill: var(--amber); fill-opacity: 0.14; stroke: var(--amber); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ml-txt { fill: var(--ml-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill-exp-bg { fill: var(--exp-fill); fill-opacity: 0.65; stroke: var(--exp-stroke); stroke-width: 1; }
+    .pill-exp-txt { fill: var(--exp-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .tile-card { transition: transform 0.2s ease; }
+    .tile-card:hover { transform: translateY(-2px); }
   </style>
-
   <defs>
-    <linearGradient id="bg-gradient-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="50%" stop-color="#161b22"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+    <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
     </linearGradient>
-    <linearGradient id="bg-gradient-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="50%" stop-color="#f1f5f9"/>
-      <stop offset="100%" stop-color="#f8fafc"/>
+    <linearGradient id="grad-pill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
     </linearGradient>
-    <linearGradient id="cat-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1a1f2e"/>
-      <stop offset="100%" stop-color="#111620"/>
+    <linearGradient id="grad-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="cat-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#161b22"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+    <radialGradient id="hero-glow-violet" cx="22%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-glow-cyan" cx="76%" cy="72%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.10"/>
     </linearGradient>
-    <filter id="tag-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="card-shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
-    </filter>
   </defs>
-
-  <rect class="bg" width="100%" height="100%" fill="url(#bg-gradient-dark)"/>
-  <rect width="100%" height="100%" fill="url(#bg-gradient-light)"/>
-
-  <!-- Floating orbs -->
-  <circle cx="80" cy="60" r="200" fill="#58a6ff" opacity="0.08"/>
-  <circle cx="920" cy="640" r="180" fill="#d29922" opacity="0.08"/>
-  <circle cx="500" cy="350" r="280" fill="#a371f7" opacity="0.04"/>
-
-  <!-- Title -->
-  <text x="500" y="40" text-anchor="middle" class="text-primary" font-family="Space Grotesk, system-ui, sans-serif" font-size="24" font-weight="700">Technical Ecosystem</text>
-  <text x="500" y="65" text-anchor="middle" class="text-secondary" font-family="JetBrains Mono, monospace" font-size="12">Categorized by domain · Sized by production experience</text>
-
-  <!-- Categories grid -->
-  <g font-family="JetBrains Mono, monospace" font-size="10">
-    <!-- Row 1 -->
-    <g transform="translate(50, 90)">
-      <rect x="0" y="0" width="425" height="120" rx="12" fill="url(#cat-grad-1)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600">LANGUAGES &amp; CORE</text>
-      <text x="15" y="45" class="text-secondary">Production-proficient</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="80" height="24" rx="4" class="tag-primary" filter="url(#tag-glow)"/><text x="40" y="16" text-anchor="middle" class="text-primary" font-weight="600">Python</text>
-        <rect x="90" y="0" width="60" height="24" rx="4" class="tag-secondary"/><text x="120" y="16" text-anchor="middle" class="text-primary">SQL</text>
-        <rect x="160" y="0" width="85" height="24" rx="4" class="tag-secondary"/><text x="202" y="16" text-anchor="middle" class="text-primary">JavaScript</text>
-        <rect x="255" y="0" width="85" height="24" rx="4" class="tag-secondary"/><text x="297" y="16" text-anchor="middle" class="text-primary">TypeScript</text>
-        <rect x="350" y="0" width="55" height="24" rx="4" class="tag-secondary"/><text x="377" y="16" text-anchor="middle" class="text-primary">Bash</text>
-      </g>
-    </g>
-
-    <g transform="translate(525, 90)">
-      <rect x="0" y="0" width="425" height="120" rx="12" fill="url(#cat-grad-2)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600">BACKEND ENGINEERING</text>
-      <text x="15" y="45" class="text-secondary">Production-proficient</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="75" height="24" rx="4" class="tag-primary" filter="url(#tag-glow)"/><text x="37" y="16" text-anchor="middle" class="text-primary" font-weight="600">FastAPI</text>
-        <rect x="85" y="0" width="85" height="24" rx="4" class="tag-secondary"/><text x="127" y="16" text-anchor="middle" class="text-primary">PostgreSQL</text>
-        <rect x="180" y="0" width="60" height="24" rx="4" class="tag-secondary"/><text x="210" y="16" text-anchor="middle" class="text-primary">Redis</text>
-        <rect x="250" y="0" width="85" height="24" rx="4" class="tag-secondary"/><text x="292" y="16" text-anchor="middle" class="text-primary">RabbitMQ</text>
-        <rect x="345" y="0" width="60" height="24" rx="4" class="tag-secondary"/><text x="375" y="16" text-anchor="middle" class="text-primary">Celery</text>
-        <rect x="15" y="35" width="60" height="24" rx="4" class="tag-secondary"/><text x="45" y="51" text-anchor="middle" class="text-primary">Nginx</text>
-      </g>
-    </g>
-
-    <!-- Row 2 -->
-    <g transform="translate(50, 230)">
-      <rect x="0" y="0" width="425" height="120" rx="12" fill="url(#cat-grad-1)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600" fill="#a371f7">AI / LLM ENGINEERING</text>
-      <text x="15" y="45" class="text-secondary">Production-proficient</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="80" height="24" rx="4" class="tag-ai" filter="url(#tag-glow)"/><text x="40" y="16" text-anchor="middle" fill="#c4b5fd" font-weight="600">LangChain</text>
-        <rect x="90" y="0" width="80" height="24" rx="4" class="tag-ai" filter="url(#tag-glow)"/><text x="130" y="16" text-anchor="middle" fill="#c4b5fd" font-weight="600">LangGraph</text>
-        <rect x="180" y="0" width="70" height="24" rx="4" class="tag-ai" filter="url(#tag-glow)"/><text x="215" y="16" text-anchor="middle" fill="#c4b5fd" font-weight="600">AutoGen</text>
-        <rect x="260" y="0" width="70" height="24" rx="4" class="tag-ai" filter="url(#tag-glow)"/><text x="295" y="16" text-anchor="middle" fill="#c4b5fd" font-weight="600">CrewAI</text>
-        <rect x="340" y="0" width="70" height="24" rx="4" class="tag-secondary"/><text x="375" y="16" text-anchor="middle" class="text-primary">Ollama</text>
-        <rect x="15" y="35" width="80" height="24" rx="4" class="tag-secondary"/><text x="55" y="51" text-anchor="middle" class="text-primary">ChromaDB</text>
-        <rect x="105" y="35" width="95" height="24" rx="4" class="tag-secondary"/><text x="152" y="51" text-anchor="middle" class="text-primary">OpenAI API</text>
-      </g>
-    </g>
-
-    <g transform="translate(525, 230)">
-      <rect x="0" y="0" width="425" height="120" rx="12" fill="url(#cat-grad-2)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffb800">MACHINE LEARNING</text>
-      <text x="15" y="45" class="text-secondary">Production / Advanced</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="75" height="24" rx="4" class="tag-secondary"/><text x="37" y="16" text-anchor="middle" class="text-primary">PyTorch</text>
-        <rect x="85" y="0" width="85" height="24" rx="4" class="tag-secondary"/><text x="127" y="16" text-anchor="middle" class="text-primary">TensorFlow</text>
-        <rect x="180" y="0" width="105" height="24" rx="4" class="tag-secondary"/><text x="232" y="16" text-anchor="middle" class="text-primary">scikit-learn</text>
-        <rect x="295" y="0" width="70" height="24" rx="4" class="tag-amber" filter="url(#tag-glow)"/><text x="330" y="16" text-anchor="middle" fill="#fde047" font-weight="600">XGBoost</text>
-        <rect x="15" y="35" width="70" height="24" rx="4" class="tag-secondary"/><text x="50" y="51" text-anchor="middle" class="text-primary">Pandas</text>
-        <rect x="95" y="35" width="70" height="24" rx="4" class="tag-secondary"/><text x="130" y="51" text-anchor="middle" class="text-primary">NumPy</text>
-      </g>
-    </g>
-
-    <!-- Row 3 -->
-    <g transform="translate(50, 370)">
-      <rect x="0" y="0" width="425" height="100" rx="12" fill="url(#cat-grad-1)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600" fill="#3fb950">DATABASES</text>
-      <text x="15" y="45" class="text-secondary">Production-proficient</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="90" height="24" rx="4" class="tag-secondary"/><text x="45" y="16" text-anchor="middle" class="text-primary">PostgreSQL</text>
-        <rect x="100" y="0" width="60" height="24" rx="4" class="tag-secondary"/><text x="130" y="16" text-anchor="middle" class="text-primary">Redis</text>
-        <rect x="170" y="0" width="80" height="24" rx="4" class="tag-secondary"/><text x="210" y="16" text-anchor="middle" class="text-primary">ChromaDB</text>
-      </g>
-    </g>
-
-    <g transform="translate(525, 370)">
-      <rect x="0" y="0" width="425" height="100" rx="12" fill="url(#cat-grad-2)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600">INFRASTRUCTURE</text>
-      <text x="15" y="45" class="text-secondary">Production / Hands-on</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="50" height="24" rx="4" class="tag-secondary"/><text x="25" y="16" text-anchor="middle" class="text-primary">AWS</text>
-        <rect x="60" y="0" width="60" height="24" rx="4" class="tag-secondary"/><text x="90" y="16" text-anchor="middle" class="text-primary">Docker</text>
-        <rect x="130" y="0" width="50" height="24" rx="4" class="tag-secondary"/><text x="155" y="16" text-anchor="middle" class="text-primary">Linux</text>
-        <rect x="190" y="0" width="110" height="24" rx="4" class="tag-secondary"/><text x="245" y="16" text-anchor="middle" class="text-primary">GitHub Actions</text>
-        <rect x="310" y="0" width="75" height="24" rx="4" class="tag-secondary"/><text x="347" y="16" text-anchor="middle" class="text-primary">Terraform</text>
-      </g>
-    </g>
-
-    <!-- Row 4 -->
-    <g transform="translate(50, 490)">
-      <rect x="0" y="0" width="425" height="100" rx="12" fill="url(#cat-grad-1)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600">OBSERVABILITY</text>
-      <text x="15" y="45" class="text-secondary">Production-proficient</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="120" height="24" rx="4" class="tag-primary" filter="url(#tag-glow)"/><text x="60" y="16" text-anchor="middle" class="text-primary" font-weight="600">OpenTelemetry</text>
-        <rect x="130" y="0" width="70" height="24" rx="4" class="tag-secondary"/><text x="165" y="16" text-anchor="middle" class="text-primary">Grafana</text>
-        <rect x="210" y="0" width="55" height="24" rx="4" class="tag-secondary"/><text x="237" y="16" text-anchor="middle" class="text-primary">Loki</text>
-        <rect x="275" y="0" width="80" height="24" rx="4" class="tag-secondary"/><text x="315" y="16" text-anchor="middle" class="text-primary">Prometheus</text>
-        <rect x="365" y="0" width="60" height="24" rx="4" class="tag-secondary"/><text x="395" y="16" text-anchor="middle" class="text-primary">MLflow</text>
-      </g>
-    </g>
-
-    <g transform="translate(525, 490)">
-      <rect x="0" y="0" width="425" height="100" rx="12" fill="url(#cat-grad-2)" stroke="#30363d" stroke-width="1" filter="url(#card-shadow)"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600">CLOUD &amp; PLATFORM</text>
-      <text x="15" y="45" class="text-secondary">Production / Hands-on</text>
-      <g transform="translate(15, 55)">
-        <rect x="0" y="0" width="50" height="24" rx="4" class="tag-secondary"/><text x="25" y="16" text-anchor="middle" class="text-primary">AWS</text>
-        <rect x="60" y="0" width="65" height="24" rx="4" class="tag-secondary"/><text x="92" y="16" text-anchor="middle" class="text-primary">Vercel</text>
-        <rect x="135" y="0" width="105" height="24" rx="4" class="tag-secondary"/><text x="187" y="16" text-anchor="middle" class="text-primary">GitHub Pages</text>
-      </g>
-    </g>
-
-    <!-- Exposure Row -->
-    <g transform="translate(50, 610)">
-      <rect x="0" y="0" width="900" height="70" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="5,5"/>
-      <text x="15" y="28" class="section-title" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="600" fill="#8b949e">EXPOSURE (Hands-on Coursework / Training)</text>
-      <g transform="translate(15, 40)" class="text-secondary" font-size="10">
-        <text x="0" y="0">Kubernetes</text>
-        <text x="90" y="0">Kafka</text>
-        <text x="150" y="0">Airflow</text>
-        <text x="220" y="0">Prefect</text>
-        <text x="290" y="0">DVC</text>
-        <text x="340" y="0">MLflow (Advanced)</text>
-      </g>
-    </g>
+  <rect x="2" y="2" width="836" height="384" rx="16" class="bg-canvas"/>
+  <rect x="2" y="2" width="836" height="384" rx="16" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <g class="tile-card">
+    <rect x="12" y="14" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="30" cy="35" r="4" fill="var(--cyan)"/>
+    <text x="42" y="38.5" font-size="12.5" font-weight="600" class="text-main">Languages &amp; Core</text>
+    <text x="262" y="38" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">CORE</text>
+    <g><rect x="26" y="54" width="57" height="23" rx="6" class="pill-primary-bg"/><text x="54.5" y="69.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">Python</text></g><g><rect x="90" y="54" width="39" height="23" rx="6" class="pill-exp-bg"/><text x="109.5" y="69.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">SQL</text></g><g><rect x="26" y="83" width="82" height="23" rx="6" class="pill-exp-bg"/><text x="67.0" y="98.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">TypeScript</text></g><g><rect x="115" y="83" width="45" height="23" rx="6" class="pill-exp-bg"/><text x="137.5" y="98.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Bash</text></g>
   </g>
-
-  <!-- Legend -->
-  <g transform="translate(50, 690)" font-family="JetBrains Mono, monospace" font-size="10">
-    <rect x="0" y="0" width="20" height="12" rx="2" class="tag-primary"/>
-    <text x="30" y="10" class="legend-primary">Production-Proficient (Primary)</text>
-    <rect x="250" y="0" width="20" height="12" rx="2" class="tag-ai"/>
-    <text x="280" y="10" class="legend-ai">AI/ML Core</text>
-    <rect x="420" y="0" width="20" height="12" rx="2" class="tag-amber"/>
-    <text x="450" y="10" class="legend-ml">ML Specialized</text>
-    <rect x="580" y="0" width="20" height="12" rx="2" class="tag-secondary"/>
-    <text x="610" y="10" class="legend-exposure">Hands-on / Exposure</text>
+  <g class="tile-card">
+    <rect x="288" y="14" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="306" cy="35" r="4" fill="var(--violet)"/>
+    <text x="318" y="38.5" font-size="12.5" font-weight="600" class="text-main">LLM &amp; RAG Systems</text>
+    <text x="538" y="38" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">LLM</text>
+    <g><rect x="302" y="54" width="76" height="23" rx="6" class="pill-ai-bg"/><text x="340.0" y="69.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">LangChain</text></g><g><rect x="385" y="54" width="70" height="23" rx="6" class="pill-ai-bg"/><text x="420.0" y="69.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">ChromaDB</text></g><g><rect x="302" y="83" width="82" height="23" rx="6" class="pill-exp-bg"/><text x="343.0" y="98.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">OpenAI API</text></g><g><rect x="391" y="83" width="57" height="23" rx="6" class="pill-exp-bg"/><text x="419.5" y="98.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Ollama</text></g>
   </g>
+  <g class="tile-card">
+    <rect x="564" y="14" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="582" cy="35" r="4" fill="var(--violet)"/>
+    <text x="594" y="38.5" font-size="12.5" font-weight="600" class="text-main">Agentic AI</text>
+    <text x="814" y="38" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">AGENTS</text>
+    <g><rect x="578" y="54" width="76" height="23" rx="6" class="pill-ai-bg"/><text x="616.0" y="69.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">LangGraph</text></g><g><rect x="661" y="54" width="63" height="23" rx="6" class="pill-ai-bg"/><text x="692.5" y="69.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">AutoGen</text></g><g><rect x="578" y="83" width="57" height="23" rx="6" class="pill-ai-bg"/><text x="606.5" y="98.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">CrewAI</text></g><g><rect x="642" y="83" width="63" height="23" rx="6" class="pill-exp-bg"/><text x="673.5" y="98.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">AutoGPT</text></g>
+  </g>
+  <g class="tile-card">
+    <rect x="12" y="130" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="30" cy="151" r="4" fill="var(--cyan)"/>
+    <text x="42" y="154.5" font-size="12.5" font-weight="600" class="text-main">Backend Systems</text>
+    <text x="262" y="154" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">API</text>
+    <g><rect x="26" y="170" width="63" height="23" rx="6" class="pill-primary-bg"/><text x="57.5" y="185.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">FastAPI</text></g><g><rect x="96" y="170" width="57" height="23" rx="6" class="pill-exp-bg"/><text x="124.5" y="185.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Celery</text></g><g><rect x="26" y="199" width="70" height="23" rx="6" class="pill-exp-bg"/><text x="61.0" y="214.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">RabbitMQ</text></g><g><rect x="103" y="199" width="51" height="23" rx="6" class="pill-exp-bg"/><text x="128.5" y="214.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Nginx</text></g>
+  </g>
+  <g class="tile-card">
+    <rect x="288" y="130" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="306" cy="151" r="4" fill="var(--emerald)"/>
+    <text x="318" y="154.5" font-size="12.5" font-weight="600" class="text-main">Databases &amp; Cache</text>
+    <text x="538" y="154" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">DATA</text>
+    <g><rect x="302" y="170" width="82" height="23" rx="6" class="pill-primary-bg"/><text x="343.0" y="185.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">PostgreSQL</text></g><g><rect x="391" y="170" width="51" height="23" rx="6" class="pill-exp-bg"/><text x="416.5" y="185.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Redis</text></g><g><rect x="302" y="199" width="70" height="23" rx="6" class="pill-exp-bg"/><text x="337.0" y="214.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">ChromaDB</text></g>
+  </g>
+  <g class="tile-card">
+    <rect x="564" y="130" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="582" cy="151" r="4" fill="var(--amber)"/>
+    <text x="594" y="154.5" font-size="12.5" font-weight="600" class="text-main">ML &amp; Data Science</text>
+    <text x="814" y="154" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">ML</text>
+    <g><rect x="578" y="170" width="63" height="23" rx="6" class="pill-ml-bg"/><text x="609.5" y="185.0" text-anchor="middle" font-size="10.0" class="pill-ml-txt">XGBoost</text></g><g><rect x="648" y="170" width="63" height="23" rx="6" class="pill-ai-bg"/><text x="679.5" y="185.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">PyTorch</text></g><g><rect x="578" y="199" width="94" height="23" rx="6" class="pill-exp-bg"/><text x="625.0" y="214.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">scikit-learn</text></g><g><rect x="679" y="199" width="57" height="23" rx="6" class="pill-exp-bg"/><text x="707.5" y="214.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Pandas</text></g>
+  </g>
+  <g class="tile-card">
+    <rect x="12" y="246" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="30" cy="267" r="4" fill="var(--cyan)"/>
+    <text x="42" y="270.5" font-size="12.5" font-weight="600" class="text-main">Observability &amp; Eval</text>
+    <text x="262" y="270" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">OTEL</text>
+    <g><rect x="26" y="286" width="101" height="23" rx="6" class="pill-primary-bg"/><text x="76.5" y="301.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">OpenTelemetry</text></g><g><rect x="134" y="286" width="63" height="23" rx="6" class="pill-exp-bg"/><text x="165.5" y="301.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Grafana</text></g><g><rect x="26" y="315" width="45" height="23" rx="6" class="pill-exp-bg"/><text x="48.5" y="330.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Loki</text></g><g><rect x="78" y="315" width="82" height="23" rx="6" class="pill-exp-bg"/><text x="119.0" y="330.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Prometheus</text></g>
+  </g>
+  <g class="tile-card">
+    <rect x="288" y="246" width="264" height="106" rx="14" class="bg-bento"/>
+    <circle cx="306" cy="267" r="4" fill="var(--blue)"/>
+    <text x="318" y="270.5" font-size="12.5" font-weight="600" class="text-main">Cloud &amp; Infra</text>
+    <text x="538" y="270" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">INFRA</text>
+    <g><rect x="302" y="286" width="57" height="23" rx="6" class="pill-primary-bg"/><text x="330.5" y="301.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">Docker</text></g><g><rect x="366" y="286" width="39" height="23" rx="6" class="pill-exp-bg"/><text x="385.5" y="301.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">AWS</text></g><g><rect x="302" y="315" width="107" height="23" rx="6" class="pill-exp-bg"/><text x="355.5" y="330.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">GitHub Actions</text></g><g><rect x="416" y="315" width="51" height="23" rx="6" class="pill-exp-bg"/><text x="441.5" y="330.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Linux</text></g>
+  </g>
+  <g class="tile-card">
+    <rect x="564" y="246" width="264" height="106" rx="14" class="bg-bento-dashed"/>
+    <circle cx="582" cy="267" r="4" fill="var(--muted)"/>
+    <text x="594" y="270.5" font-size="12.5" font-weight="600" class="text-main">Workflow &amp; Exposure</text>
+    <text x="814" y="270" text-anchor="end" font-size="9.5" letter-spacing="0.7" class="text-mono-muted">HANDS-ON</text>
+    <g><rect x="578" y="286" width="63" height="23" rx="6" class="pill-exp-bg"/><text x="609.5" y="301.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Airflow</text></g><g><rect x="648" y="286" width="82" height="23" rx="6" class="pill-exp-bg"/><text x="689.0" y="301.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Kubernetes</text></g><g><rect x="578" y="315" width="51" height="23" rx="6" class="pill-exp-bg"/><text x="603.5" y="330.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">Kafka</text></g><g><rect x="636" y="315" width="57" height="23" rx="6" class="pill-exp-bg"/><text x="664.5" y="330.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">MLflow</text></g>
+  </g>
+  <g><rect x="24" y="358" width="61" height="20" rx="6" class="pill-primary-bg"/><text x="54.5" y="371.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">Primary</text></g><g><rect x="95" y="358" width="79" height="20" rx="6" class="pill-ai-bg"/><text x="134.5" y="371.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">AI/ML Core</text></g><g><rect x="184" y="358" width="102" height="20" rx="6" class="pill-ml-bg"/><text x="235.0" y="371.3" text-anchor="middle" font-size="9.5" class="pill-ml-txt">ML Specialized</text></g><g><rect x="296" y="358" width="67" height="20" rx="6" class="pill-exp-bg"/><text x="329.5" y="371.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">Exposure</text></g>
+  <text x="816" y="371.5" text-anchor="end" font-size="10" class="text-mono-muted">9 Categories · Production-verified tiers</text>
 </svg>

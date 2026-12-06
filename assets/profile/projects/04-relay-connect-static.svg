@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 174" width="408" height="174" role="img" aria-labelledby="proj-title proj-desc">
+  <title id="proj-title">relay-connect</title>
+  <desc id="proj-desc">Dead-simple, secure remote connections &amp; deploys with zero open ports, zero stored passwords, and gRPC mesh. (static fallback)</desc>
+  <style>
+    :root {
+      --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #09090B; --bento: #18181B; --sub: #121216; --border: #27272A; --border-soft: #3F3F46; --text: #FAFAFA; --muted: #A1A1AA; --subtle-text: #71717A; --grad-start: #8B5CF6; --grad-end: #06B6D4; --cyan: #06B6D4; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --blue: #3B82F6; --primary-text: #FAFAFA; --ai-text: #DDD6FE; --ml-text: #FDE68A; --exp-fill: #27272A; --exp-stroke: #3F3F46; --exp-text: #A1A1AA;
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+      }
+    }
+    .bg-canvas { fill: var(--canvas); }
+    .bg-bento { fill: var(--bento); stroke: var(--border); stroke-width: 1; }
+    .bg-bento-dashed { fill: var(--bento); stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bg-sub { fill: var(--sub); stroke: var(--border); stroke-width: 1; }
+    .text-main { fill: var(--text); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .text-muted { fill: var(--muted); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .text-mono { fill: var(--text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-mono-muted { fill: var(--muted); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .divider { stroke: var(--border); stroke-width: 1; }
+    .pill-primary-bg { fill: url(#grad-pill); stroke: var(--grad-end); stroke-opacity: 0.55; stroke-width: 1; }
+    .pill-primary-txt { fill: var(--primary-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .pill-ai-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill-ml-bg { fill: var(--amber); fill-opacity: 0.14; stroke: var(--amber); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ml-txt { fill: var(--ml-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill-exp-bg { fill: var(--exp-fill); fill-opacity: 0.65; stroke: var(--exp-stroke); stroke-width: 1; }
+    .pill-exp-txt { fill: var(--exp-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .tile-card { transition: transform 0.2s ease; }
+    .tile-card:hover { transform: translateY(-2px); }
+  </style>
+  <defs>
+    <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="grad-pill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="grad-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="hero-glow-violet" cx="22%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-glow-cyan" cx="76%" cy="72%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.10"/>
+    </linearGradient>
+    <clipPath id="proj-clip"><rect x="2" y="2" width="404" height="170" rx="14"/></clipPath>
+  </defs>
+  <g class="tile-card">
+    <rect x="2" y="2" width="404" height="170" rx="14" class="bg-bento"/>
+    <g clip-path="url(#proj-clip)">
+      <rect x="2" y="2" width="404" height="2" fill="url(#grad-accent)" class=""/>
+    </g>
+    <g><rect x="20" y="18" width="85" height="22" rx="6" class="pill-primary-bg"/><text x="62.5" y="32.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">CLI · INFRA</text></g>
+    <text x="388" y="32.5" text-anchor="end" font-size="10" class="text-mono-muted">GitHub Repo ↗</text>
+    <text x="20" y="64" font-size="15" font-weight="700" class="text-main">relay-connect</text>
+    <text x="20" y="87" font-size="11.5" class="text-muted">Dead-simple, secure remote connections &amp; deploys with</text>
+    <text x="20" y="104" font-size="11.5" class="text-muted">zero open ports, zero stored passwords, and gRPC mesh.</text>
+    <line x1="20" y1="122" x2="388" y2="122" class="divider"/>
+    <g><rect x="20" y="134" width="55" height="22" rx="6" class="pill-primary-bg"/><text x="47.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">Python</text></g><g><rect x="81" y="134" width="61" height="22" rx="6" class="pill-primary-bg"/><text x="111.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">FastAPI</text></g><g><rect x="148" y="134" width="44" height="22" rx="6" class="pill-exp-bg"/><text x="170.0" y="148.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">gRPC</text></g><g><rect x="198" y="134" width="91" height="22" rx="6" class="pill-exp-bg"/><text x="243.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">Service Mesh</text></g>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 # Hardik Sankhla
 
-**AI Systems Engineer** · LLM Engineering · Agentic AI · Backend Infrastructure · Observability  
+**AI Systems Engineer** · LLM Engineering · Agentic AI · Backend Infrastructure · Observability<br/>
 Jodhpur, India · UTC+5:30
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hardik%20Sankhla-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/hardik-sankhla)
@@ -10,149 +10,198 @@ Jodhpur, India · UTC+5:30
 [![Email](https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:datascientist.hardiksankhla@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-hardik--sankhla.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://hardik-sankhla.vercel.app)
 
-</div>
+<br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-light.svg">
-  <img alt="Hardik Sankhla — AI Systems Engineer" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-static.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-light.svg?v=3">
+  <img alt="Hardik Sankhla — AI Systems Engineer" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/hero-static.svg?v=3" width="100%">
 </picture>
+
+</div>
 
 ---
 
 ## 🎯 Current Engineering Focus
 
-| Area | Description |
-|------|-------------|
-| **LLM Systems & RAG** | Retrieval-augmented generation, evaluation frameworks, production deployment patterns |
-| **Agentic AI** | Multi-agent orchestration, LangGraph, AutoGen, tool integration, evaluation |
-| **Backend Engineering** | FastAPI, PostgreSQL, Redis, RabbitMQ, Celery, async patterns, API design |
-| **AI Infrastructure** | OpenTelemetry instrumentation, container orchestration, CI/CD, cost optimization |
-| **Production ML** | MLOps pipelines, model monitoring, automated retraining, A/B testing |
-| **Research Engineering** | System design, reproducibility, benchmarking, technical writing |
+| Domain | Systems & Execution |
+| :--- | :--- |
+| **LLM Systems & RAG** | Retrieval-augmented generation, query rewriting, grounding, evaluation harnesses, production deployment |
+| **Agentic AI** | Multi-agent orchestration (`LangGraph`, `AutoGen`, `CrewAI`), tool calling, state recovery, agent evals |
+| **Backend Engineering** | Async `FastAPI`, `PostgreSQL`, `Redis`, `RabbitMQ`, `Celery`, service communication & API design |
+| **AI Infrastructure** | `OpenTelemetry` instrumentation, `Grafana` / `Loki` / `Prometheus` (LGTM), Docker, CI/CD release gates |
+| **Production ML** | End-to-end MLOps (`XGBoost`, `Airflow`), drift indicators, feature validation, containerized serving |
+| **Research Engineering** | Reproducible benchmarks, system design documentation, technical writing |
 
 ---
 
 ## 🏗️ System Architecture
 
+<div align="center">
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture-static.svg">
-  <img alt="AI Systems Engineering Architecture" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture-static.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture.svg?v=3">
+  <img alt="AI Systems Engineering Architecture" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/architecture-static.svg?v=3" width="100%">
 </picture>
+
+</div>
 
 ---
 
 ## 🚀 Featured Engineering Projects
 
-### Tier 1: Canonical Engineering Projects
+<div align="center">
 
-#### 1. LLM Evaluation & Observability Pipeline
-**Repository:** `github.com/Hardik-Sankhla/llm-eval-observability`  
-**Stack:** `Python` `FastAPI` `OpenTelemetry` `PostgreSQL` `LangGraph`
+<a href="https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/llm-evaluation-observability-pipeline.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/01-llm-eval-observability.svg?v=3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/01-llm-eval-observability.svg?v=3">
+    <img alt="LLM Evaluation &amp; Observability Pipeline" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/01-llm-eval-observability-static.svg?v=3" width="100%">
+  </picture>
+</a>
 
-Evaluation and telemetry framework for LLM releases. Implements offline evaluation harness with versioned test cases, OpenTelemetry instrumentation for production traces and semantic attributes, quality scorecards with policy-compliance checks, and automated regression gates in deployment workflows. Designed to make model updates safer through repeatable quality baselines and centralized request/failure telemetry.
+<a href="https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/ai-powered-chatbot.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/02-ai-powered-chatbot.svg?v=3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/02-ai-powered-chatbot.svg?v=3">
+    <img alt="AI-Powered Chatbot" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/02-ai-powered-chatbot-static.svg?v=3" width="406">
+  </picture>
+</a>
+<a href="https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/predictive-maintenance-mlops-system.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/03-predictive-maintenance-mlops.svg?v=3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/03-predictive-maintenance-mlops.svg?v=3">
+    <img alt="Predictive Maintenance MLOps System" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/03-predictive-maintenance-mlops-static.svg?v=3" width="406">
+  </picture>
+</a>
 
-**Architecture:** Offline evaluation runner → API instrumentation layer (OTel) → Metrics storage & trend dashboards → Release gate logic blocking rollout on critical threshold regression.
+<a href="https://github.com/Hardik-Sankhla/relay-connect">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/04-relay-connect.svg?v=3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/04-relay-connect.svg?v=3">
+    <img alt="relay-connect" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/04-relay-connect-static.svg?v=3" width="406">
+  </picture>
+</a>
+<a href="https://github.com/Hardik-Sankhla/Mastering-Agentic-Design-Patterns-with-Hands-on-Projects">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/05-agentic-design-patterns.svg?v=3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/05-agentic-design-patterns.svg?v=3">
+    <img alt="Mastering Agentic Design Patterns" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/projects/05-agentic-design-patterns-static.svg?v=3" width="406">
+  </picture>
+</a>
 
----
+</div>
 
-#### 2. AI-Powered Chatbot
-**Repository:** `github.com/Hardik-Sankhla/ai-powered-chatbot`  
-**Stack:** `Python` `LangChain` `OpenAI` `FastAPI` `ChromaDB`
+<details>
+<summary><strong>Project Architecture &amp; Verification Index</strong> (Tier 1 Canonical Case Studies + Tier 2 Public Repositories)</summary>
 
-Context-aware support assistant with retrieval-augmented generation, conversational memory, and safety guardrails. Features query rewriting and ranking for retrieval, session-aware context preservation, prompt templates with response constraints for brand-safe outputs, and evaluation checkpoints to detect hallucination-heavy variants. In pilot workflows, reduced first-response time for repetitive queries by approximately 35% and improved multi-turn relevance through grounding.
+1. **[LLM Evaluation &amp; Observability Pipeline](https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/llm-evaluation-observability-pipeline.md)** *(Tier 1 Case Study)* — Offline evaluation harness with versioned test cases, OpenTelemetry trace instrumentation, policy scorecards, and release gates blocking threshold regressions (`Python`, `FastAPI`, `OpenTelemetry`, `PostgreSQL`, `LangGraph`).
+2. **[AI-Powered Chatbot](https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/ai-powered-chatbot.md)** *(Tier 1 Case Study)* — RAG assistant with query rewriting, session memory, and safety guardrails; reduced first-response time for repetitive queries by ~35% in pilot workflows (`Python`, `LangChain`, `OpenAI`, `FastAPI`, `ChromaDB`).
+3. **[Predictive Maintenance MLOps System](https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/predictive-maintenance-mlops-system.md)** *(Tier 1 Case Study)* — Failure-risk prediction with validated sensor feature pipelines, drift indicators, Airflow-scheduled retraining, and containerized inference (`Python`, `XGBoost`, `Airflow`, `Docker`, `FastAPI`).
+4. **[relay-connect](https://github.com/Hardik-Sankhla/relay-connect)** *(Tier 2 Public Repo)* — Secure remote connections and deploys with zero open ports and zero stored passwords (`Python`, `FastAPI`, `gRPC`, `Service Mesh`).
+5. **[Mastering Agentic Design Patterns](https://github.com/Hardik-Sankhla/Mastering-Agentic-Design-Patterns-with-Hands-on-Projects)** *(Tier 2 Public Repo)* — Hands-on implementations across multi-agent orchestration, tool integration, and evaluation (`AutoGen`, `LangGraph`, `CrewAI`, `AutoGPT`, `IBM Bee`).
 
-**Architecture:** FastAPI channel integration layer → Retrieval layer (indexed knowledge + context assembly) → LLM orchestration (prompt construction, grounding, formatting) → Observability layer (latency, failure classes, answer-quality checks).
-
----
-
-#### 3. Predictive Maintenance MLOps System
-**Repository:** `github.com/Hardik-Sankhla/predictive-maintenance-mlops`  
-**Stack:** `Python` `XGBoost` `Airflow` `Docker` `FastAPI`
-
-End-to-end MLOps pipeline for failure-risk prediction with automated retraining orchestration. Includes sensor data ingestion, feature engineering with validation checks and drift indicators, Airflow-scheduled model retraining with data quality gates, and containerized inference endpoints integrated with maintenance planning workflows. During pilot operation windows, reduced reactive maintenance interventions and standardized retraining/validation/deployment for stable model lifecycle management.
-
-**Architecture:** Data ingestion jobs → Feature engineering layer (validation + drift indicators) → Airflow training/retraining orchestration → Containerized inference endpoint → Maintenance planning integration.
-
----
-
-### Tier 2: Additional Public Repositories
-
-#### 4. relay-connect
-**Repository:** `github.com/Hardik-Sankhla/relay-connect`  
-**Stack:** `Python` `FastAPI` `gRPC` `Service Mesh`
-
-Dead-simple, secure remote connections and deploys with zero open ports and zero stored passwords. Service communication layer demonstrating backend infrastructure patterns for distributed systems.
-
----
-
-#### 5. Mastering Agentic Design Patterns
-**Repository:** `github.com/Hardik-Sankhla/Mastering-Agentic-Design-Patterns-with-Hands-on-Projects`  
-**Stack:** `AutoGen` `LangGraph` `CrewAI` `AutoGPT` `IBM Bee`
-
-Hands-on implementations of agentic AI patterns: multi-agent orchestration, tool integration, evaluation frameworks. Practical coursework covering AutoGen, LangGraph, CrewAI, and AutoGPT architectures.
+</details>
 
 ---
 
 ## 🛠️ Technical Ecosystem
 
+<div align="center">
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/technology-stack.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/technology-stack-static.svg">
-  <img alt="Technical Ecosystem" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/technology-stack-static.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/01-languages.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/01-languages.svg?v=3">
+  <img alt="Languages &amp; Core" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/01-languages-static.svg?v=3" width="268">
 </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/02-llm-rag.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/02-llm-rag.svg?v=3">
+  <img alt="LLM &amp; RAG Systems" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/02-llm-rag-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/03-agentic-ai.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/03-agentic-ai.svg?v=3">
+  <img alt="Agentic AI" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/03-agentic-ai-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/04-backend.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/04-backend.svg?v=3">
+  <img alt="Backend Systems" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/04-backend-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/05-databases.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/05-databases.svg?v=3">
+  <img alt="Databases &amp; Cache" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/05-databases-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/06-ml-data.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/06-ml-data.svg?v=3">
+  <img alt="ML &amp; Data Science" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/06-ml-data-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/07-observability.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/07-observability.svg?v=3">
+  <img alt="Observability &amp; Eval" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/07-observability-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/08-cloud-infra.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/08-cloud-infra.svg?v=3">
+  <img alt="Cloud &amp; Infra" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/08-cloud-infra-static.svg?v=3" width="268">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/09-exposure.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/09-exposure.svg?v=3">
+  <img alt="Workflow &amp; Exposure" src="https://raw.githubusercontent.com/Hardik-Sankhla/Hardik-Sankhla/main/assets/profile/tech/09-exposure-static.svg?v=3" width="268">
+</picture>
+
+<br/>
+
+<sub>**Tier System:** `Primary` Production Core · `AI/ML Core` LLM &amp; Agentic Stack · `ML Specialized` Classical &amp; Tabular ML · `Exposure` Coursework &amp; Training</sub>
+
+</div>
 
 ---
 
 ## 📈 Engineering Journey
 
-### AI Engineer — Gyan Netra (Gyannetra Pvt Ltd)
-**Sep 2025 – Feb 2026** · Paid Internship  
-Building LLM applications, agentic workflows, and backend infrastructure. Stack: FastAPI, PostgreSQL, Redis, RabbitMQ, Celery, OpenTelemetry, Docker, AWS.
+| Timeline | Role &amp; Organization | Scope &amp; Stack |
+| :--- | :--- | :--- |
+| **Sep 2025 – Feb 2026** | **AI Engineer** · Gyan Netra (Gyannetra Pvt Ltd) *(Paid Internship)* | LLM applications, agentic workflows, async backend infra (`FastAPI`, `PostgreSQL`, `Redis`, `RabbitMQ`, `Celery`, `OpenTelemetry`, `Docker`, `AWS`) |
+| **Nov 2024 – Aug 2025** | **AI Intern (Phased)** · Gyan Netra (Gyannetra Pvt Ltd) | **Phase 1 (Nov 2024 – Apr 2025, Unpaid):** FastAPI backend APIs, database schema design.<br>**Phase 2 (May – Aug 2025, Paid):** Production debugging, LGTM observability, `Redis`/`RabbitMQ`/`Celery` |
+| **Apr – Sep 2025** | **Training / Coursework** · School of AI *(Unpaid)* | Multi-agent orchestration, RAG pipelines, evaluation frameworks (`AutoGen`, `LangGraph`, `CrewAI`, `AutoGPT`) |
+| **Jul – Sep 2023** | **AWS Cloud Computing Intern** · LinuxWorld Informatics *(Paid Training)* | `EC2`, `EBS`, `S3`, `EFS`, snapshots, `IAM`, `VPC`; AWS AI services (`Rekognition`, `Comprehend`, `Transcribe`, `Translate`, `Forecast`) |
+| **May – Jun 2023** | **Frontend Developer Intern** · SEED Infotech Ltd *(Paid Training)* | Responsive web UIs with `HTML`, `CSS`, `Bootstrap`, `JavaScript` |
 
-### AI Intern (Phased) — Gyan Netra (Gyannetra Pvt Ltd)
-**Nov 2024 – Aug 2025**  
-**Phase 1 (Nov 2024 – Apr 2025, Unpaid):** Self-driven FastAPI backend development, CRUD APIs, database design.  
-**Phase 2 (May – Aug 2025, Paid):** Production debugging, AI-assisted development, observability (LGTM stack), Redis/RabbitMQ/Celery integration.
-
-### Training / Coursework — School of AI
-**Apr – Sep 2025** · Unpaid  
-Agentic AI patterns: AutoGen, LangGraph, CrewAI, AutoGPT. Multi-agent orchestration, RAG pipelines, evaluation frameworks.
-
-### AWS Cloud Computing Intern — LinuxWorld Informatics
-**Jul – Sep 2023** · Paid Training  
-Infrastructure: EC2, EBS, S3, EFS, snapshots, IAM, VPC. AI Services: Rekognition, Comprehend, Transcribe, Translate, Forecast.
-
-### Frontend Developer Intern — SEED Infotech Ltd
-**May – Jun 2023** · Paid Training  
-Responsive UIs: HTML, CSS, Bootstrap, JavaScript. User engagement optimization.
-
-### Education
-**B.Tech in Computer Science & Engineering (Data Science)**  
-JIET Institute of Design & Technology, Jodhpur  
-**2021 – 2025** · Degree completion / final academic documentation pending verification  
-Roll: 21EJDDS137 · Enrollment: 21E1JDDSM40P010
+### 🎓 Education
+**B.Tech in Computer Science &amp; Engineering (Data Science)** — JIET Institute of Design &amp; Technology, Jodhpur<br/>
+**2021 – 2025** · Degree completion / final academic documentation pending verification<br/>
+`Roll: 21EJDDS137` · `Enrollment: 21E1JDDSM40P010`
 
 ---
 
 ## 🔨 Currently Building
 
-| Project | Description | Stack |
-|---------|-------------|-------|
-| **Agentic Evaluation Framework** | Custom metrics and benchmarking for multi-agent systems using LangGraph. Automated regression detection for agent behaviors. | `LangGraph` `AutoGen` `Custom Metrics` |
-| **Production RAG Benchmarking** | Standardized evaluation suite for RAG pipelines: retrieval accuracy, generation quality, latency, cost. CI/CD integration. | `RAG` `FastAPI` `CI/CD` |
-| **Distributed Tracing for Agents** | OpenTelemetry instrumentation for multi-agent workflows. Cross-agent context propagation, span correlation, performance analysis. | `OpenTelemetry` `LangGraph` `Grafana` |
+| Initiative | Focus | Stack |
+| :--- | :--- | :--- |
+| **Agentic Evaluation Framework** | Custom regression metrics and deterministic benchmarking for multi-agent graphs | `LangGraph` `AutoGen` `Custom Metrics` |
+| **Production RAG Benchmarking** | Standardized evaluation suite measuring retrieval accuracy, grounding, latency &amp; cost in CI/CD | `RAG` `FastAPI` `CI/CD` |
+| **Distributed Tracing for Agents** | OpenTelemetry span correlation and cross-agent context propagation with Grafana LGTM | `OpenTelemetry` `LangGraph` `Grafana` |
 
 ---
 
 ## 🔗 Connect
+
+<div align="center">
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-hardik--sankhla.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://hardik-sankhla.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-Hardik--Sankhla-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hardik-Sankhla)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hardik%20Sankhla-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/hardik-sankhla)
 [![Email](https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:datascientist.hardiksankhla@gmail.com)
 
----
+<br/>
 
 > **"I build systems that think, models that evolve, and algorithms that predict."**
+
+</div>

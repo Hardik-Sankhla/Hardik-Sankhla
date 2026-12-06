@@ -1,0 +1,21 @@
+# Hermes Monthly Creative Refresh — GitHub Profile
+# Schedule: 1st of every month at 09:30 Asia/Kolkata (IST)
+# Runs: scripts/monthly-refresh.py
+
+[unit]
+description = Monthly GitHub Profile Creative Refresh Suggestion Task
+after = [network-online.target]
+
+[service]
+type = oneshot
+working_directory = /home/hardik-sankhla/github-profile-audit
+exec_start = /usr/bin/python3 scripts/monthly-refresh.py
+
+[timer]
+on_calendar = *-*-01 09:30:00
+timezone = Asia/Kolkata
+persistent = true
+description = Monthly GitHub Profile Creative Refresh at 09:30 IST on the 1st
+
+[install]
+wanted_by = timers.target

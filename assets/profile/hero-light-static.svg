@@ -1,70 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-title hero-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Hardik Sankhla — AI Systems Engineer</title>
-  <desc id="hero-desc">Terminal-style hero banner showing engineering focus areas (light theme)</desc>
-  
-  <!-- Background -->
-  <rect width="100%" height="100%" fill="#ffffff"/>
-  
-  <!-- Grid pattern -->
+  <desc id="hero-desc">Kinetic Bento hero card for Hardik Sankhla, AI Systems Engineer specializing in LLM systems, agentic AI, backend infrastructure, and observability (static fallback)</desc>
+  <style>
+    .bg-canvas { fill: #FAFAFA; }
+    .bg-bento { fill: #FFFFFF; stroke: #E4E4E7; stroke-width: 1; }
+    .bg-sub { fill: #F4F4F5; stroke: #E4E4E7; stroke-width: 1; }
+    .text-main { fill: #09090B; font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .text-muted { fill: #71717A; font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .text-mono { fill: #09090B; font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-mono-muted { fill: #71717A; font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .divider { stroke: #E4E4E7; stroke-width: 1; }
+    .pill-primary-bg { fill: url(#grad-pill); stroke: #0891B2; stroke-opacity: 0.55; stroke-width: 1; }
+    .pill-primary-txt { fill: #09090B; font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .pill-ai-bg { fill: #7C3AED; fill-opacity: 0.14; stroke: #7C3AED; stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-txt { fill: #6D28D9; font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill-ml-bg { fill: #D97706; fill-opacity: 0.14; stroke: #D97706; stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ml-txt { fill: #B45309; font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill-exp-bg { fill: #F4F4F5; fill-opacity: 0.65; stroke: #E4E4E7; stroke-width: 1; }
+    .pill-exp-txt { fill: #52525B; font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+  </style>
   <defs>
-    <pattern id="grid-light" patternUnits="userSpaceOnUse" width="40" height="40">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d0d7de" stroke-width="0.5"/>
-    </pattern>
-    <linearGradient id="accent-gradient-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0969da"/>
-      <stop offset="50%" stop-color="#0078a0"/>
-      <stop offset="100%" stop-color="#b88600"/>
+    <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#0891B2"/>
     </linearGradient>
-    <linearGradient id="text-gradient-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#24292f"/>
-      <stop offset="50%" stop-color="#0969da"/>
-      <stop offset="100%" stop-color="#b88600"/>
+    <linearGradient id="grad-pill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.18"/>
     </linearGradient>
+    <linearGradient id="grad-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="hero-glow-violet" cx="22%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-glow-cyan" cx="76%" cy="72%" r="50%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#0891B2" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.10"/>
+    </linearGradient>
+    <clipPath id="hero-card-clip">
+      <rect x="2" y="2" width="836" height="206" rx="16"/>
+    </clipPath>
   </defs>
-  <rect width="100%" height="100%" fill="url(#grid-light)"/>
-  
-  <!-- Scanline effect -->
-  <line x1="0" y1="140" x2="1200" y2="140" stroke="url(#accent-gradient-light)" stroke-width="1" opacity="0.25"/>
-  
-  <!-- Terminal header -->
-  <g transform="translate(60, 40)">
-    <!-- Window controls -->
-    <circle cx="8" cy="8" r="7" fill="#ff5f57"/>
-    <circle cx="28" cy="8" r="7" fill="#ffbd2e"/>
-    <circle cx="48" cy="8" r="7" fill="#28ca42"/>
-    
-    <!-- Terminal title -->
-    <text x="80" y="16" font-family="JetBrains Mono, Fira Code, monospace" font-size="12" fill="#656d76">~/hardik-sankhla/profile$</text>
+
+  <rect x="2" y="2" width="836" height="206" rx="16" class="bg-canvas"/>
+  <rect x="2" y="2" width="836" height="206" rx="16" class="bg-bento"/>
+
+  <g clip-path="url(#hero-card-clip)">
+    <ellipse cx="190" cy="70" rx="280" ry="130" fill="url(#hero-glow-violet)" class=""/>
+    <ellipse cx="640" cy="150" rx="240" ry="120" fill="url(#hero-glow-cyan)" class=""/>
+    <rect x="2" y="2" width="836" height="3" fill="url(#grad-accent)" class=""/>
+
   </g>
-  
-  <!-- Main content -->
-  <g transform="translate(60, 90)" font-family="JetBrains Mono, Fira Code, monospace">
-    <!-- Prompt line -->
-    <text x="0" y="0" fill="#2da44e" font-size="14">hardik@jodhpur</text>
-    <text x="130" y="0" fill="#656d76" font-size="14">:</text>
-    <text x="140" y="0" fill="#9a6700" font-size="14">~/profile</text>
-    <text x="250" y="0" fill="#656d76" font-size="14">$</text>
-    <text x="270" y="0" fill="#24292f" font-size="14"> cat focus.txt</text>
-    
-    <!-- Output lines -->
-    <text x="20" y="35" fill="url(#text-gradient-light)" font-size="16" font-weight="600">Hardik Sankhla</text>
-    <text x="20" y="60" fill="#656d76" font-size="13">AI Systems Engineer</text>
-    <text x="20" y="80" fill="#0969da" font-size="13">LLM Engineering · Agentic AI · Backend Infrastructure · Observability</text>
-    <text x="20" y="105" fill="#656d76" font-size="12">Jodhpur, India · UTC+5:30</text>
-    
-    <!-- Focus areas as terminal output -->
-    <text x="20" y="140" fill="#0969da" font-size="13">CURRENT_FOCUS=(</text>
-    <text x="40" y="165" fill="#24292f" font-size="12">"LLM Systems &amp; RAG"</text>
-    <text x="40" y="188" fill="#24292f" font-size="12">"Agentic AI / Multi-Agent Orchestration"</text>
-    <text x="40" y="211" fill="#24292f" font-size="12">"Backend Systems (FastAPI, PostgreSQL, Redis)"</text>
-    <text x="40" y="234" fill="#24292f" font-size="12">"AI Infrastructure &amp; Observability (OTel, LGTM)"</text>
-    <text x="40" y="257" fill="#24292f" font-size="12">"Production ML Systems &amp; Evaluation"</text>
-    <text x="20" y="280" fill="#0969da" font-size="13">)</text>
+
+  <!-- Terminal command prompt -->
+  <g font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    <text x="30" y="42" fill="#059669" font-weight="600">hardik@systems</text>
+    <text x="131" y="42" fill="#71717A">:</text>
+    <text x="140" y="42" fill="#7C3AED" font-weight="500">~/ai-infra</text>
+    <text x="213" y="42" fill="#71717A">$</text>
+    <text x="225" y="42" class="text-mono">whoami --focus</text>
+    <rect x="331" y="31" width="7" height="14" rx="1.5" fill="#0891B2" class=""/>
   </g>
-  
-  <!-- Bottom tagline -->
-  <text x="600" y="265" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" fill="#656d76" font-style="italic">"I build systems that think, models that evolve, and algorithms that predict."</text>
-  
-  <!-- Static cursor -->
-  <rect x="400" y="165" width="8" height="18" fill="#0969da" opacity="0.8"/>
+
+  <!-- Main identity -->
+  <text x="30" y="88" font-size="27" font-weight="700" letter-spacing="-0.6" class="text-main">Hardik Sankhla</text>
+  <g>
+    <rect x="276" y="65" width="156" height="26" rx="13" class="pill-primary-bg"/>
+    <text x="354" y="81.5" text-anchor="middle" font-size="11" class="pill-primary-txt">AI Systems Engineer</text>
+  </g>
+
+  <text x="30" y="117" font-size="13" font-weight="500" class="text-muted">LLM Engineering · Agentic AI · Backend Infrastructure · Observability</text>
+
+  <!-- Primary stack pills -->
+  <g><rect x="30" y="148" width="59" height="26" rx="6" class="pill-primary-bg"/><text x="59.5" y="164.7" text-anchor="middle" font-size="10.5" class="pill-primary-txt">Python</text></g><g><rect x="97" y="148" width="79" height="26" rx="6" class="pill-ai-bg"/><text x="136.5" y="164.7" text-anchor="middle" font-size="10.5" class="pill-ai-txt">LangGraph</text></g><g><rect x="184" y="148" width="66" height="26" rx="6" class="pill-primary-bg"/><text x="217.0" y="164.7" text-anchor="middle" font-size="10.5" class="pill-primary-txt">FastAPI</text></g><g><rect x="258" y="148" width="105" height="26" rx="6" class="pill-ai-bg"/><text x="310.5" y="164.7" text-anchor="middle" font-size="10.5" class="pill-ai-txt">OpenTelemetry</text></g><g><rect x="371" y="148" width="85" height="26" rx="6" class="pill-exp-bg"/><text x="413.5" y="164.7" text-anchor="middle" font-size="10.5" class="pill-exp-txt">PostgreSQL</text></g>
+
+  <!-- Right Bento Telemetry Panel -->
+  <rect x="554" y="22" width="256" height="166" rx="12" class="bg-sub"/>
+  <circle cx="574" cy="43" r="4" fill="#059669" class=""/>
+  <text x="586" y="46.5" font-size="10" font-weight="600" letter-spacing="0.9" class="text-mono-muted">SYSTEMS · ACTIVE</text>
+  <line x1="570" y1="58" x2="794" y2="58" class="divider"/>
+
+  <g font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
+    <text x="570" y="80" fill="#71717A">BASE</text>
+    <text x="622" y="80" class="text-mono" font-weight="500">Jodhpur, IN · UTC+5:30</text>
+    <text x="570" y="103" fill="#71717A">FOCUS</text>
+    <text x="622" y="103" class="text-mono" font-weight="500">RAG · Agents · Eval</text>
+    <text x="570" y="126" fill="#71717A">INFRA</text>
+    <text x="622" y="126" class="text-mono" font-weight="500">FastAPI · OTel · LGTM</text>
+  </g>
+
+  <line x1="570" y1="143" x2="794" y2="143" class="divider"/>
+  <text x="570" y="167" font-size="10" font-style="italic" class="text-muted">"Systems that think, models that evolve."</text>
 </svg>

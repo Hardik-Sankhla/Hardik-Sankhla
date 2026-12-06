@@ -17,7 +17,7 @@ RECOMMENDED_ATTRIBUTES = {
     "svg": ["aria-labelledby"],
 }
 
-FORBIDDEN_ELEMENTS = ["script", "iframe"]
+FORBIDDEN_ELEMENTS = ["script", "iframe", "foreignObject"]
 FORBIDDEN_ATTRIBUTES = ["onload", "onclick", "onmouseover", "onerror", "javascript:"]
 
 def validate_svg(filepath):
@@ -94,14 +94,24 @@ def validate_svg(filepath):
     # File size check
     size_kb = filepath.stat().st_size / 1024
     if size_kb > 500:
-        warnings.append(f"Large file size: {size_kb:.1f} KB (consider optimization)")
+        errors.append(f"SVG exceeds 500 KB limit: {size_kb:.1f} KB")
     
     return errors, warnings
+
+def collect_active_svgs():
+    """Collect active SVG files under assets/profile, excluding backup-* folders."""
+    svgs = []
+    for path in sorted(ASSETS_DIR.rglob("*.svg")):
+        rel_parts = path.relative_to(ASSETS_DIR).parts
+        if any(part.startswith("backup-") for part in rel_parts):
+            continue
+        svgs.append(path)
+    return svgs
 
 def main():
     print("🔍 Validating SVG assets...")
     
-    svg_files = list(ASSETS_DIR.glob("*.svg"))
+    svg_files = collect_active_svgs()
     if not svg_files:
         print("  ⚠️  No SVG files found in assets/profile/")
         return 0
@@ -109,20 +119,21 @@ def main():
     all_errors = []
     all_warnings = []
     
-    for svg_file in sorted(svg_files):
-        print(f"  Checking {svg_file.name}...")
+    for svg_file in svg_files:
+        rel_name = str(svg_file.relative_to(ASSETS_DIR))
+        print(f"  Checking {rel_name}...")
         errors, warnings = validate_svg(svg_file)
         
         if errors:
             for e in errors:
                 print(f"    ❌ {e}")
-            all_errors.extend([f"{svg_file.name}: {e}" for e in errors])
+            all_errors.extend([f"{rel_name}: {e}" for e in errors])
         else:
             print(f"    ✅ Valid XML")
         
         for w in warnings:
             print(f"    ⚠️  {w}")
-        all_warnings.extend([f"{svg_file.name}: {w}" for w in warnings])
+        all_warnings.extend([f"{rel_name}: {w}" for w in warnings])
     
     print()
     if all_errors:

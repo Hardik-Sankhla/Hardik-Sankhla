@@ -67,10 +67,10 @@ log "=== Content & Sync Checks ==="
 run_check "README sync (profile → root)" bash -c "diff README.md profile/README.md"
 run_check "Git diff --check" bash -c "git diff --check main..feat/profile-redesign 2>/dev/null || git diff --check"
 
-# Phase 4: SVG asset checks
+# Phase 4: SVG asset checks (exclude backup-* directories)
 log "=== SVG Asset Checks ==="
-SVG_COUNT=$(find assets/profile -name '*.svg' -type f | wc -l)
-run_check "SVG count ($SVG_COUNT files)" bash -c "test $SVG_COUNT -eq 9"
+SVG_COUNT=$(find assets/profile -path 'assets/profile/backup-*' -prune -o -name '*.svg' -type f -print | wc -l)
+run_check "SVG count ($SVG_COUNT active files)" bash -c "test $SVG_COUNT -ge 37"
 
 # Phase 5: Build verification (local only)
 log "=== Local Build Verification ==="

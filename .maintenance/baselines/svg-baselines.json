@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "generated_at_ist": "2026-12-06T07:16:43+05:30",
+  "asset_count": 37,
+  "assets": {
+    "architecture-static.svg": {
+      "sha256": "61e11cc1f68cdbd2f9234e9a532e26cdc29ac6160a1e7b0d7fbee642b4a6fb43",
+      "size_bytes": 12349,
+      "viewBox": "0 0 840 260",
+      "width": "840",
+      "height": "260",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "architecture.svg": {
+      "sha256": "29248e64cfa3d294cdd88b0747648a14e698cd6009423bb96dc42bb8e012e6d3",
+      "size_bytes": 14468,
+      "viewBox": "0 0 840 260",
+      "width": "840",
+      "height": "260",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "hero-dark-static.svg": {
+      "sha256": "3b457a3c4587484a4c41288625da365cc6c29551b2f6120fcda4c2ee62d88c61",
+      "size_bytes": 7352,
+      "viewBox": "0 0 840 210",
+      "width": "840",
+      "height": "210",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "hero-dark.svg": {
+      "sha256": "53b6e8da6ae4976ca50ff3389e0fe7cc669f3fba38ba08aeb882075656946f7c",
+      "size_bytes": 8640,
+      "viewBox": "0 0 840 210",
+      "width": "840",
+      "height": "210",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "hero-light-static.svg": {
+      "sha256": "6f1afb966f4958a3fffc428067c4ffef65f26677f11fc8dafa2a9c4f68ece31b",
+      "size_bytes": 7352,
+      "viewBox": "0 0 840 210",
+      "width": "840",
+      "height": "210",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "hero-light.svg": {
+      "sha256": "4f45820b105bcc26ac22e51c4fa8a76412daebb58e6def678f80e35ba690737a",
+      "size_bytes": 8640,
+      "viewBox": "0 0 840 210",
+      "width": "840",
+      "height": "210",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "hero-static.svg": {
+      "sha256": "d00e3efd1a3b5eaaee83e1c1b8e892f2d0f2f06c6ebceeec5e1980741bc01147",
+      "size_bytes": 9193,
+      "viewBox": "0 0 840 210",
+      "width": "840",
+      "height": "210",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/01-llm-eval-observability-static.svg": {
+      "sha256": "e8d3b298408d5c375434c5dc8fc794a8f08a2640b0ca76201acb0d90726a28fa",
+      "size_bytes": 7924,
+      "viewBox": "0 0 840 166",
+      "width": "840",
+      "height": "166",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/01-llm-eval-observability.svg": {
+      "sha256": "38bbc4a9978243b308c04f789f80cfbf424f7ef81f8fc70f99520a29e2cb5595",
+      "size_bytes": 9179,
+      "viewBox": "0 0 840 166",
+      "width": "840",
+      "height": "166",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/02-ai-powered-chatbot-static.svg": {
+      "sha256": "8191f9ca1f5874e59cd169fb1369f3eaa84bee80cecad8afa1d390995fcb9c16",
+      "size_bytes": 7333,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/02-ai-powered-chatbot.svg": {
+      "sha256": "01c7b73960ed00217dc27b698d5df2dfea9e9745283c747b4d92fbf7a5a208e9",
+      "size_bytes": 8483,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/03-predictive-maintenance-mlops-static.svg": {
+      "sha256": "32ef8eb5c2acc9329b4c1d408d51e824fa7b4e6c1a56b75f7ffb753d5253518d",
+      "size_bytes": 7357,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/03-predictive-maintenance-mlops.svg": {
+      "sha256": "25c52edeb0b434c5c72729041c26bf7dbd38d77f3c7552007c7409be6515ccdb",
+      "size_bytes": 8507,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/04-relay-connect-static.svg": {
+      "sha256": "0a9e98c4a28f113dce13b0491b7a89cc1cfa1a3120495b96bc4e78848a8fd0cf",
+      "size_bytes": 7159,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/04-relay-connect.svg": {
+      "sha256": "75fd67efe054d090f8057208c4affc1d62973138c3df0ed37fe76d782b133e34",
+      "size_bytes": 8309,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/05-agentic-design-patterns-static.svg": {
+      "sha256": "6087b52111fda0517a0fc596c3d69ea027f27b2761cfd1c7b3f53214515fe45f",
+      "size_bytes": 7184,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "projects/05-agentic-design-patterns.svg": {
+      "sha256": "2831d3a63c10ae5deed071007c6a7be73cfd9c237ce7667102768b368836f4d8",
+      "size_bytes": 8334,
+      "viewBox": "0 0 408 174",
+      "width": "408",
+      "height": "174",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/01-languages-static.svg": {
+      "sha256": "fd4b19cf036c8eaab42e982406bad1b60d664f125a528eb5b2df2e3f13885e51",
+      "size_bytes": 6438,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/01-languages.svg": {
+      "sha256": "736d5f6d0ddc57bf64a83d28a58bb6f662f045495d80a10c0093aa8f600cede2",
+      "size_bytes": 7628,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/02-llm-rag-static.svg": {
+      "sha256": "2aafad87f9aba85728e051c56ace0d53c4a4a815dd2da5b35978c8f6fcdc0295",
+      "size_bytes": 6441,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/02-llm-rag.svg": {
+      "sha256": "dfac3a71310e8d5b85fad4331392f7f1cabd18360fbfb9dce375251d5e2dcf5a",
+      "size_bytes": 7631,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/03-agentic-ai-static.svg": {
+      "sha256": "610ed7e6ee905b4846ef5e316d02f59cfdf0d0de4cc441e39dd99195d9ed72ba",
+      "size_bytes": 6404,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/03-agentic-ai.svg": {
+      "sha256": "00ad3676c59de9b82780a977d40edae70bfb87c3cdeebfd81489ac4d6410396d",
+      "size_bytes": 7594,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/04-backend-static.svg": {
+      "sha256": "6c3edf216a181f2fa32a7fd0651eeee4d7e793cb01a843c8261d35cfb7fa7574",
+      "size_bytes": 6425,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/04-backend.svg": {
+      "sha256": "8458b45096ae43a1408d5325f6fa55a9e0b2e7dc7cd84bb24b4573db609eb059",
+      "size_bytes": 7615,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/05-databases-static.svg": {
+      "sha256": "2a15d2f3f347dd68e2501281bcbb07fcebf7004fde9dc81cfb6bdffe158983f6",
+      "size_bytes": 6276,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/05-databases.svg": {
+      "sha256": "b5f0457a87b50602bb33e3c657edfc03e989b276188f5e4661a4504a00201815",
+      "size_bytes": 7466,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/06-ml-data-static.svg": {
+      "sha256": "6ef271dd0613c8e3033e3edcd61aebf39641694e0b9d29de5335e3ba22be9720",
+      "size_bytes": 6438,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/06-ml-data.svg": {
+      "sha256": "1396d444bc9416272560edae5762f7bb37479d828f0018fe57fc7010fd999501",
+      "size_bytes": 7628,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/07-observability-static.svg": {
+      "sha256": "d97ceb2a81d5c522556ef02948be2bb3a06656b909608566b17b5e8accc40e0b",
+      "size_bytes": 6463,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/07-observability.svg": {
+      "sha256": "25262748c5dea9abf38716d1df6e6572eb03a3aff5e8258bb871441ae3920f02",
+      "size_bytes": 7653,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/08-cloud-infra-static.svg": {
+      "sha256": "9365a2afcb1f2ebed6ea8797862996b7ca372754e59231eed05d821f95b4ac29",
+      "size_bytes": 6436,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/08-cloud-infra.svg": {
+      "sha256": "1c59f234a84dca552f5cc8f61872280ece5b2b864ee0be72bd091151ef604b2b",
+      "size_bytes": 7626,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/09-exposure-static.svg": {
+      "sha256": "a9c8d8de7c5e34e29f43239b783f5bbcbb91ad01a82d1c8bfaae6f1841fec0c6",
+      "size_bytes": 6456,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "tech/09-exposure.svg": {
+      "sha256": "04e038a9d45607b3a8a6066082ce77f07bc4e6baeda2a01a7b6f1feb6ca370a4",
+      "size_bytes": 7646,
+      "viewBox": "0 0 268 110",
+      "width": "268",
+      "height": "110",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "technology-stack-static.svg": {
+      "sha256": "f2b7edceceb37fb6195d68b19ad507120d1ffbe715e4321035d1809245be99df",
+      "size_bytes": 16319,
+      "viewBox": "0 0 840 388",
+      "width": "840",
+      "height": "388",
+      "has_foreign_object": false,
+      "has_script": false
+    },
+    "technology-stack.svg": {
+      "sha256": "77101c77f750658488146927b56283aa59d72f9f2895f3faf5f6a6d15cbe0065",
+      "size_bytes": 17917,
+      "viewBox": "0 0 840 388",
+      "width": "840",
+      "height": "388",
+      "has_foreign_object": false,
+      "has_script": false
+    }
+  }
+}

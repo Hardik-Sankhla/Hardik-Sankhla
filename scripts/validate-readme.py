@@ -46,10 +46,10 @@ def validate_markdown_syntax(content, filepath):
         raise ValidationError(f"Markdown syntax issues in {filepath}: {'; '.join(issues)}")
 
 def extract_links(content):
-    """Extract all markdown links and images."""
-    # ![alt](url) and [text](url)
-    pattern = r'!?\[([^\]]*)\]\(([^)]+)\)'
-    return re.findall(pattern, content)
+    """Extract all markdown and HTML links and images."""
+    md_links = re.findall(r'!?\[([^\]]*)\]\(([^)]+)\)', content)
+    html_links = [("html-link", u) for u in re.findall(r'<a[^>]+href=["\']([^"\']+)["\']', content)]
+    return md_links + html_links
 
 def validate_internal_links(content, base_path):
     """Validate internal links (relative paths, anchor links)."""
@@ -84,8 +84,10 @@ def validate_external_links(content):
             if not parsed.netloc:
                 errors.append(f"Invalid URL format: {url}")
             # Check for common broken patterns
-            if "github.com/Hardik-Sankhla/" in url and url.count("/") < 5:
-                errors.append(f"Potentially incomplete GitHub URL: {url}")
+            if "github.com/Hardik-Sankhla/" in url:
+                parts = [p for p in parsed.path.strip("/").split("/") if p]
+                if len(parts) < 2:
+                    errors.append(f"Potentially incomplete GitHub URL: {url}")
     
     return errors
 
