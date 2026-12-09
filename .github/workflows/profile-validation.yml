@@ -73,7 +73,7 @@ jobs:
 
       - name: Check for Pac-Man References
         run: |
-          if grep -r -i "pacman\|pac-man" README.md profile/README.md .github/workflows/ 2>/dev/null | grep -v ".disabled"; then
+          if grep -r -i "pacman\|pac-man" README.md profile/README.md .github/workflows/ 2>/dev/null | grep -v ".disabled" | grep -v "profile-validation.yml"; then
             echo "ERROR: Pac-Man references found"
             exit 1
           fi
