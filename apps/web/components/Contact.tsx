@@ -1,3 +1,5 @@
+import ContactForm from "./ContactForm";
+
 export default function Contact() {
   return (
     <section id="contact">
@@ -37,6 +39,10 @@ export default function Contact() {
               <span className="cl-arrow">→</span>
             </a>
           </div>
+        </div>
+        <div className="contact-form-section">
+          <h3 className="form-title">Or send a message directly</h3>
+          <ContactForm />
         </div>
       </div>
     </section>
