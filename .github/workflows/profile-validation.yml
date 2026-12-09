@@ -56,9 +56,16 @@ jobs:
         run: |
           python -c "
             import sys
-            with open('README.md') as f1, open('profile/README.md') as f2:
-                if f1.read() != f2.read():
+            with open('README.md', 'r', encoding='utf-8') as f1, open('profile/README.md', 'r', encoding='utf-8') as f2:
+                c1 = f1.read().rstrip('\n\r')
+                c2 = f2.read().rstrip('\n\r')
+                if c1 != c2:
                     print('ERROR: README.md and profile/README.md are not synchronized')
+                    print(f'Len1={len(c1)}, Len2={len(c2)}')
+                    for i, (a, b) in enumerate(zip(c1, c2)):
+                        if a != b:
+                            print(f'Diff at {i}: {repr(a)} vs {repr(b)}')
+                            break
                     sys.exit(1)
             print('README files are synchronized')
           "
