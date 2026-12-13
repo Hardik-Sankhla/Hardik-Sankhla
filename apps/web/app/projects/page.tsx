@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { readContentCollection } from "../../lib/content";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import SpotlightCard from "../../components/SpotlightCard";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -29,10 +30,25 @@ export default function ProjectsPage() {
 
           <div className="projects-grid">
             {projects.map((project, index) => (
-              <div key={project.slug} className="project-card">
-                <div className="project-num">PRJ_{String(index + 1).padStart(2, "0")} / {project.status ?? "active"}</div>
+              <SpotlightCard key={project.slug} className="project-card">
+                <div className="project-card-head">
+                  <div className="project-num">PRJ_{String(index + 1).padStart(2, "0")} / {project.status ?? "active"}</div>
+                  <span className="project-status">
+                    <span className="project-status-dot" aria-hidden="true" />
+                    {project.status ?? "active"}
+                  </span>
+                </div>
                 <div className="project-title">{project.title}</div>
                 <p className="project-desc">{project.summary}</p>
+                {project.stack.length > 0 ? (
+                  <div className="project-stack">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="system-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
                 <div className="project-links">
                   <Link href={`/projects/${project.slug}`} className="project-link">
                     Case Study →
@@ -46,7 +62,7 @@ export default function ProjectsPage() {
                     Source →
                   </a>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
 

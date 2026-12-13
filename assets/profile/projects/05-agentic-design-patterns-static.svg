@@ -1,80 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 174" width="408" height="174" role="img" aria-labelledby="proj-title proj-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 192" width="408" height="192" role="img" aria-labelledby="proj-title proj-desc">
   <title id="proj-title">Mastering Agentic Design Patterns</title>
-  <desc id="proj-desc">Hands-on multi-agent orchestration, tool integration &amp; evaluation across AutoGen, LangGraph, CrewAI &amp; AutoGPT. (static fallback)</desc>
+  <desc id="proj-desc">Multi-agent orchestration, tool integration &amp; evals across AutoGen, LangGraph, CrewAI &amp; AutoGPT. (static fallback)</desc>
   <style>
     :root {
-      --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+      --canvas: #F8FAFC; --bento: #FFFFFF; --sub: #F1F5F9; --border: #E2E8F0; --border-soft: #CBD5E1; --specular: #0F172A; --text: #0F172A; --muted: #475569; --subtle-text: #64748B; --grid-dot: #0284C7; --cyan: #0891B2; --sky: #0284C7; --indigo: #4F46E5; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --mint: #059669; --primary-text: #065F46; --ai-text: #0E7490; --ml-text: #5B21B6; --exp-text: #92400E;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --canvas: #09090B; --bento: #18181B; --sub: #121216; --border: #27272A; --border-soft: #3F3F46; --text: #FAFAFA; --muted: #A1A1AA; --subtle-text: #71717A; --grad-start: #8B5CF6; --grad-end: #06B6D4; --cyan: #06B6D4; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --blue: #3B82F6; --primary-text: #FAFAFA; --ai-text: #DDD6FE; --ml-text: #FDE68A; --exp-fill: #27272A; --exp-stroke: #3F3F46; --exp-text: #A1A1AA;
+        --canvas: #070A10; --bento: #0E131D; --sub: #131A26; --border: #1E293B; --border-soft: #334155; --specular: #FFFFFF; --text: #F8FAFC; --muted: #94A3B8; --subtle-text: #64748B; --grid-dot: #38BDF8; --cyan: #06B6D4; --sky: #38BDF8; --indigo: #818CF8; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --mint: #34D399; --primary-text: #6EE7B7; --ai-text: #67E8F9; --ml-text: #DDD6FE; --exp-text: #FDE68A;
       }
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+        --canvas: #F8FAFC; --bento: #FFFFFF; --sub: #F1F5F9; --border: #E2E8F0; --border-soft: #CBD5E1; --specular: #0F172A; --text: #0F172A; --muted: #475569; --subtle-text: #64748B; --grid-dot: #0284C7; --cyan: #0891B2; --sky: #0284C7; --indigo: #4F46E5; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --mint: #059669; --primary-text: #065F46; --ai-text: #0E7490; --ml-text: #5B21B6; --exp-text: #92400E;
       }
     }
     .bg-canvas { fill: var(--canvas); }
     .bg-bento { fill: var(--bento); stroke: var(--border); stroke-width: 1; }
     .bg-bento-dashed { fill: var(--bento); stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 4 3; }
     .bg-sub { fill: var(--sub); stroke: var(--border); stroke-width: 1; }
+    .glass-spec { fill: none; stroke: var(--specular); stroke-opacity: 0.14; stroke-width: 1; }
+    .grid-dot { fill: var(--grid-dot); fill-opacity: 0.20; }
+    .grid-line { stroke: var(--grid-dot); stroke-opacity: 0.07; stroke-width: 0.7; }
+    .grid-diag { stroke: var(--indigo); stroke-opacity: 0.05; stroke-width: 0.6; }
+    .vignette-edge { stop-color: var(--canvas); }
     .text-main { fill: var(--text); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .text-muted { fill: var(--muted); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .text-mono { fill: var(--text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .text-mono-muted { fill: var(--muted); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-mono-subtle { fill: var(--subtle-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .divider { stroke: var(--border); stroke-width: 1; }
-    .pill-primary-bg { fill: url(#grad-pill); stroke: var(--grad-end); stroke-opacity: 0.55; stroke-width: 1; }
+    .pill-primary-bg { fill: var(--emerald); fill-opacity: 0.14; stroke: var(--emerald); stroke-opacity: 0.50; stroke-width: 1; }
     .pill-primary-txt { fill: var(--primary-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
-    .pill-ai-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
-    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
-    .pill-ml-bg { fill: var(--amber); fill-opacity: 0.14; stroke: var(--amber); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-bg { fill: var(--cyan); fill-opacity: 0.14; stroke: var(--cyan); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .pill-ml-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
     .pill-ml-txt { fill: var(--ml-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
-    .pill-exp-bg { fill: var(--exp-fill); fill-opacity: 0.65; stroke: var(--exp-stroke); stroke-width: 1; }
+    .pill-exp-bg { fill: var(--amber); fill-opacity: 0.12; stroke: var(--amber); stroke-opacity: 0.48; stroke-width: 1; }
     .pill-exp-txt { fill: var(--exp-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
     .tile-card { transition: transform 0.2s ease; }
     .tile-card:hover { transform: translateY(-2px); }
   </style>
   <defs>
     <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="grad-pill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
+    <linearGradient id="grad-cyan-indigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
     </linearGradient>
     <linearGradient id="grad-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="hero-glow-violet" cx="22%" cy="32%" r="55%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    <radialGradient id="aurora-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hero-glow-cyan" cx="76%" cy="72%" r="50%">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    <radialGradient id="aurora-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#34D399" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.10"/>
-      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.10"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.09"/>
     </linearGradient>
-    <clipPath id="proj-clip"><rect x="2" y="2" width="404" height="170" rx="14"/></clipPath>
+    <pattern id="dot-matrix" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.95" class="grid-dot"/>
+    </pattern>
+    <pattern id="persp-grid" width="32" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 24" fill="none" class="grid-line"/>
+      <path d="M 0 24 L 32 0" fill="none" class="grid-diag"/>
+    </pattern>
+    <radialGradient id="grid-vignette" cx="50%" cy="48%" r="62%">
+      <stop offset="35%" class="vignette-edge" stop-opacity="0"/>
+      <stop offset="100%" class="vignette-edge" stop-opacity="0.90"/>
+    </radialGradient>
+    <clipPath id="proj-clip"><rect x="2" y="2" width="404" height="188" rx="14"/></clipPath>
   </defs>
   <g class="tile-card">
-    <rect x="2" y="2" width="404" height="170" rx="14" class="bg-bento"/>
+    <rect x="2" y="2" width="404" height="188" rx="14" class="bg-bento"/>
     <g clip-path="url(#proj-clip)">
-      <rect x="2" y="2" width="404" height="2" fill="url(#grad-accent)" class=""/>
+      <rect x="2" y="2" width="404" height="2.2" fill="url(#grad-accent)" class=""/>
+
     </g>
-    <g><rect x="20" y="18" width="108" height="22" rx="6" class="pill-ai-bg"/><text x="74.0" y="32.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">ENGINE · AGENTS</text></g>
-    <text x="388" y="32.5" text-anchor="end" font-size="10" class="text-mono-muted">GitHub Repo ↗</text>
-    <text x="20" y="64" font-size="15" font-weight="700" class="text-main">Mastering Agentic Design Patterns</text>
-    <text x="20" y="87" font-size="11.5" class="text-muted">Hands-on multi-agent orchestration, tool integration &amp;</text>
-    <text x="20" y="104" font-size="11.5" class="text-muted">evaluation across AutoGen, LangGraph, CrewAI &amp; AutoGPT.</text>
-    <line x1="20" y1="122" x2="388" y2="122" class="divider"/>
-    <g><rect x="20" y="134" width="61" height="22" rx="6" class="pill-ai-bg"/><text x="50.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">AutoGen</text></g><g><rect x="87" y="134" width="73" height="22" rx="6" class="pill-ai-bg"/><text x="123.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">LangGraph</text></g><g><rect x="166" y="134" width="55" height="22" rx="6" class="pill-ai-bg"/><text x="193.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">CrewAI</text></g><g><rect x="227" y="134" width="61" height="22" rx="6" class="pill-exp-bg"/><text x="257.5" y="148.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">AutoGPT</text></g>
+    <rect x="3" y="3" width="402" height="186" rx="13" class="glass-spec"/>
+    <path d="M 9 17 L 9 9 L 17 9 M 391 9 L 399 9 L 399 17 M 9 175 L 9 183 L 17 183 M 391 183 L 399 183 L 399 175" fill="none" stroke="var(--sky)" stroke-width="1.4" stroke-opacity="0.45" stroke-linecap="round"/>
+    <g><rect x="18" y="17" width="112" height="21" rx="10.5" class="pill-ai-bg"/><circle cx="28" cy="27.5" r="2.3" fill="var(--cyan)"/><text x="83.0" y="30.6" text-anchor="middle" font-size="8.8" class="pill-ai-txt">ENGINE · AGENTS</text></g>
+    <text x="390" y="31" text-anchor="end" font-size="9.5" class="text-mono-muted">GitHub Repo ↗</text>
+    <text x="18" y="56" font-size="13.5" font-weight="700" class="text-main">Mastering Agentic Design Patterns</text>
+    <text x="18" y="78" font-size="10.8" class="text-muted">Multi-agent orchestration, tool</text><text x="18" y="94" font-size="10.8" class="text-muted">integration &amp; evals across AutoGen,</text><text x="18" y="110" font-size="10.8" class="text-muted">LangGraph, CrewAI &amp; AutoGPT.</text>
+    <rect x="276" y="48" width="114" height="76" rx="9" class="bg-sub"/><rect x="277" y="49" width="112" height="74" rx="8" class="glass-spec"/><text x="284" y="59" font-size="7.2" font-weight="600" letter-spacing="0.5" class="text-mono-muted">AGENT GRAPH</text><path d="M 333 91 L 300 78 M 333 91 L 366 78 M 333 91 L 333 110" fill="none" stroke="var(--border-soft)" stroke-width="1.2"/><circle cx="316" cy="84" r="2.2" fill="var(--sky)"/><circle cx="350" cy="84" r="2.2" fill="var(--violet)"/><circle cx="333" cy="91" r="8.5" fill="none" stroke="var(--cyan)" stroke-opacity="0.45" stroke-width="1" class=""/><circle cx="333" cy="91" r="6" fill="var(--cyan)" fill-opacity="0.22" stroke="var(--cyan)" stroke-width="1.2"/><circle cx="300" cy="78" r="4.2" fill="var(--sky)" fill-opacity="0.22" stroke="var(--sky)" stroke-width="1.1"/><circle cx="366" cy="78" r="4.2" fill="var(--violet)" fill-opacity="0.22" stroke="var(--violet)" stroke-width="1.1"/><circle cx="333" cy="110" r="4.2" fill="var(--emerald)" fill-opacity="0.22" stroke="var(--emerald)" stroke-width="1.1"/><text x="300" y="70" text-anchor="middle" font-size="6.4" class="text-mono-muted">PLAN</text><text x="366" y="70" text-anchor="middle" font-size="6.4" class="text-mono-muted">TOOL</text><text x="342" y="112.5" text-anchor="start" font-size="6.4" class="text-mono-muted">EVAL</text>
+    <line x1="18" y1="136" x2="390" y2="136" class="divider"/>
+    <g><rect x="18" y="148" width="69" height="22" rx="11" class="pill-ai-bg"/><circle cx="28" cy="159.0" r="2.3" fill="var(--cyan)"/><text x="61.5" y="162.2" text-anchor="middle" font-size="9.0" class="pill-ai-txt">AutoGen</text></g><g><rect x="92" y="148" width="80" height="22" rx="11" class="pill-ai-bg"/><circle cx="102" cy="159.0" r="2.3" fill="var(--cyan)"/><text x="141.0" y="162.2" text-anchor="middle" font-size="9.0" class="pill-ai-txt">LangGraph</text></g><g><rect x="177" y="148" width="63" height="22" rx="11" class="pill-ai-bg"/><circle cx="187" cy="159.0" r="2.3" fill="var(--cyan)"/><text x="217.5" y="162.2" text-anchor="middle" font-size="9.0" class="pill-ai-txt">CrewAI</text></g><g><rect x="245" y="148" width="69" height="22" rx="11" class="pill-exp-bg"/><circle cx="255" cy="159.0" r="2.3" fill="var(--amber)"/><text x="288.5" y="162.2" text-anchor="middle" font-size="9.0" class="pill-exp-txt">AutoGPT</text></g>
   </g>
 </svg>

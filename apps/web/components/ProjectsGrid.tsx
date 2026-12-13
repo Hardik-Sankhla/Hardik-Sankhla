@@ -1,3 +1,8 @@
+"use client";
+
+import Link from "next/link";
+import SpotlightCard from "./SpotlightCard";
+
 type Project = {
   slug: string;
   title: string;
@@ -25,12 +30,27 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
         </div>
         <div className="projects-grid">
           {projects.map((project, index) => (
-            <div key={project.slug} className="project-card">
-              <div className="project-num">
-                PRJ_{String(index + 1).padStart(2, "0")} / {year}
+            <SpotlightCard key={project.slug} className="project-card">
+              <div className="project-card-head">
+                <div className="project-num">
+                  PRJ_{String(index + 1).padStart(2, "0")} / {year}
+                </div>
+                <span className="project-status">
+                  <span className="project-status-dot" aria-hidden="true" />
+                  {project.status ?? "active"}
+                </span>
               </div>
               <div className="project-title">{project.title}</div>
               <p className="project-desc">{project.summary}</p>
+              {project.stack.length > 0 ? (
+                <div className="project-stack">
+                  {project.stack.map((tech) => (
+                    <span key={tech} className="system-tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
               <div className="project-links">
                 <a
                   href={`https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/${project.slug}.md`}
@@ -40,11 +60,11 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
                 >
                   GitHub →
                 </a>
-                <a href={`/projects/${project.slug}`} className="project-link">
+                <Link href={`/projects/${project.slug}`} className="project-link">
                   Case Study →
-                </a>
+                </Link>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

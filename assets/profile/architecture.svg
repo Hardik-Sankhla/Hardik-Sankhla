@@ -1,50 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-labelledby="arch-title arch-desc">
-  <title id="arch-title">System Architecture — 4-Layer AI Engineering Stack</title>
-  <desc id="arch-desc">Kinetic Bento 4-pillar architecture diagram connecting Interfaces, Orchestration, AI/ML Core, and Data &amp; Infrastructure with cross-cutting OpenTelemetry observability and security gates</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 344" width="840" height="344" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">System Architecture — Data-Flow Blueprint</title>
+  <desc id="arch-desc">3-swimlane data-flow blueprint connecting Ingress and Orchestration, Async Backbone and State, and Evaluation and Observability Plane</desc>
   <style>
     :root {
-      --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+      --canvas: #F8FAFC; --bento: #FFFFFF; --sub: #F1F5F9; --border: #E2E8F0; --border-soft: #CBD5E1; --specular: #0F172A; --text: #0F172A; --muted: #475569; --subtle-text: #64748B; --grid-dot: #0284C7; --cyan: #0891B2; --sky: #0284C7; --indigo: #4F46E5; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --mint: #059669; --primary-text: #065F46; --ai-text: #0E7490; --ml-text: #5B21B6; --exp-text: #92400E;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --canvas: #09090B; --bento: #18181B; --sub: #121216; --border: #27272A; --border-soft: #3F3F46; --text: #FAFAFA; --muted: #A1A1AA; --subtle-text: #71717A; --grad-start: #8B5CF6; --grad-end: #06B6D4; --cyan: #06B6D4; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --blue: #3B82F6; --primary-text: #FAFAFA; --ai-text: #DDD6FE; --ml-text: #FDE68A; --exp-fill: #27272A; --exp-stroke: #3F3F46; --exp-text: #A1A1AA;
+        --canvas: #070A10; --bento: #0E131D; --sub: #131A26; --border: #1E293B; --border-soft: #334155; --specular: #FFFFFF; --text: #F8FAFC; --muted: #94A3B8; --subtle-text: #64748B; --grid-dot: #38BDF8; --cyan: #06B6D4; --sky: #38BDF8; --indigo: #818CF8; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --mint: #34D399; --primary-text: #6EE7B7; --ai-text: #67E8F9; --ml-text: #DDD6FE; --exp-text: #FDE68A;
       }
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+        --canvas: #F8FAFC; --bento: #FFFFFF; --sub: #F1F5F9; --border: #E2E8F0; --border-soft: #CBD5E1; --specular: #0F172A; --text: #0F172A; --muted: #475569; --subtle-text: #64748B; --grid-dot: #0284C7; --cyan: #0891B2; --sky: #0284C7; --indigo: #4F46E5; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --mint: #059669; --primary-text: #065F46; --ai-text: #0E7490; --ml-text: #5B21B6; --exp-text: #92400E;
       }
     }
     .bg-canvas { fill: var(--canvas); }
     .bg-bento { fill: var(--bento); stroke: var(--border); stroke-width: 1; }
     .bg-bento-dashed { fill: var(--bento); stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 4 3; }
     .bg-sub { fill: var(--sub); stroke: var(--border); stroke-width: 1; }
+    .glass-spec { fill: none; stroke: var(--specular); stroke-opacity: 0.14; stroke-width: 1; }
+    .grid-dot { fill: var(--grid-dot); fill-opacity: 0.20; }
+    .grid-line { stroke: var(--grid-dot); stroke-opacity: 0.07; stroke-width: 0.7; }
+    .grid-diag { stroke: var(--indigo); stroke-opacity: 0.05; stroke-width: 0.6; }
+    .vignette-edge { stop-color: var(--canvas); }
     .text-main { fill: var(--text); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .text-muted { fill: var(--muted); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .text-mono { fill: var(--text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .text-mono-muted { fill: var(--muted); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-mono-subtle { fill: var(--subtle-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .divider { stroke: var(--border); stroke-width: 1; }
-    .pill-primary-bg { fill: url(#grad-pill); stroke: var(--grad-end); stroke-opacity: 0.55; stroke-width: 1; }
+    .pill-primary-bg { fill: var(--emerald); fill-opacity: 0.14; stroke: var(--emerald); stroke-opacity: 0.50; stroke-width: 1; }
     .pill-primary-txt { fill: var(--primary-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
-    .pill-ai-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
-    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
-    .pill-ml-bg { fill: var(--amber); fill-opacity: 0.14; stroke: var(--amber); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-bg { fill: var(--cyan); fill-opacity: 0.14; stroke: var(--cyan); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .pill-ml-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
     .pill-ml-txt { fill: var(--ml-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
-    .pill-exp-bg { fill: var(--exp-fill); fill-opacity: 0.65; stroke: var(--exp-stroke); stroke-width: 1; }
+    .pill-exp-bg { fill: var(--amber); fill-opacity: 0.12; stroke: var(--amber); stroke-opacity: 0.48; stroke-width: 1; }
     .pill-exp-txt { fill: var(--exp-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
     .tile-card { transition: transform 0.2s ease; }
     .tile-card:hover { transform: translateY(-2px); }
     @keyframes shimmerSweep {
-      0%, 100% { transform: translateX(-220px); opacity: 0.45; }
-      50% { transform: translateX(620px); opacity: 0.95; }
+      0%, 100% { transform: translateX(-240px); opacity: 0.35; }
+      50% { transform: translateX(640px); opacity: 0.95; }
     }
     @keyframes breatheGlow {
-      0%, 100% { opacity: 0.65; }
+      0%, 100% { opacity: 0.58; }
       50% { opacity: 1; }
     }
     @keyframes pulseDot {
-      0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
+      0%, 100% { opacity: 0.45; transform: scale(0.90); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes ringPulse {
+      0% { opacity: 0.72; transform: scale(0.85); }
+      75%, 100% { opacity: 0; transform: scale(2.15); }
     }
     @keyframes cursorBlink {
       0%, 49% { opacity: 1; }
@@ -54,98 +64,143 @@
       0%, 100% { opacity: 0.72; }
       50% { opacity: 1; }
     }
-    .anim-shimmer { animation: shimmerSweep 6s ease-in-out infinite; }
-    .anim-breathe { animation: breatheGlow 4s ease-in-out infinite; }
-    .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.6s ease-in-out infinite; }
-    .anim-cursor { animation: cursorBlink 1.1s step-end infinite; }
-    .anim-border { animation: borderPulse 6s ease-in-out infinite; }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes sparkDraw {
+      0% { stroke-dashoffset: 240; opacity: 0.45; }
+      45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.85; }
+    }
+    @keyframes spanGrow {
+      0% { transform: scaleX(0.35); opacity: 0.55; }
+      40%, 85% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(0.92); opacity: 0.9; }
+    }
+    @keyframes bracketGlow {
+      0%, 100% { stroke-opacity: 0.32; }
+      50% { stroke-opacity: 0.88; }
+    }
+    .anim-shimmer { animation: shimmerSweep 6.2s ease-in-out infinite; }
+    .anim-breathe { animation: breatheGlow 4.4s ease-in-out infinite; }
+    .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.4s ease-in-out infinite; }
+    .anim-ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+    .anim-cursor { animation: cursorBlink 1.05s step-end infinite; }
+    .anim-border { animation: borderPulse 5.5s ease-in-out infinite; }
+    .anim-flow { animation: dashFlow 1.6s linear infinite; }
+    .anim-spark { stroke-dasharray: 240; animation: sparkDraw 4.2s ease-in-out infinite; }
+    .anim-span { transform-box: fill-box; transform-origin: left center; animation: spanGrow 3.8s ease-in-out infinite; }
+    .anim-bracket { animation: bracketGlow 3.6s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .anim-shimmer, .anim-breathe, .anim-pulse, .anim-cursor, .anim-border {
+      .anim-shimmer, .anim-breathe, .anim-pulse, .anim-ring, .anim-cursor,
+      .anim-border, .anim-flow, .anim-spark, .anim-span, .anim-bracket {
         animation: none !important;
       }
     }
   </style>
   <defs>
     <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="grad-pill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
+    <linearGradient id="grad-cyan-indigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
     </linearGradient>
     <linearGradient id="grad-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="hero-glow-violet" cx="22%" cy="32%" r="55%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    <radialGradient id="aurora-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hero-glow-cyan" cx="76%" cy="72%" r="50%">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    <radialGradient id="aurora-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#34D399" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.10"/>
-      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.10"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.09"/>
     </linearGradient>
+    <pattern id="dot-matrix" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.95" class="grid-dot"/>
+    </pattern>
+    <pattern id="persp-grid" width="32" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 24" fill="none" class="grid-line"/>
+      <path d="M 0 24 L 32 0" fill="none" class="grid-diag"/>
+    </pattern>
+    <radialGradient id="grid-vignette" cx="50%" cy="48%" r="62%">
+      <stop offset="35%" class="vignette-edge" stop-opacity="0"/>
+      <stop offset="100%" class="vignette-edge" stop-opacity="0.90"/>
+    </radialGradient>
+    <clipPath id="arch-clip"><rect x="2" y="2" width="836" height="340" rx="16"/></clipPath>
   </defs>
-  <rect x="2" y="2" width="836" height="256" rx="16" class="bg-canvas"/>
-  <rect x="2" y="2" width="836" height="256" rx="16" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <rect x="2" y="2" width="836" height="340" rx="16" class="bg-canvas"/>
+  <g clip-path="url(#arch-clip)">
+    <rect x="2" y="2" width="836" height="340" fill="url(#dot-matrix)"/>
+    <rect x="2" y="2" width="836" height="340" fill="url(#grid-vignette)"/>
+    <rect x="2" y="2" width="836" height="2.4" fill="url(#grad-accent)" class="anim-border"/>
+  </g>
+  <rect x="2" y="2" width="836" height="340" rx="16" fill="none" stroke="var(--border)" stroke-width="1"/>
+  <rect x="3" y="3" width="834" height="338" rx="15" class="glass-spec"/>
 
   <!-- Header -->
-  <circle cx="30" cy="26" r="4" fill="var(--violet)"/>
-  <text x="42" y="29.5" font-size="11" font-weight="600" letter-spacing="0.8" class="text-mono">SYSTEM ARCHITECTURE</text>
-  <text x="198" y="29.5" font-size="11.5" class="text-muted">·  End-to-End Production AI Flow</text>
-  <rect x="614" y="14" width="202" height="24" rx="12" class="pill-primary-bg"/>
-  <text x="715" y="29.5" text-anchor="middle" font-size="10" class="pill-primary-txt">OTel + Guardrails Enabled</text>
+  <circle cx="30" cy="27" r="4" fill="var(--sky)" class="anim-pulse"/>
+  <text x="42" y="30.5" font-size="11" font-weight="700" letter-spacing="0.8" class="text-mono">DATA-FLOW BLUEPRINT</text>
+  <text x="196" y="30.5" font-size="11" class="text-muted">·  Ingress → Async Backbone → Evaluation &amp; LGTM Plane</text>
+  <rect x="634" y="15" width="184" height="24" rx="12" class="pill-primary-bg"/>
+  <circle cx="649" cy="27" r="3" fill="var(--emerald)" class="anim-pulse"/>
+  <text x="732" y="30.2" text-anchor="middle" font-size="9.5" class="pill-primary-txt">OTel · Release Gate Active</text>
 
-  <!-- 4 Bento Pillars -->
+  <!-- Swimlanes -->
   <g>
-    <rect x="24" y="48" width="174" height="158" rx="12" class="bg-bento"/>
-    <g transform="translate(38, 63)"><rect x="0" y="1" width="14" height="10" rx="2" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><line x1="3" y1="14" x2="11" y2="14" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round"/></g>
-    <text x="58" y="73" font-size="10" font-weight="600" letter-spacing="0.5" class="text-mono-muted">01 · INTERFACES</text>
-    <circle cx="182" cy="70" r="3.5" fill="var(--cyan)" class="anim-pulse" style="animation-delay: 0s;"/>
-    <line x1="36" y1="86" x2="186" y2="86" class="divider"/>
-    <rect x="36" y="98" width="150" height="28" rx="6" class="pill-primary-bg"/><text x="111" y="115.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">Chat &amp; API Clients</text><rect x="36" y="132" width="150" height="28" rx="6" class="pill-exp-bg"/><text x="111" y="149.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">Webhooks &amp; Events</text><rect x="36" y="166" width="150" height="28" rx="6" class="pill-exp-bg"/><text x="111" y="183.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">CLI / SDK / Cron</text>
+    <rect x="22" y="54" width="796" height="76" rx="12" class="bg-bento"/>
+    <rect x="23" y="55" width="794" height="74" rx="11" class="glass-spec"/>
+    <rect x="22" y="66" width="3" height="52" rx="1.5" fill="var(--sky)"/>
+    <circle cx="40" cy="75" r="3" fill="var(--sky)" class="anim-pulse" style="animation-delay: 0.0s;"/>
+    <text x="50" y="78" font-size="9" font-weight="600" letter-spacing="0.8" fill="var(--sky)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">LANE 01</text>
+    <text x="36" y="98" font-size="12.5" font-weight="700" class="text-main">Ingress &amp; Orchestration</text>
+    <text x="36" y="114" font-size="9.3" class="text-muted">API gateway &amp; multi-agent graphs</text>
+    <line x1="250" y1="66" x2="250" y2="118" class="divider"/>
+    <g><rect x="264" y="73" width="120" height="38" rx="8" class="pill-primary-bg"/><circle cx="277" cy="92" r="4.5" fill="none" stroke="var(--emerald)" stroke-width="1.3" class="anim-ring" style="animation-delay: 0.0s;"/><circle cx="277" cy="92" r="2.8" fill="var(--emerald)" class="anim-pulse" style="animation-delay: 0.0s;"/><text x="332.0" y="95.3" text-anchor="middle" font-size="9.0" class="pill-primary-txt">FastAPI</text></g><g><rect x="398" y="73" width="128" height="38" rx="8" class="pill-ai-bg"/><circle cx="411" cy="92" r="4.5" fill="none" stroke="var(--cyan)" stroke-width="1.3" class="anim-ring" style="animation-delay: 0.6s;"/><circle cx="411" cy="92" r="2.8" fill="var(--cyan)" class="anim-pulse" style="animation-delay: 0.6s;"/><text x="470.0" y="95.3" text-anchor="middle" font-size="9.0" class="pill-ai-txt">LangGraph</text></g><g><rect x="540" y="73" width="120" height="38" rx="8" class="pill-ai-bg"/><circle cx="553" cy="92" r="2.8" fill="var(--cyan)"/><text x="608.0" y="95.3" text-anchor="middle" font-size="9.0" class="pill-ai-txt">AutoGen</text></g><g><rect x="674" y="73" width="120" height="38" rx="8" class="pill-ml-bg"/><circle cx="687" cy="92" r="2.8" fill="var(--violet)"/><text x="742.0" y="95.3" text-anchor="middle" font-size="9.0" class="pill-ml-txt">CrewAI</text></g>
   </g>
   <g>
-    <rect x="230" y="48" width="174" height="158" rx="12" class="bg-bento"/>
-    <g transform="translate(244, 63)"><circle cx="3" cy="8" r="2.2" fill="var(--blue)"/><circle cx="12" cy="3" r="2.2" fill="var(--blue)"/><circle cx="12" cy="13" r="2.2" fill="var(--blue)"/><path d="M5.2 7 L10 3.8 M5.2 9 L10 12.2" stroke="var(--blue)" stroke-width="1.3"/></g>
-    <text x="264" y="73" font-size="10" font-weight="600" letter-spacing="0.5" class="text-mono-muted">02 · GATEWAY</text>
-    <circle cx="388" cy="70" r="3.5" fill="var(--blue)" class="anim-pulse" style="animation-delay: 0.5s;"/>
-    <line x1="242" y1="86" x2="392" y2="86" class="divider"/>
-    <rect x="242" y="98" width="150" height="28" rx="6" class="pill-primary-bg"/><text x="317" y="115.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">FastAPI Gateway</text><rect x="242" y="132" width="150" height="28" rx="6" class="pill-exp-bg"/><text x="317" y="149.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">Auth &amp; Rate Limit</text><rect x="242" y="166" width="150" height="28" rx="6" class="pill-ai-bg"/><text x="317" y="183.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">LangGraph &amp; Celery</text>
+    <rect x="22" y="152" width="796" height="76" rx="12" class="bg-bento"/>
+    <rect x="23" y="153" width="794" height="74" rx="11" class="glass-spec"/>
+    <rect x="22" y="164" width="3" height="52" rx="1.5" fill="var(--indigo)"/>
+    <circle cx="40" cy="173" r="3" fill="var(--indigo)" class="anim-pulse" style="animation-delay: 0.4s;"/>
+    <text x="50" y="176" font-size="9" font-weight="600" letter-spacing="0.8" fill="var(--indigo)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">LANE 02</text>
+    <text x="36" y="196" font-size="12.5" font-weight="700" class="text-main">Async Backbone &amp; State</text>
+    <text x="36" y="212" font-size="9.3" class="text-muted">Queues, workers, SQL &amp; vectors</text>
+    <line x1="250" y1="164" x2="250" y2="216" class="divider"/>
+    <g><rect x="264" y="171" width="92" height="38" rx="8" class="pill-primary-bg"/><circle cx="277" cy="190" r="2.8" fill="var(--emerald)"/><text x="318.0" y="193.3" text-anchor="middle" font-size="9.0" class="pill-primary-txt">Redis</text></g><g><rect x="366" y="171" width="104" height="38" rx="8" class="pill-exp-bg"/><circle cx="379" cy="190" r="2.8" fill="var(--amber)"/><text x="426.0" y="193.3" text-anchor="middle" font-size="9.0" class="pill-exp-txt">RabbitMQ</text></g><g><rect x="480" y="171" width="92" height="38" rx="8" class="pill-exp-bg"/><circle cx="493" cy="190" r="2.8" fill="var(--amber)"/><text x="534.0" y="193.3" text-anchor="middle" font-size="9.0" class="pill-exp-txt">Celery</text></g><g><rect x="582" y="171" width="108" height="38" rx="8" class="pill-primary-bg"/><circle cx="595" cy="190" r="2.8" fill="var(--emerald)"/><text x="644.0" y="193.3" text-anchor="middle" font-size="9.0" class="pill-primary-txt">PostgreSQL</text></g><g><rect x="700" y="171" width="102" height="38" rx="8" class="pill-ai-bg"/><circle cx="713" cy="190" r="2.8" fill="var(--cyan)"/><text x="759.0" y="193.3" text-anchor="middle" font-size="9.0" class="pill-ai-txt">ChromaDB</text></g>
   </g>
   <g>
-    <rect x="436" y="48" width="174" height="158" rx="12" class="bg-bento"/>
-    <g transform="translate(450, 63)"><polygon points="8,1 10,6 15,8 10,10 8,15 6,10 1,8 6,6" fill="none" stroke="var(--violet)" stroke-width="1.4" stroke-linejoin="round"/></g>
-    <text x="470" y="73" font-size="10" font-weight="600" letter-spacing="0.5" class="text-mono-muted">03 · AI / ML CORE</text>
-    <circle cx="594" cy="70" r="3.5" fill="var(--violet)" class="anim-pulse" style="animation-delay: 1.0s;"/>
-    <line x1="448" y1="86" x2="598" y2="86" class="divider"/>
-    <rect x="448" y="98" width="150" height="28" rx="6" class="pill-ai-bg"/><text x="523" y="115.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">RAG &amp; Grounding</text><rect x="448" y="132" width="150" height="28" rx="6" class="pill-ai-bg"/><text x="523" y="149.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">Agent Runtime</text><rect x="448" y="166" width="150" height="28" rx="6" class="pill-ml-bg"/><text x="523" y="183.3" text-anchor="middle" font-size="9.5" class="pill-ml-txt">Eval &amp; Guardrails</text>
-  </g>
-  <g>
-    <rect x="642" y="48" width="174" height="158" rx="12" class="bg-bento"/>
-    <g transform="translate(656, 63)"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="none" stroke="var(--emerald)" stroke-width="1.4"/><path d="M2.5 4 V12 C2.5 13.2 5 14.2 8 14.2 C11 14.2 13.5 13.2 13.5 12 V4" fill="none" stroke="var(--emerald)" stroke-width="1.4"/></g>
-    <text x="676" y="73" font-size="10" font-weight="600" letter-spacing="0.5" class="text-mono-muted">04 · DATA LAYER</text>
-    <circle cx="800" cy="70" r="3.5" fill="var(--emerald)" class="anim-pulse" style="animation-delay: 1.5s;"/>
-    <line x1="654" y1="86" x2="804" y2="86" class="divider"/>
-    <rect x="654" y="98" width="150" height="28" rx="6" class="pill-primary-bg"/><text x="729" y="115.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">PostgreSQL &amp; Redis</text><rect x="654" y="132" width="150" height="28" rx="6" class="pill-ai-bg"/><text x="729" y="149.3" text-anchor="middle" font-size="9.5" class="pill-ai-txt">ChromaDB Vectors</text><rect x="654" y="166" width="150" height="28" rx="6" class="pill-exp-bg"/><text x="729" y="183.3" text-anchor="middle" font-size="9.5" class="pill-exp-txt">RabbitMQ · Docker · AWS</text>
-  </g>
-
-  <!-- Bezier Flow Connectors -->
-  <g>
-    <path d="M 198 112 C 214.0 112, 214.0 146, 230 146" fill="none" stroke="url(#grad-accent)" stroke-width="1.6" stroke-opacity="0.75"/><path d="M 198 146 C 214.0 146, 214.0 112, 230 112" fill="none" stroke="var(--border-soft)" stroke-width="1.2" stroke-dasharray="3 3"/><circle r="3" fill="var(--cyan)"><animateMotion path="M 198 112 C 214.0 112, 214.0 146, 230 146" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle r="2.6" fill="var(--violet)"><animateMotion path="M 198 146 C 214.0 146, 214.0 112, 230 112" dur="2.8s" begin="0s" repeatCount="indefinite"/></circle><path d="M 404 112 C 420.0 112, 420.0 146, 436 146" fill="none" stroke="url(#grad-accent)" stroke-width="1.6" stroke-opacity="0.75"/><path d="M 404 146 C 420.0 146, 420.0 112, 436 112" fill="none" stroke="var(--border-soft)" stroke-width="1.2" stroke-dasharray="3 3"/><circle r="3" fill="var(--cyan)"><animateMotion path="M 404 112 C 420.0 112, 420.0 146, 436 146" dur="2.4s" begin="0.7s" repeatCount="indefinite"/></circle><circle r="2.6" fill="var(--violet)"><animateMotion path="M 404 146 C 420.0 146, 420.0 112, 436 112" dur="2.8s" begin="0.7s" repeatCount="indefinite"/></circle><path d="M 610 112 C 626.0 112, 626.0 146, 642 146" fill="none" stroke="url(#grad-accent)" stroke-width="1.6" stroke-opacity="0.75"/><path d="M 610 146 C 626.0 146, 626.0 112, 642 112" fill="none" stroke="var(--border-soft)" stroke-width="1.2" stroke-dasharray="3 3"/><circle r="3" fill="var(--cyan)"><animateMotion path="M 610 112 C 626.0 112, 626.0 146, 642 146" dur="2.4s" begin="1.4s" repeatCount="indefinite"/></circle><circle r="2.6" fill="var(--violet)"><animateMotion path="M 610 146 C 626.0 146, 626.0 112, 642 112" dur="2.8s" begin="1.4s" repeatCount="indefinite"/></circle>
+    <rect x="22" y="250" width="796" height="76" rx="12" class="bg-bento"/>
+    <rect x="23" y="251" width="794" height="74" rx="11" class="glass-spec"/>
+    <rect x="22" y="262" width="3" height="52" rx="1.5" fill="var(--emerald)"/>
+    <circle cx="40" cy="271" r="3" fill="var(--emerald)" class="anim-pulse" style="animation-delay: 0.8s;"/>
+    <text x="50" y="274" font-size="9" font-weight="600" letter-spacing="0.8" fill="var(--emerald)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">LANE 03</text>
+    <text x="36" y="294" font-size="12.5" font-weight="700" class="text-main">Eval &amp; Observability Plane</text>
+    <text x="36" y="310" font-size="9.3" class="text-muted">LGTM tracing &amp; release gates</text>
+    <line x1="250" y1="262" x2="250" y2="314" class="divider"/>
+    <g><rect x="262" y="269" width="114" height="38" rx="8" class="pill-primary-bg"/><circle cx="275" cy="288" r="4.5" fill="none" stroke="var(--emerald)" stroke-width="1.3" class="anim-ring" style="animation-delay: 1.2s;"/><circle cx="275" cy="288" r="2.8" fill="var(--emerald)" class="anim-pulse" style="animation-delay: 1.2s;"/><text x="327.0" y="291.3" text-anchor="middle" font-size="9.0" class="pill-primary-txt">OpenTelemetry</text></g><g><rect x="384" y="269" width="96" height="38" rx="8" class="pill-exp-bg"/><circle cx="397" cy="288" r="2.8" fill="var(--amber)"/><text x="440.0" y="291.3" text-anchor="middle" font-size="9.0" class="pill-exp-txt">Prometheus</text></g><g><rect x="488" y="269" width="64" height="38" rx="8" class="pill-exp-bg"/><circle cx="501" cy="288" r="2.8" fill="var(--amber)"/><text x="528.0" y="291.3" text-anchor="middle" font-size="9.0" class="pill-exp-txt">Loki</text></g><g><rect x="560" y="269" width="82" height="38" rx="8" class="pill-ai-bg"/><circle cx="573" cy="288" r="2.8" fill="var(--cyan)"/><text x="609.0" y="291.3" text-anchor="middle" font-size="9.0" class="pill-ai-txt">Grafana</text></g><g><rect x="650" y="269" width="152" height="38" rx="8" class="pill-primary-bg"/><circle cx="663" cy="288" r="2.8" fill="var(--emerald)"/><text x="734.0" y="291.3" text-anchor="middle" font-size="9.0" class="pill-primary-txt">CI/CD Release Gates</text></g>
   </g>
 
-  <!-- Cross-cutting bottom Bento bar -->
-  <rect x="24" y="216" width="792" height="30" rx="8" fill="url(#ribbon-grad)" stroke="var(--border)" stroke-width="1"/>
-  <circle cx="40" cy="231" r="3.5" fill="var(--cyan)"/>
-  <text x="52" y="234.5" font-size="10.5" font-weight="600" class="text-mono">OBSERVABILITY</text>
-  <text x="150" y="234.5" font-size="10.5" class="text-mono-muted">OpenTelemetry · Grafana · Loki · Prometheus</text>
-  <text x="802" y="234.5" text-anchor="end" font-size="10.5" class="text-mono-muted">Release Gates · Policy &amp; Drift Checks</text>
+  <!-- Directional Data-Flow Connectors -->
+  <g>
+    <path d="M 324 130 C 324 140, 310 142, 310 152" fill="none" stroke="var(--sky)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="5 3" class="anim-flow"/><circle r="2.8" fill="var(--sky)"><animateMotion path="M 324 130 C 324 140, 310 142, 310 152" dur="2.1s" begin="0s" repeatCount="indefinite"/></circle><path d="M 462 130 C 462 140, 418 142, 418 152" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="5 3" class="anim-flow"/><circle r="2.8" fill="var(--cyan)"><animateMotion path="M 462 130 C 462 140, 418 142, 418 152" dur="2.3s" begin="0.6s" repeatCount="indefinite"/></circle><path d="M 600 130 C 600 140, 636 142, 636 152" fill="none" stroke="var(--indigo)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="5 3" class="anim-flow"/><circle r="2.8" fill="var(--indigo)"><animateMotion path="M 600 130 C 600 140, 636 142, 636 152" dur="2.5s" begin="1.1s" repeatCount="indefinite"/></circle><path d="M 310 228 C 310 238, 325 240, 325 250" fill="none" stroke="var(--emerald)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="5 3" class="anim-flow"/><circle r="2.8" fill="var(--emerald)"><animateMotion path="M 310 228 C 310 238, 325 240, 325 250" dur="2.2s" begin="0.3s" repeatCount="indefinite"/></circle><path d="M 526 228 C 526 238, 447 240, 447 250" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="5 3" class="anim-flow"/><circle r="2.8" fill="var(--amber)"><animateMotion path="M 526 228 C 526 238, 447 240, 447 250" dur="2.4s" begin="0.9s" repeatCount="indefinite"/></circle><path d="M 636 228 C 636 238, 635 240, 635 250" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="5 3" class="anim-flow"/><circle r="2.8" fill="var(--cyan)"><animateMotion path="M 636 228 C 636 238, 635 240, 635 250" dur="2.2s" begin="1.4s" repeatCount="indefinite"/></circle><path d="M 726 250 C 792 250, 812 210, 812 150 C 812 104, 804 92, 794 92" fill="none" stroke="var(--emerald)" stroke-width="1.5" stroke-opacity="0.72" stroke-dasharray="4 4" class="anim-flow"/><circle r="2.8" fill="var(--emerald)"><animateMotion path="M 726 250 C 792 250, 812 210, 812 150 C 812 104, 804 92, 794 92" dur="3.8s" begin="0.4s" repeatCount="indefinite"/></circle>
+  </g>
 </svg>

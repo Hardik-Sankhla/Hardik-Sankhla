@@ -1,84 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 166" width="840" height="166" role="img" aria-labelledby="proj-title proj-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 194" width="840" height="194" role="img" aria-labelledby="proj-title proj-desc">
   <title id="proj-title">LLM Evaluation &amp; Observability Pipeline</title>
-  <desc id="proj-desc">Offline evaluation harness with versioned test cases + OpenTelemetry production traces &amp; semantic attributes. Quality scorecards, policy-compliance checks, and automated release gates blocking threshold regressions. (static fallback)</desc>
+  <desc id="proj-desc">Offline evaluation harness with versioned test cases + OpenTelemetry traces. Policy scorecards &amp; release gates blocking quality regressions. (static fallback)</desc>
   <style>
     :root {
-      --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+      --canvas: #F8FAFC; --bento: #FFFFFF; --sub: #F1F5F9; --border: #E2E8F0; --border-soft: #CBD5E1; --specular: #0F172A; --text: #0F172A; --muted: #475569; --subtle-text: #64748B; --grid-dot: #0284C7; --cyan: #0891B2; --sky: #0284C7; --indigo: #4F46E5; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --mint: #059669; --primary-text: #065F46; --ai-text: #0E7490; --ml-text: #5B21B6; --exp-text: #92400E;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --canvas: #09090B; --bento: #18181B; --sub: #121216; --border: #27272A; --border-soft: #3F3F46; --text: #FAFAFA; --muted: #A1A1AA; --subtle-text: #71717A; --grad-start: #8B5CF6; --grad-end: #06B6D4; --cyan: #06B6D4; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --blue: #3B82F6; --primary-text: #FAFAFA; --ai-text: #DDD6FE; --ml-text: #FDE68A; --exp-fill: #27272A; --exp-stroke: #3F3F46; --exp-text: #A1A1AA;
+        --canvas: #070A10; --bento: #0E131D; --sub: #131A26; --border: #1E293B; --border-soft: #334155; --specular: #FFFFFF; --text: #F8FAFC; --muted: #94A3B8; --subtle-text: #64748B; --grid-dot: #38BDF8; --cyan: #06B6D4; --sky: #38BDF8; --indigo: #818CF8; --violet: #8B5CF6; --amber: #F59E0B; --emerald: #10B981; --mint: #34D399; --primary-text: #6EE7B7; --ai-text: #67E8F9; --ml-text: #DDD6FE; --exp-text: #FDE68A;
       }
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --canvas: #FAFAFA; --bento: #FFFFFF; --sub: #F4F4F5; --border: #E4E4E7; --border-soft: #D4D4D8; --text: #09090B; --muted: #71717A; --subtle-text: #52525B; --grad-start: #7C3AED; --grad-end: #0891B2; --cyan: #0891B2; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --blue: #2563EB; --primary-text: #09090B; --ai-text: #6D28D9; --ml-text: #B45309; --exp-fill: #F4F4F5; --exp-stroke: #E4E4E7; --exp-text: #52525B;
+        --canvas: #F8FAFC; --bento: #FFFFFF; --sub: #F1F5F9; --border: #E2E8F0; --border-soft: #CBD5E1; --specular: #0F172A; --text: #0F172A; --muted: #475569; --subtle-text: #64748B; --grid-dot: #0284C7; --cyan: #0891B2; --sky: #0284C7; --indigo: #4F46E5; --violet: #7C3AED; --amber: #D97706; --emerald: #059669; --mint: #059669; --primary-text: #065F46; --ai-text: #0E7490; --ml-text: #5B21B6; --exp-text: #92400E;
       }
     }
     .bg-canvas { fill: var(--canvas); }
     .bg-bento { fill: var(--bento); stroke: var(--border); stroke-width: 1; }
     .bg-bento-dashed { fill: var(--bento); stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 4 3; }
     .bg-sub { fill: var(--sub); stroke: var(--border); stroke-width: 1; }
+    .glass-spec { fill: none; stroke: var(--specular); stroke-opacity: 0.14; stroke-width: 1; }
+    .grid-dot { fill: var(--grid-dot); fill-opacity: 0.20; }
+    .grid-line { stroke: var(--grid-dot); stroke-opacity: 0.07; stroke-width: 0.7; }
+    .grid-diag { stroke: var(--indigo); stroke-opacity: 0.05; stroke-width: 0.6; }
+    .vignette-edge { stop-color: var(--canvas); }
     .text-main { fill: var(--text); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .text-muted { fill: var(--muted); font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .text-mono { fill: var(--text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .text-mono-muted { fill: var(--muted); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-mono-subtle { fill: var(--subtle-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .divider { stroke: var(--border); stroke-width: 1; }
-    .pill-primary-bg { fill: url(#grad-pill); stroke: var(--grad-end); stroke-opacity: 0.55; stroke-width: 1; }
+    .pill-primary-bg { fill: var(--emerald); fill-opacity: 0.14; stroke: var(--emerald); stroke-opacity: 0.50; stroke-width: 1; }
     .pill-primary-txt { fill: var(--primary-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
-    .pill-ai-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
-    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
-    .pill-ml-bg { fill: var(--amber); fill-opacity: 0.14; stroke: var(--amber); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-bg { fill: var(--cyan); fill-opacity: 0.14; stroke: var(--cyan); stroke-opacity: 0.50; stroke-width: 1; }
+    .pill-ai-txt { fill: var(--ai-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .pill-ml-bg { fill: var(--violet); fill-opacity: 0.14; stroke: var(--violet); stroke-opacity: 0.50; stroke-width: 1; }
     .pill-ml-txt { fill: var(--ml-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
-    .pill-exp-bg { fill: var(--exp-fill); fill-opacity: 0.65; stroke: var(--exp-stroke); stroke-width: 1; }
+    .pill-exp-bg { fill: var(--amber); fill-opacity: 0.12; stroke: var(--amber); stroke-opacity: 0.48; stroke-width: 1; }
     .pill-exp-txt { fill: var(--exp-text); font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
     .tile-card { transition: transform 0.2s ease; }
     .tile-card:hover { transform: translateY(-2px); }
   </style>
   <defs>
     <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="grad-pill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
+    <linearGradient id="grad-cyan-indigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
     </linearGradient>
     <linearGradient id="grad-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="hero-glow-violet" cx="22%" cy="32%" r="55%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    <radialGradient id="aurora-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hero-glow-cyan" cx="76%" cy="72%" r="50%">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    <radialGradient id="aurora-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#34D399" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.10"/>
-      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.10"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.09"/>
     </linearGradient>
-    <clipPath id="proj-clip"><rect x="2" y="2" width="836" height="162" rx="16"/></clipPath>
+    <pattern id="dot-matrix" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.95" class="grid-dot"/>
+    </pattern>
+    <pattern id="persp-grid" width="32" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 24" fill="none" class="grid-line"/>
+      <path d="M 0 24 L 32 0" fill="none" class="grid-diag"/>
+    </pattern>
+    <radialGradient id="grid-vignette" cx="50%" cy="48%" r="62%">
+      <stop offset="35%" class="vignette-edge" stop-opacity="0"/>
+      <stop offset="100%" class="vignette-edge" stop-opacity="0.90"/>
+    </radialGradient>
+    <clipPath id="proj-clip"><rect x="2" y="2" width="836" height="190" rx="16"/></clipPath>
   </defs>
   <g class="tile-card">
-    <rect x="2" y="2" width="836" height="162" rx="16" class="bg-bento"/>
+    <rect x="2" y="2" width="836" height="190" rx="16" class="bg-bento"/>
     <g clip-path="url(#proj-clip)">
-      <ellipse cx="140" cy="40" rx="260" ry="110" fill="url(#hero-glow-violet)"/>
-      <rect x="2" y="2" width="836" height="3" fill="url(#grad-accent)" class=""/>
+      <g transform="translate(145 48) scale(2.25 1)">
+        <circle cx="0" cy="0" r="105" fill="url(#aurora-sky)"/>
+      </g>
+      <rect x="2" y="2" width="836" height="2.6" fill="url(#grad-accent)" class=""/>
 
     </g>
-    <g><rect x="26" y="20" width="132" height="22" rx="6" class="pill-primary-bg"/><text x="92.0" y="34.3" text-anchor="middle" font-size="9.5" class="pill-primary-txt">FLAGSHIP · PIPELINE</text></g>
-    <circle cx="716" cy="31" r="3.5" fill="var(--emerald)" class=""/>
-    <text x="814" y="34.5" text-anchor="end" font-size="10.5" class="text-mono-muted">Case Study ↗</text>
-    <text x="26" y="68" font-size="18" font-weight="700" class="text-main">LLM Evaluation &amp; Observability Pipeline</text>
-    <text x="26" y="90" font-size="12" class="text-muted">Offline evaluation harness with versioned test cases + OpenTelemetry production traces &amp; semantic attributes.</text>
-    <text x="26" y="108" font-size="12" class="text-muted">Quality scorecards, policy-compliance checks, and automated release gates blocking threshold regressions.</text>
-    <line x1="26" y1="118" x2="814" y2="118" class="divider"/>
-    <g><rect x="26" y="126" width="57" height="23" rx="6" class="pill-primary-bg"/><text x="54.5" y="141.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">Python</text></g><g><rect x="91" y="126" width="63" height="23" rx="6" class="pill-primary-bg"/><text x="122.5" y="141.0" text-anchor="middle" font-size="10.0" class="pill-primary-txt">FastAPI</text></g><g><rect x="162" y="126" width="101" height="23" rx="6" class="pill-ai-bg"/><text x="212.5" y="141.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">OpenTelemetry</text></g><g><rect x="271" y="126" width="82" height="23" rx="6" class="pill-exp-bg"/><text x="312.0" y="141.0" text-anchor="middle" font-size="10.0" class="pill-exp-txt">PostgreSQL</text></g><g><rect x="361" y="126" width="76" height="23" rx="6" class="pill-ai-bg"/><text x="399.0" y="141.0" text-anchor="middle" font-size="10.0" class="pill-ai-txt">LangGraph</text></g>
-    <text x="814" y="141" text-anchor="end" font-size="10" class="text-mono-muted">Eval Runner → OTel → Scorecards → Release Gate</text>
+    <rect x="3" y="3" width="834" height="188" rx="15" class="glass-spec"/>
+    <path d="M 10 20 L 10 10 L 20 10 M 820 10 L 830 10 L 830 20 M 10 174 L 10 184 L 20 184 M 820 184 L 830 184 L 830 174" fill="none" stroke="var(--sky)" stroke-width="1.4" stroke-opacity="0.45" stroke-linecap="round"/>
+    <g><rect x="26" y="20" width="138" height="22" rx="11" class="pill-primary-bg"/><circle cx="36" cy="31.0" r="2.3" fill="var(--emerald)"/><text x="104.0" y="34.2" text-anchor="middle" font-size="9.2" class="pill-primary-txt">FLAGSHIP · PIPELINE</text></g>
+    <text x="504" y="34" text-anchor="end" font-size="10" class="text-mono-muted">Case Study ↗</text>
+    <text x="26" y="72" font-size="18.5" font-weight="700" class="text-main">LLM Evaluation &amp; Observability Pipeline</text>
+    <text x="26" y="96" font-size="11.5" class="text-muted">Offline evaluation harness with versioned test cases + OpenTelemetry traces.</text>
+    <text x="26" y="114" font-size="11.5" class="text-muted">Policy scorecards &amp; release gates blocking quality regressions.</text>
+    <line x1="26" y1="131" x2="504" y2="131" class="divider"/>
+    <g><rect x="26" y="145" width="65" height="23" rx="11" class="pill-primary-bg"/><circle cx="36" cy="156.5" r="2.3" fill="var(--emerald)"/><text x="67.5" y="159.8" text-anchor="middle" font-size="9.5" class="pill-primary-txt">Python</text></g><g><rect x="98" y="145" width="71" height="23" rx="11" class="pill-primary-bg"/><circle cx="108" cy="156.5" r="2.3" fill="var(--emerald)"/><text x="142.5" y="159.8" text-anchor="middle" font-size="9.5" class="pill-primary-txt">FastAPI</text></g><g><rect x="176" y="145" width="107" height="23" rx="11" class="pill-ai-bg"/><circle cx="186" cy="156.5" r="2.3" fill="var(--cyan)"/><text x="238.5" y="159.8" text-anchor="middle" font-size="9.5" class="pill-ai-txt">OpenTelemetry</text></g><g><rect x="290" y="145" width="89" height="23" rx="11" class="pill-exp-bg"/><circle cx="300" cy="156.5" r="2.3" fill="var(--amber)"/><text x="343.5" y="159.8" text-anchor="middle" font-size="9.5" class="pill-exp-txt">PostgreSQL</text></g><g><rect x="386" y="145" width="83" height="23" rx="11" class="pill-ai-bg"/><circle cx="396" cy="156.5" r="2.3" fill="var(--cyan)"/><text x="436.5" y="159.8" text-anchor="middle" font-size="9.5" class="pill-ai-txt">LangGraph</text></g>
+
+    <!-- Mini Telemetry Dashboard -->
+    <rect x="522" y="18" width="294" height="158" rx="12" class="bg-sub"/>
+    <rect x="523" y="19" width="292" height="156" rx="11" class="glass-spec"/>
+    <text x="536" y="36.5" font-size="9" font-weight="600" letter-spacing="0.7" class="text-mono-muted">EVAL SCORECARD</text>
+    <rect x="698" y="24" width="106" height="19" rx="9.5" class="pill-primary-bg"/>
+    <circle cx="711" cy="33.5" r="2.7" fill="var(--emerald)" class=""/>
+    <text x="756" y="36.8" text-anchor="middle" font-size="8.5" class="pill-primary-txt">GATE: PASSED</text>
+
+    <!-- Sparkline card -->
+    <rect x="534" y="48" width="270" height="46" rx="8" class="bg-bento"/>
+    <text x="546" y="63" font-size="8" font-weight="600" class="text-mono-muted">PASS RATE</text>
+    <text x="546" y="81" font-size="13" font-weight="700" fill="var(--emerald)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">0.94</text>
+    <path d="M 594 84 L 620 80 L 646 82 L 672 72 L 698 74 L 726 64 L 754 66 L 788 57" fill="none" stroke="var(--emerald)" stroke-opacity="0.22" stroke-width="1.3"/>
+    <path d="M 594 84 L 620 80 L 646 82 L 672 72 L 698 74 L 726 64 L 754 66 L 788 57" fill="none" stroke="var(--emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class=""/>
+    <circle cx="788" cy="57" r="3" fill="var(--emerald)" class=""/>
+
+    <!-- Trace Span Waterfall -->
+    <rect x="534" y="101" width="270" height="64" rx="8" class="bg-bento"/>
+    <text x="546" y="114" font-size="7.8" font-weight="600" letter-spacing="0.6" class="text-mono-muted">OTEL TRACE WATERFALL</text>
+    <text x="546" y="128" font-size="7.5" class="text-mono-muted">eval.run</text><rect x="612" y="123" width="154" height="5.5" rx="2.7" fill="var(--border)"/><rect x="614" y="123" width="146" height="5.5" rx="2.7" fill="var(--sky)"/><text x="798" y="128" text-anchor="end" font-size="7.5" fill="var(--sky)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">94%</text><text x="546" y="139.5" font-size="7.5" class="text-mono-muted">rag.ctx</text><rect x="612" y="134.5" width="154" height="5.5" rx="2.7" fill="var(--border)"/><rect x="622" y="134.5" width="62" height="5.5" rx="2.7" fill="var(--indigo)"/><text x="798" y="139.5" text-anchor="end" font-size="7.5" fill="var(--indigo)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">14ms</text><text x="546" y="151.0" font-size="7.5" class="text-mono-muted">llm.gen</text><rect x="612" y="146.0" width="154" height="5.5" rx="2.7" fill="var(--border)"/><rect x="676" y="146.0" width="68" height="5.5" rx="2.7" fill="var(--violet)"/><text x="798" y="151.0" text-anchor="end" font-size="7.5" fill="var(--violet)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">28ms</text><text x="546" y="162.5" font-size="7.5" class="text-mono-muted">rel.gate</text><rect x="612" y="157.5" width="154" height="5.5" rx="2.7" fill="var(--border)"/><rect x="740" y="157.5" width="26" height="5.5" rx="2.7" fill="var(--emerald)"/><text x="798" y="162.5" text-anchor="end" font-size="7.5" fill="var(--emerald)" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">PASS</text>
   </g>
 </svg>
