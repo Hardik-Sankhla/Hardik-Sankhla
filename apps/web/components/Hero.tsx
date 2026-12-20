@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { MouseEvent } from "react";
 
 const ECG_PATH =
@@ -20,7 +21,19 @@ function handleMagneticLeave(e: MouseEvent<HTMLAnchorElement>) {
   el.style.setProperty("--mag-y", "0px");
 }
 
-export default function Hero() {
+type HeroProps = {
+  experienceCompact?: string;
+  experienceLabel?: string;
+  systemsCount?: number;
+  publicReposCount?: number;
+};
+
+export default function Hero({
+  experienceCompact = "16 Mos",
+  experienceLabel = "Verified Internships",
+  systemsCount = 5,
+  publicReposCount,
+}: HeroProps) {
   return (
     <section id="hero">
       <div className="hero-image-layer" aria-hidden="true">
@@ -35,7 +48,7 @@ export default function Hero() {
       </div>
       <div className="container">
         <div className="hero-content">
-          <p className="hero-meta">// v1.0.0 · AI Systems Engineer · India</p>
+          <p className="hero-meta">// AI Systems Engineer · Jodhpur, India · UTC+5:30</p>
           <h1 className="hero-name">
             Hardik
             <br />
@@ -58,28 +71,44 @@ export default function Hero() {
             >
               View Work
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/experience"
               className="btn btn-ghost btn-magnetic"
               onMouseMove={handleMagneticMove}
               onMouseLeave={handleMagneticLeave}
             >
-              Get In Touch
-            </a>
+              Engineering Chronicle
+            </Link>
           </div>
-          <div className="hero-stats">
-            <div className="stat">
-              <span className="stat-n">3+</span>
-              <span className="stat-l">Years</span>
-            </div>
-            <div className="stat">
-              <span className="stat-n">12+</span>
-              <span className="stat-l">Systems</span>
-            </div>
-            <div className="stat">
-              <span className="stat-n">∞</span>
-              <span className="stat-l">Iterations</span>
-            </div>
+          <div className="hero-stats" role="region" aria-label="Verified engineering highlights">
+            <Link
+              href="/experience"
+              className="stat stat-link"
+              aria-label="View verified career duration and engineering chronicle"
+            >
+              <span className="stat-n">{experienceCompact}</span>
+              <span className="stat-l">{experienceLabel}</span>
+            </Link>
+            <a
+              href="#projects"
+              className="stat stat-link"
+              aria-label="View canonical production case studies"
+            >
+              <span className="stat-n">{systemsCount}+</span>
+              <span className="stat-l">Case Studies</span>
+            </a>
+            <Link
+              href="/experience#github-activity"
+              className="stat stat-link"
+              aria-label="View live GitHub repository telemetry"
+            >
+              <span className="stat-n">
+                {publicReposCount && publicReposCount > 0 ? `${publicReposCount}` : "Live"}
+              </span>
+              <span className="stat-l">
+                {publicReposCount && publicReposCount > 0 ? "Public Repos" : "GitHub Sync"}
+              </span>
+            </Link>
           </div>
 
           <div className="hero-telemetry" aria-label="Live architectural telemetry summary">

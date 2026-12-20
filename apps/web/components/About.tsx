@@ -1,7 +1,8 @@
-const coreStack = ["Python", "PyTorch", "FastAPI", "LangChain", "LlamaIndex"];
-const infrastructure = ["Docker", "Kubernetes", "Qdrant", "Pinecone", "Redis", "Postgres"];
-const llmOps = ["Ollama", "vLLM", "LoRA / QLoRA", "Weights & Biases", "MLflow"];
-const cloud = ["AWS", "GCP", "Vercel", "Cloudflare"];
+import Link from "next/link";
+import profileJson from "../generated/profile.json";
+import type { ProfileData } from "../lib/types";
+
+const profile = profileJson as ProfileData;
 
 function TagRow({ items }: { items: string[] }) {
   return (
@@ -16,6 +17,8 @@ function TagRow({ items }: { items: string[] }) {
 }
 
 export default function About() {
+  const highlightedGroups = profile.skillGroups.slice(0, 4);
+
   return (
     <section id="about">
       <div className="container">
@@ -33,23 +36,22 @@ export default function About() {
               I specialize in the unglamorous, high-leverage work: designing ML systems that run reliably at scale.
               Vector databases, retrieval pipelines, agent loops, evaluation frameworks.
             </p>
-            <p>
-              My mental model is engineering-first. I build for correctness, observability, and longevity — not for
-              demos.
-            </p>
+            <p>{profile.identity.philosophy}</p>
+            <div className="about-actions">
+              <Link href="/about" className="btn btn-ghost">
+                Full Profile &amp; Credentials →
+              </Link>
+            </div>
           </div>
           <div className="about-right">
-            <div className="about-right-label">Core Stack</div>
-            <TagRow items={coreStack} />
-
-            <div className="about-right-label">Infrastructure</div>
-            <TagRow items={infrastructure} />
-
-            <div className="about-right-label">LLM Ops</div>
-            <TagRow items={llmOps} />
-
-            <div className="about-right-label">Cloud</div>
-            <TagRow items={cloud} />
+            {highlightedGroups.map((group) => (
+              <div key={group.id}>
+                <div className="about-right-label">
+                  {group.category} · <span>{group.tier}</span>
+                </div>
+                <TagRow items={group.skills} />
+              </div>
+            ))}
           </div>
         </div>
       </div>

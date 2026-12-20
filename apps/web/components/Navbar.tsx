@@ -9,11 +9,12 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const hrefs = {
-    about: pathname === "/" ? "#about" : "/about",
+    about: "/about",
     systems: pathname === "/" ? "#systems" : "/#systems",
-    projects: pathname === "/" ? "#projects" : "/projects",
-    terminal: pathname === "/" ? "#terminal-section" : "/#terminal-section",
-    contact: pathname === "/" ? "#contact" : "/#contact"
+    projects: "/projects",
+    experience: "/experience",
+    guides: "/guides",
+    contact: "/contact",
   };
 
   useEffect(() => {
@@ -57,30 +58,56 @@ export default function Navbar() {
           </Link>
           <ul className="nav-links">
             <li>
-              <a href={hrefs.about}>About</a>
+              <Link href={hrefs.about} className={pathname === "/about" ? "nav-active" : undefined}>
+                About
+              </Link>
             </li>
             <li>
               <a href={hrefs.systems}>Systems</a>
             </li>
             <li>
-              <a href={hrefs.projects}>Projects</a>
+              <Link
+                href={hrefs.projects}
+                className={pathname.startsWith("/projects") ? "nav-active" : undefined}
+              >
+                Projects
+              </Link>
             </li>
             <li>
-              <a href={hrefs.terminal}>Terminal</a>
+              <Link
+                href={hrefs.experience}
+                className={pathname === "/experience" ? "nav-active" : undefined}
+              >
+                Experience
+              </Link>
             </li>
             <li>
-              <a href={hrefs.contact}>Contact</a>
+              <Link
+                href={hrefs.guides}
+                className={pathname.startsWith("/guides") ? "nav-active" : undefined}
+              >
+                Guides
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={hrefs.contact}
+                className={pathname === "/contact" ? "nav-active" : undefined}
+              >
+                Contact
+              </Link>
             </li>
           </ul>
-          <div className="nav-status">
-            <div className="status-dot" />
-            <span>Available for work</span>
-          </div>
+          <Link href="/contact" className="nav-status" aria-label="Open contact page">
+            <span className="status-dot" aria-hidden="true" />
+            <span>Connect →</span>
+          </Link>
           <button
             type="button"
             className="nav-menu-btn"
             aria-label="Menu"
             aria-expanded={open}
+            aria-controls="navDrawer"
             onClick={() => setOpen((prev) => !prev)}
           >
             <span />
@@ -91,21 +118,27 @@ export default function Navbar() {
       </nav>
 
       <div className={`nav-drawer${open ? " open" : ""}`} id="navDrawer">
-        <a href={hrefs.about} onClick={closeNav}>
+        <Link href="/" onClick={closeNav}>
+          Home
+        </Link>
+        <Link href={hrefs.about} onClick={closeNav}>
           About
-        </a>
+        </Link>
         <a href={hrefs.systems} onClick={closeNav}>
           Systems
         </a>
-        <a href={hrefs.projects} onClick={closeNav}>
+        <Link href={hrefs.projects} onClick={closeNav}>
           Projects
-        </a>
-        <a href={hrefs.terminal} onClick={closeNav}>
-          Terminal
-        </a>
-        <a href={hrefs.contact} onClick={closeNav}>
+        </Link>
+        <Link href={hrefs.experience} onClick={closeNav}>
+          Experience
+        </Link>
+        <Link href={hrefs.guides} onClick={closeNav}>
+          Guides
+        </Link>
+        <Link href={hrefs.contact} onClick={closeNav}>
           Contact
-        </a>
+        </Link>
       </div>
     </>
   );

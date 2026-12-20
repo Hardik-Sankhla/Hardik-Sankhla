@@ -1,25 +1,88 @@
 "use client";
 
+import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 
+const SUBJECT_OPTIONS = [
+  "Professional Opportunity",
+  "AI/ML Engineering Collaboration",
+  "Backend or Infrastructure Project",
+  "Research Discussion",
+  "Technical Consultation",
+  "General Inquiry",
+] as const;
+
+type FormState = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  website: string;
+};
+
+type FormStatus = "idle" | "submitting" | "success" | "error";
+
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormState>({
     name: "",
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [bannerMessage, setBannerMessage] = useState("");
+  const [mailtoFallback, setMailtoFallback] = useState<string | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const validateClient = (): Record<string, string> => {
+    const errs: Record<string, string> = {};
+    if (formData.name.trim().length < 2) {
+      errs.name = "Please enter your name (at least 2 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())) {
+      errs.email = "Please enter a valid email address.";
+    }
+    if (!formData.subject.trim()) {
+      errs.subject = "Please select a subject.";
+    }
+    if (formData.message.trim().length < 10) {
+      errs.message = "Message must be at least 10 characters.";
+    } else if (formData.message.length > 5000) {
+      errs.message = "Message cannot exceed 5,000 characters.";
+    }
+    return errs;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setBannerMessage("");
+    setMailtoFallback(null);
+
+    const clientErrs = validateClient();
+    if (Object.keys(clientErrs).length > 0) {
+      setFieldErrors(clientErrs);
+      setStatus("error");
+      setBannerMessage("Please fix the highlighted fields before sending.");
+      return;
+    }
+
     setStatus("submitting");
-    setErrorMessage("");
+    setFieldErrors({});
 
     try {
       const response = await fetch("/api/contact", {
@@ -28,77 +91,160 @@ export default function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+        error?: string;
+        errors?: Record<string, string>;
+        mailtoUrl?: string;
+      };
 
-      if (response.ok) {
+      if (response.ok && data.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setBannerMessage(
+          data.message || "Message sent! I typically respond within 24–48 hours."
+        );
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+          website: "",
+        });
       } else {
         setStatus("error");
-        setErrorMessage(data.error || "Something went wrong");
+        if (data.errors) {
+          setFieldErrors(data.errors);
+        }
+        setBannerMessage(data.error || "Unable to send message right now.");
+        if (data.mailtoUrl) {
+          setMailtoFallback(data.mailtoUrl);
+        }
       }
     } catch {
       setStatus("error");
-      setErrorMessage("Network error. Please try again.");
+      setBannerMessage("Network error. Please check your connection and try again.");
     }
   };
 
+  const handleReset = () => {
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+      website: "",
+    });
+    setFieldErrors({});
+    setStatus("idle");
+    setBannerMessage("");
+    setMailtoFallback(null);
+  };
+
+  const charCount = formData.message.length;
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-xl mx-auto">
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-1">
-          Name
-        </label>
+    <form onSubmit={handleSubmit} className="contact-form-panel" noValidate>
+      {/* Honeypot field: hidden from human users, rejects bots when filled */}
+      <div className="sr-only-honeypot" aria-hidden="true">
+        <label htmlFor="website">Website</label>
         <input
           type="text"
-          id="name"
-          name="name"
-          value={formData.name}
+          id="website"
+          name="website"
+          value={formData.website}
           onChange={handleChange}
-          required
-          disabled={status === "submitting"}
-          className="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent disabled:opacity-50"
-          placeholder="Your name"
+          tabIndex={-1}
+          autoComplete="off"
         />
       </div>
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-1">
-          Email
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          disabled={status === "submitting"}
-          className="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent disabled:opacity-50"
-          placeholder="your@email.com"
-        />
+      <div className="form-row-2">
+        <div className="form-group">
+          <label htmlFor="name" className="form-label">
+            Full Name
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            maxLength={100}
+            disabled={status === "submitting"}
+            className={`form-input${fieldErrors.name ? " input-error" : ""}`}
+            placeholder="Your full name"
+            autoComplete="name"
+            aria-invalid={Boolean(fieldErrors.name)}
+          />
+          {fieldErrors.name ? (
+            <p className="form-field-error" role="alert">
+              {fieldErrors.name}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="email" className="form-label">
+            Email Address
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            maxLength={254}
+            disabled={status === "submitting"}
+            className={`form-input${fieldErrors.email ? " input-error" : ""}`}
+            placeholder="your@email.com"
+            autoComplete="email"
+            aria-invalid={Boolean(fieldErrors.email)}
+          />
+          {fieldErrors.email ? (
+            <p className="form-field-error" role="alert">
+              {fieldErrors.email}
+            </p>
+          ) : null}
+        </div>
       </div>
 
-      <div>
-        <label htmlFor="subject" className="block text-sm font-medium text-slate-300 mb-1">
+      <div className="form-group">
+        <label htmlFor="subject" className="form-label">
           Subject
         </label>
-        <input
-          type="text"
+        <select
           id="subject"
           name="subject"
           value={formData.subject}
           onChange={handleChange}
           required
           disabled={status === "submitting"}
-          className="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent disabled:opacity-50"
-          placeholder="What's this about?"
-        />
+          className={`form-select${fieldErrors.subject ? " input-error" : ""}`}
+          aria-invalid={Boolean(fieldErrors.subject)}
+        >
+          <option value="">Select an inquiry topic</option>
+          {SUBJECT_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {fieldErrors.subject ? (
+          <p className="form-field-error" role="alert">
+            {fieldErrors.subject}
+          </p>
+        ) : null}
       </div>
 
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-1">
-          Message
+      <div className="form-group">
+        <label htmlFor="message" className="form-label">
+          <span>Message</span>
+          <span className={`char-count${charCount > 4500 ? " warn" : ""}`}>
+            {charCount} / 5000
+          </span>
         </label>
         <textarea
           id="message"
@@ -106,32 +252,51 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           required
+          maxLength={5000}
           rows={5}
           disabled={status === "submitting"}
-          className="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent disabled:opacity-50 resize-none"
-          placeholder="Your message..."
+          className={`form-textarea${fieldErrors.message ? " input-error" : ""}`}
+          placeholder="Share details on your AI system, architecture problem, or role..."
+          aria-invalid={Boolean(fieldErrors.message)}
         />
+        {fieldErrors.message ? (
+          <p className="form-field-error" role="alert">
+            {fieldErrors.message}
+          </p>
+        ) : null}
       </div>
 
-      {status === "error" && (
-        <div className="p-3 bg-red-900/30 border border-red-700 rounded-lg text-red-300 text-sm">
-          {errorMessage}
+      {bannerMessage ? (
+        <div
+          className={`form-banner ${status === "success" ? "form-banner-success" : "form-banner-error"}`}
+          role="status"
+        >
+          <p>{bannerMessage}</p>
+          {mailtoFallback ? (
+            <a href={mailtoFallback} className="btn form-fallback-btn">
+              Open Pre-filled Email →
+            </a>
+          ) : null}
         </div>
-      )}
+      ) : null}
 
-      {status === "success" && (
-        <div className="p-3 bg-green-900/30 border border-green-700 rounded-lg text-green-300 text-sm">
-          Message sent! I'll get back to you soon.
-        </div>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="w-full px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {status === "submitting" ? "Sending..." : "Send Message"}
-      </button>
+      <div className="form-actions">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="btn"
+        >
+          {status === "submitting" ? "Sending..." : "Send Message →"}
+        </button>
+        <button
+          type="button"
+          onClick={handleReset}
+          disabled={status === "submitting"}
+          className="btn btn-ghost"
+        >
+          Clear
+        </button>
+      </div>
     </form>
   );
 }

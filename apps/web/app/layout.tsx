@@ -7,30 +7,32 @@ import Analytics from "../components/Analytics";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover"
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hardik-sankhla.github.io"),
+  metadataBase: new URL("https://hardik-sankhla.vercel.app"),
   title: {
     default: "Hardik Sankhla | AI Systems Engineer",
-    template: "%s | Hardik Sankhla"
+    template: "%s | Hardik Sankhla",
   },
   description:
-    "Production-grade portfolio and documentation platform focused on AI systems engineering, ML delivery, and applied product thinking.",
+    "Production-grade AI systems engineering portfolio featuring live GitHub telemetry, interactive architecture explorer, case studies, and engineering guides.",
   keywords: [
     "Hardik Sankhla",
     "AI Systems Engineer",
     "ML Engineer",
     "MLOps",
     "LLM Engineering",
-    "AI Portfolio"
+    "Agentic AI",
+    "OpenTelemetry",
+    "AI Portfolio",
   ],
   openGraph: {
     title: "Hardik Sankhla | AI Systems Engineer",
     description:
-      "Explore case studies, engineering guides, and production-grade AI system work by Hardik Sankhla.",
-    url: "https://hardik-sankhla.github.io",
+      "Explore case studies, live engineering telemetry, and production-grade AI system architecture by Hardik Sankhla.",
+    url: "https://hardik-sankhla.vercel.app",
     siteName: "Hardik Sankhla",
     locale: "en_US",
     type: "website",
@@ -39,17 +41,17 @@ export const metadata: Metadata = {
         url: "/assets/images/hero-background.webp",
         width: 900,
         height: 879,
-        alt: "Hardik Sankhla AI Systems Engineering"
-      }
-    ]
+        alt: "Hardik Sankhla AI Systems Engineering",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hardik Sankhla | AI Systems Engineer",
     description:
-      "Case studies and practical guides on building production AI systems, ML platforms, and reliable model workflows.",
-    images: ["/assets/images/hero-background.webp"]
-  }
+      "Case studies, live GitHub engineering chronicle, and production AI system architecture.",
+    images: ["/assets/images/hero-background.webp"],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

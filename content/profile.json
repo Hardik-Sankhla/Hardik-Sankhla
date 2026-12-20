@@ -1,0 +1,361 @@
+{
+  "identity": {
+    "name": "Hardik Sankhla",
+    "handle": "Hardik-Sankhla",
+    "title": "AI Systems Engineer",
+    "tagline": "LLM Engineering · Agentic AI · Backend Infrastructure · Observability",
+    "location": "Jodhpur, Rajasthan, India",
+    "timezone": "UTC+5:30",
+    "email": "datascientist.hardiksankhla@gmail.com",
+    "portfolioUrl": "https://hardik-sankhla.vercel.app",
+    "githubUrl": "https://github.com/Hardik-Sankhla",
+    "linkedinUrl": "https://www.linkedin.com/in/hardik-sankhla/",
+    "summary": "I design and build autonomous ML infrastructure — from LLM pipelines to agent architectures. Not wrappers. Not demos. Production systems that scale.",
+    "philosophy": "My mental model is engineering-first. I build for correctness, observability, and longevity — not for demos. Systems over scripts. Observability is not optional. Ship. Measure. Iterate.",
+    "interests": [
+      "AI Systems Engineering",
+      "LLM Infrastructure & RAG",
+      "Multi-Agent Orchestration",
+      "Evaluation & Release Gates",
+      "OpenTelemetry Observability",
+      "Async Backend Infrastructure",
+      "Production MLOps",
+      "Systems Research"
+    ]
+  },
+  "education": {
+    "degree": "B.Tech in Computer Science & Engineering (Data Science)",
+    "institution": "JIET Institute of Design & Technology, Jodhpur",
+    "period": "2021 – 2025",
+    "startDate": "2021-08-01",
+    "endDate": "2025-05-31",
+    "status": "Degree completion / final academic documentation pending verification",
+    "rollNumber": "21EJDDS137",
+    "enrollmentNumber": "21E1JDDSM40P010",
+    "coursework": [
+      "Machine Learning",
+      "Deep Learning",
+      "Natural Language Processing",
+      "Computer Vision",
+      "Data Mining",
+      "Big Data Analytics",
+      "Statistical Learning",
+      "Distributed Systems"
+    ]
+  },
+  "experience": [
+    {
+      "id": "gyannetra-ai-engineer",
+      "organization": "Gyan Netra (Gyannetra Pvt Ltd)",
+      "title": "AI Engineer",
+      "category": "internship",
+      "employmentType": "paid-internship",
+      "payLabel": "Paid Internship",
+      "startDate": "2025-09-01",
+      "endDate": "2026-02-28",
+      "periodLabel": "Sep 2025 – Feb 2026",
+      "location": "Remote (Pune / Jodhpur, IN)",
+      "description": "Engineered LLM applications, multi-agent workflows, and asynchronous backend infrastructure with production observability and release readiness.",
+      "highlights": [
+        "Built and optimized agentic workflows and RAG pipelines in Python with FastAPI",
+        "Operated async queues and state backends with PostgreSQL, Redis, RabbitMQ, and Celery",
+        "Instrumented OpenTelemetry tracing and containerized services with Docker on AWS"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "Celery",
+        "OpenTelemetry",
+        "Docker",
+        "AWS"
+      ]
+    },
+    {
+      "id": "gyannetra-ai-intern-p2",
+      "organization": "Gyan Netra (Gyannetra Pvt Ltd)",
+      "title": "AI Intern (Phase 2 — Production & Observability)",
+      "category": "internship",
+      "employmentType": "paid-internship",
+      "payLabel": "Paid",
+      "startDate": "2025-05-01",
+      "endDate": "2025-08-31",
+      "periodLabel": "May – Aug 2025",
+      "location": "Remote",
+      "description": "Transitioned into paid ownership covering production debugging, Grafana LGTM observability, and distributed worker pipelines.",
+      "highlights": [
+        "Diagnosed production backend issues using Grafana, Loki, Prometheus, and OpenTelemetry",
+        "Maintained asynchronous task execution across Redis, RabbitMQ, and Celery workers"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Grafana",
+        "Loki",
+        "Prometheus",
+        "OpenTelemetry",
+        "Redis",
+        "RabbitMQ",
+        "Celery"
+      ]
+    },
+    {
+      "id": "gyannetra-ai-intern-p1",
+      "organization": "Gyan Netra (Gyannetra Pvt Ltd)",
+      "title": "AI Intern (Phase 1 — Backend & Schemas)",
+      "category": "internship",
+      "employmentType": "unpaid-internship",
+      "payLabel": "Unpaid",
+      "startDate": "2024-11-01",
+      "endDate": "2025-04-30",
+      "periodLabel": "Nov 2024 – Apr 2025",
+      "location": "Remote",
+      "description": "Built foundational FastAPI backend APIs, relational database schemas, and NLP/deep learning automation workflows.",
+      "highlights": [
+        "Designed FastAPI endpoints and PostgreSQL schemas for AI-driven workflows",
+        "Contributed to NLP pipelines and model evaluation scripts"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "NLP",
+        "PyTorch"
+      ]
+    },
+    {
+      "id": "school-of-ai",
+      "organization": "School of AI",
+      "title": "AI Engineer Intern / Training & Coursework",
+      "category": "coursework",
+      "employmentType": "unpaid-coursework",
+      "payLabel": "Unpaid",
+      "startDate": "2025-04-01",
+      "endDate": "2025-09-30",
+      "periodLabel": "Apr – Sep 2025",
+      "location": "Remote",
+      "description": "Applied coursework and portfolio engineering across multi-agent orchestration, RAG pipelines, and evaluation frameworks.",
+      "highlights": [
+        "Implemented multi-agent patterns across AutoGen, LangGraph, CrewAI, and AutoGPT",
+        "Built structured RAG and evaluation experiments documented in public repositories"
+      ],
+      "technologies": [
+        "AutoGen",
+        "LangGraph",
+        "CrewAI",
+        "AutoGPT",
+        "RAG",
+        "Eval Frameworks"
+      ]
+    },
+    {
+      "id": "linuxworld-genai-2024",
+      "organization": "LinuxWorld Informatics Pvt Ltd",
+      "title": "Generative AI & ML Intern",
+      "category": "training",
+      "employmentType": "training",
+      "payLabel": "Training",
+      "startDate": "2024-05-01",
+      "endDate": "2024-08-31",
+      "periodLabel": "May – Aug 2024",
+      "location": "Jaipur, IN",
+      "description": "Developed machine learning, deep learning, and NLP models under industry mentorship.",
+      "highlights": [
+        "Implemented supervised ML, CNN, and NLP workflows using TensorFlow and Keras"
+      ],
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "NLP",
+        "Scikit-learn"
+      ]
+    },
+    {
+      "id": "linuxworld-aws-2023",
+      "organization": "LinuxWorld Informatics Pvt Ltd",
+      "title": "AWS Cloud Computing Intern",
+      "category": "training",
+      "employmentType": "paid-training",
+      "payLabel": "Paid Training",
+      "startDate": "2023-07-01",
+      "endDate": "2023-09-30",
+      "periodLabel": "Jul – Sep 2023",
+      "location": "Jaipur / Remote",
+      "description": "Configured and operated core AWS compute, storage, networking, and managed AI services.",
+      "highlights": [
+        "Provisioned EC2, EBS, S3, EFS, snapshots, IAM roles, and VPC networking",
+        "Built prototypes integrating AWS Rekognition, Comprehend, Transcribe, Translate, and Forecast"
+      ],
+      "technologies": [
+        "AWS EC2",
+        "S3",
+        "EBS",
+        "EFS",
+        "IAM",
+        "VPC",
+        "Rekognition",
+        "Comprehend",
+        "Transcribe"
+      ]
+    },
+    {
+      "id": "seed-infotech-2023",
+      "organization": "SEED Infotech Ltd",
+      "title": "Frontend Developer Intern",
+      "category": "training",
+      "employmentType": "paid-training",
+      "payLabel": "Paid Training",
+      "startDate": "2023-05-01",
+      "endDate": "2023-06-30",
+      "periodLabel": "May – Jun 2023",
+      "location": "Remote",
+      "description": "Built responsive frontend web interfaces using core web standards and component layouts.",
+      "highlights": [
+        "Delivered responsive web pages with HTML, CSS, Bootstrap, and JavaScript"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "JavaScript"
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "01-languages",
+      "category": "Languages & Core",
+      "tier": "Primary",
+      "skills": ["Python", "SQL", "TypeScript", "Bash"]
+    },
+    {
+      "id": "02-llm-rag",
+      "category": "LLM & RAG Systems",
+      "tier": "AI/ML Core",
+      "skills": ["LangChain", "ChromaDB", "OpenAI API", "Ollama", "Query Rewriting", "Grounding"]
+    },
+    {
+      "id": "03-agentic-ai",
+      "category": "Agentic AI",
+      "tier": "AI/ML Core",
+      "skills": ["LangGraph", "AutoGen", "CrewAI", "AutoGPT", "Tool Calling", "Agent Evals"]
+    },
+    {
+      "id": "04-backend",
+      "category": "Backend Systems",
+      "tier": "Primary",
+      "skills": ["FastAPI", "Flask", "Celery", "RabbitMQ", "Nginx", "gRPC"]
+    },
+    {
+      "id": "05-databases",
+      "category": "Databases & Cache",
+      "tier": "Primary",
+      "skills": ["PostgreSQL", "Redis", "ChromaDB", "SQLite (WAL)"]
+    },
+    {
+      "id": "06-ml-data",
+      "category": "ML & Data Science",
+      "tier": "ML Specialized",
+      "skills": ["XGBoost", "PyTorch", "TensorFlow", "scikit-learn", "Pandas", "NumPy"]
+    },
+    {
+      "id": "07-observability",
+      "category": "Observability & Eval",
+      "tier": "Primary",
+      "skills": ["OpenTelemetry", "Grafana", "Loki", "Prometheus", "Release Gates"]
+    },
+    {
+      "id": "08-cloud-infra",
+      "category": "Cloud & Infra",
+      "tier": "Primary",
+      "skills": ["Docker", "AWS (EC2, S3, VPC, IAM)", "GitHub Actions", "Linux", "Vercel"]
+    },
+    {
+      "id": "09-exposure",
+      "category": "Workflow & Exposure",
+      "tier": "Exposure",
+      "skills": ["Airflow", "Kubernetes", "Kafka", "MLflow"]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Oracle Cloud Infrastructure Generative AI Professional",
+      "issuer": "Oracle",
+      "code": "OCI-GENAI-PRO"
+    },
+    {
+      "name": "Oracle Cloud Infrastructure 2024 Certified AI Foundations Associate",
+      "issuer": "Oracle",
+      "code": "OCI-AI-2024"
+    },
+    {
+      "name": "Oracle Cloud Infrastructure 2024 Data Foundations Associate",
+      "issuer": "Oracle",
+      "code": "OCI-DATA-2024"
+    },
+    {
+      "name": "Oracle AI Vector Search Professional (1Z0-184-25)",
+      "issuer": "Oracle",
+      "code": "1Z0-184-25"
+    }
+  ],
+  "currentlyBuilding": [
+    {
+      "title": "Agentic Evaluation Framework",
+      "focus": "Custom regression metrics and deterministic benchmarking for multi-agent graphs",
+      "stack": ["LangGraph", "AutoGen", "Custom Metrics"]
+    },
+    {
+      "title": "Production RAG Benchmarking",
+      "focus": "Standardized evaluation suite measuring retrieval accuracy, grounding, latency & cost in CI/CD",
+      "stack": ["RAG", "FastAPI", "CI/CD"]
+    },
+    {
+      "title": "Distributed Tracing for Agents",
+      "focus": "OpenTelemetry span correlation and cross-agent context propagation with Grafana LGTM",
+      "stack": ["OpenTelemetry", "LangGraph", "Grafana"]
+    }
+  ],
+  "featuredRepositories": [
+    {
+      "name": "ReadRadar",
+      "fullName": "Hardik-Sankhla/ReadRadar",
+      "category": "AI Knowledge",
+      "description": "AI Knowledge Intelligence. The intelligence layer for technical books, papers, and repositories."
+    },
+    {
+      "name": "relay-connect",
+      "fullName": "Hardik-Sankhla/relay-connect",
+      "category": "CLI · Infra",
+      "description": "Dead-simple, secure remote connections and deploys with zero open ports and zero stored passwords."
+    },
+    {
+      "name": "Mastering-Agentic-Design-Patterns-with-Hands-on-Projects",
+      "fullName": "Hardik-Sankhla/Mastering-Agentic-Design-Patterns-with-Hands-on-Projects",
+      "category": "Agentic AI",
+      "description": "Hands-on multi-agent orchestration, tool integration, and evaluation across AutoGen, LangGraph, CrewAI, and IBM Bee."
+    },
+    {
+      "name": "hardik-llm-lab",
+      "fullName": "Hardik-Sankhla/hardik-llm-lab",
+      "category": "LLM Research",
+      "description": "From-scratch LLM research lab exploring tokenization, attention, GPT architectures, pretraining, PEFT, and evaluation."
+    },
+    {
+      "name": "llm-lab",
+      "fullName": "Hardik-Sankhla/llm-lab",
+      "category": "LLM Infra",
+      "description": "Reproducible LLM systems experiments and tooling scripts."
+    },
+    {
+      "name": "AiOS",
+      "fullName": "Hardik-Sankhla/AiOS",
+      "category": "AI Systems",
+      "description": "Modular AI system experimentation and runtime workflows."
+    }
+  ]
+}

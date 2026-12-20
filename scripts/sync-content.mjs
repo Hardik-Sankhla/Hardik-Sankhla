@@ -125,12 +125,31 @@ function readCollection(collection) {
   });
 }
 
-function writeWebData(projects) {
+function writeWebData(projects, profile) {
   const outDir = path.join(root, "apps", "web", "generated");
   fs.mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, "projects.json");
   // Keep output deterministic so CI can detect real content drift.
   fs.writeFileSync(outFile, JSON.stringify({ projects }, null, 2));
+  if (profile) {
+    const profileOutFile = path.join(outDir, "profile.json");
+    fs.writeFileSync(profileOutFile, JSON.stringify(profile, null, 2) + "\n");
+  }
+}
+
+function readProfile() {
+  const profilePath = path.join(root, "content", "profile.json");
+  if (!fs.existsSync(profilePath)) {
+    fail("Missing canonical profile source: content/profile.json");
+  }
+  const raw = fs.readFileSync(profilePath, "utf-8");
+  const data = JSON.parse(raw);
+  for (const key of ["identity", "education", "experience", "skillGroups", "certifications", "featuredRepositories"]) {
+    if (!data[key]) {
+      fail(`Malformed content/profile.json: missing '${key}'`);
+    }
+  }
+  return data;
 }
 
 function markdownCollection(items, folder) {
@@ -177,11 +196,12 @@ try {
   const projects = readCollection("projects");
   const guides = readCollection("guides");
   const courses = readCollection("courses");
+  const profile = readProfile();
 
-  writeWebData(projects);
+  writeWebData(projects, profile);
   writeDocsIndexes(projects, guides, courses);
 
-  console.log(`Synced content: projects=${projects.length}, guides=${guides.length}, courses=${courses.length}`);
+  console.log(`Synced content: projects=${projects.length}, guides=${guides.length}, courses=${courses.length}, experience=${profile.experience.length}`);
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exit(1);

@@ -1,6 +1,13 @@
+import Link from "next/link";
+import profileJson from "../generated/profile.json";
+import type { ProfileData } from "../lib/types";
 import ContactForm from "./ContactForm";
 
+const profile = profileJson as ProfileData;
+
 export default function Contact() {
+  const { identity } = profile;
+
   return (
     <section id="contact">
       <div className="container">
@@ -16,32 +23,55 @@ export default function Contact() {
               Open to research collaborations, full-time roles, and consulting on ML infrastructure problems. If
               you&apos;re building something ambitious, reach out.
             </p>
+            <div className="contact-left-cta">
+              <Link href="/contact" className="btn btn-ghost">
+                Dedicated Contact &amp; Booking Page →
+              </Link>
+            </div>
           </div>
           <div className="contact-links">
-            <a href="mailto:datascientist.hardiksankhla@gmail.com" className="contact-link">
+            <a href={`mailto:${identity.email}`} className="contact-link">
               <span className="cl-icon">EMAIL</span>
-              <span className="cl-text">datascientist.hardiksankhla@gmail.com</span>
+              <span className="cl-text">{identity.email}</span>
               <span className="cl-arrow">→</span>
             </a>
-            <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer" className="contact-link">
+            <a
+              href={identity.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
               <span className="cl-icon">GITHUB</span>
               <span className="cl-text">github.com/Hardik-Sankhla</span>
               <span className="cl-arrow">→</span>
             </a>
-            <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer" className="contact-link">
+            <a
+              href={identity.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
               <span className="cl-icon">LINKEDIN</span>
               <span className="cl-text">linkedin.com/in/hardik-sankhla</span>
               <span className="cl-arrow">→</span>
             </a>
-            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" className="contact-link">
-              <span className="cl-icon">X / TW</span>
-              <span className="cl-text">@hardik_ai</span>
+            <a
+              href={identity.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
+              <span className="cl-icon">PORTFOLIO</span>
+              <span className="cl-text">hardik-sankhla.vercel.app</span>
               <span className="cl-arrow">→</span>
             </a>
           </div>
         </div>
         <div className="contact-form-section">
-          <h3 className="form-title">Or send a message directly</h3>
+          <div className="contact-form-header">
+            <p className="label">// Direct Relay</p>
+            <h3 className="form-title">Send a message directly</h3>
+          </div>
           <ContactForm />
         </div>
       </div>

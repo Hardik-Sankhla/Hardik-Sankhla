@@ -6,9 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "test": "node --test tests/*.test.mts",
+    "lint": "tsc --noEmit",
     "type-check": "tsc --noEmit",
-    "validate": "npm run type-check && npm run lint"
+    "validate": "npm run type-check && npm run test"
   },
   "dependencies": {
     "next": "^16.2.3",

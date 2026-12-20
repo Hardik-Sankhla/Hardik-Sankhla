@@ -2,6 +2,12 @@
 
 import type { FormEvent, KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import profileJson from "../generated/profile.json";
+import projectsJson from "../generated/projects.json";
+import type { ProfileData, ProjectSummary } from "../lib/types";
+
+const profile = profileJson as ProfileData;
+const canonicalProjects = projectsJson.projects as ProjectSummary[];
 
 type TerminalLine =
   | { type: "cmd"; text: string }
@@ -10,25 +16,47 @@ type TerminalLine =
 
 const BOOT_LINES: TerminalLine[] = [
   { type: "cmd", text: "whoami --telemetry" },
-  { type: "out", text: "hardik-sankhla · AI Systems Engineer · Jodhpur, IN (UTC+5:30)", cls: "accent" },
+  {
+    type: "out",
+    text: `${profile.identity.handle.toLowerCase()} · ${profile.identity.title} · ${profile.identity.location} (${profile.identity.timezone})`,
+    cls: "accent",
+  },
   { type: "blank" },
   { type: "cmd", text: "cat current_focus.txt" },
-  { type: "out", text: "Production LLM systems, multi-agent graphs, and OpenTelemetry observability." },
-  { type: "out", text: "Type a command below or click a quick-command chip (try: arch, otel, evals, projects)." },
+  {
+    type: "out",
+    text: "Production LLM systems, multi-agent graphs, and OpenTelemetry observability.",
+  },
+  {
+    type: "out",
+    text: "Try a command below (live 'github' telemetry, 'arch', 'otel', 'evals', 'projects', 'journey').",
+  },
   { type: "blank" },
 ];
 
-const QUICK_COMMANDS = ["help", "arch", "projects", "otel", "evals", "stack", "journey", "contact", "clear"] as const;
+const QUICK_COMMANDS = [
+  "help",
+  "github",
+  "arch",
+  "projects",
+  "otel",
+  "evals",
+  "stack",
+  "journey",
+  "contact",
+  "clear",
+] as const;
 
-const COMMAND_OUTPUTS: Record<string, TerminalLine[]> = {
+const STATIC_OUTPUTS: Record<string, TerminalLine[]> = {
   help: [
     { type: "out", text: "Available commands:", cls: "accent" },
+    { type: "out", text: "  github    — Fetch live GitHub repository & commit telemetry (/api/engineering/dashboard)" },
     { type: "out", text: "  arch      — 3-swimlane data-flow blueprint & service topology" },
     { type: "out", text: "  projects  — Tier 1 canonical case studies + Tier 2 public repos" },
     { type: "out", text: "  otel      — Simulated live OpenTelemetry trace span waterfall" },
     { type: "out", text: "  evals     — Simulated CI/CD evaluation gate scorecard" },
-    { type: "out", text: "  stack     — Production-verified engineering tiers" },
-    { type: "out", text: "  journey   — Verified roles, internships & education timeline" },
+    { type: "out", text: "  stack     — Canonical ecosystem tiers from /content/profile.json" },
+    { type: "out", text: "  journey   — Verified roles, internships, education & certifications" },
     { type: "out", text: "  contact   — Email, GitHub, LinkedIn & portfolio links" },
     { type: "out", text: "  clear     — Clear terminal buffer" },
   ],
@@ -41,15 +69,18 @@ const COMMAND_OUTPUTS: Record<string, TerminalLine[]> = {
   ],
   projects: [
     { type: "out", text: "[TIER 1 CASE STUDIES — /content/projects]", cls: "accent" },
-    { type: "out", text: "  01. LLM Evaluation & Observability Pipeline   [Python, FastAPI, OpenTelemetry, PostgreSQL]" },
-    { type: "out", text: "  02. AI-Powered Chatbot                        [Python, LangChain, OpenAI, FastAPI, ChromaDB]" },
-    { type: "out", text: "  03. Predictive Maintenance MLOps System       [Python, XGBoost, Airflow, Docker]" },
+    ...canonicalProjects.map((proj, idx) => ({
+      type: "out" as const,
+      text: `  0${idx + 1}. ${proj.title.padEnd(42, " ")} [${proj.stack.join(", ")}]`,
+    })),
     { type: "out", text: "[TIER 2 PUBLIC REPOS]", cls: "accent" },
-    { type: "out", text: "  04. relay-connect                             [Zero-port remote connections & gRPC mesh]" },
-    { type: "out", text: "  05. Mastering Agentic Design Patterns         [AutoGen, LangGraph, CrewAI, AutoGPT]" },
+    ...profile.featuredRepositories.slice(0, 4).map((repo, idx) => ({
+      type: "out" as const,
+      text: `  0${idx + 1}. ${repo.name} (${repo.category}) — ${repo.description.slice(0, 68)}`,
+    })),
   ],
   otel: [
-    { type: "out", text: "[OTEL TRACE] trace_id=7f9c2a84e1b0  status=OK  p99=42ms", cls: "accent" },
+    { type: "out", text: "[SIMULATED OTEL TRACE] trace_id=7f9c2a84e1b0  status=OK  p99=42ms", cls: "accent" },
     { type: "out", text: "  ├─ eval.runner       [████████████████████] 42.0ms  gen_ai.system=langgraph" },
     { type: "out", text: "  ├─ rag.retrieve      [███████░░░░░░░░░░░░░] 14.2ms  db.system=chromadb top_k=5" },
     { type: "out", text: "  ├─ llm.generate      [█████████░░░░░░░░░░░] 24.6ms  tokens.in=612 tokens.out=184" },
@@ -57,7 +88,7 @@ const COMMAND_OUTPUTS: Record<string, TerminalLine[]> = {
     { type: "out", text: "  Exported to Grafana LGTM (Prometheus · Loki · Tempo)", cls: "dim" },
   ],
   evals: [
-    { type: "out", text: "[CI/CD EVAL GATE] suite=rag-regression-v4  result=GATE_PASSED", cls: "accent" },
+    { type: "out", text: "[SIMULATED CI/CD EVAL GATE] suite=rag-regression-v4  result=GATE_PASSED", cls: "accent" },
     { type: "out", text: "  • faithfulness_score   : 0.94  (threshold >= 0.88)  [PASS]" },
     { type: "out", text: "  • context_precision    : 0.91  (threshold >= 0.85)  [PASS]" },
     { type: "out", text: "  • policy_compliance    : 1.00  (threshold == 1.00)  [PASS]" },
@@ -65,27 +96,31 @@ const COMMAND_OUTPUTS: Record<string, TerminalLine[]> = {
     { type: "out", text: "  Simulated release gate benchmark readout.", cls: "dim" },
   ],
   stack: [
-    { type: "out", text: "[TECHNICAL ECOSYSTEM TIERS]", cls: "accent" },
-    { type: "out", text: "  Primary        : Python · FastAPI · PostgreSQL · OpenTelemetry · Docker" },
-    { type: "out", text: "  AI/ML Core     : LangGraph · LangChain · AutoGen · CrewAI · ChromaDB · Grafana" },
-    { type: "out", text: "  ML Specialized : XGBoost · PyTorch · scikit-learn · Pandas" },
-    { type: "out", text: "  Infra & Queue  : Redis · RabbitMQ · Celery · AWS · GitHub Actions · Airflow" },
+    { type: "out", text: "[CANONICAL TECHNICAL ECOSYSTEM]", cls: "accent" },
+    ...profile.skillGroups.map((group) => ({
+      type: "out" as const,
+      text: `  ${group.category.padEnd(22, " ")} (${group.tier}): ${group.skills.join(" · ")}`,
+    })),
   ],
   journey: [
-    { type: "out", text: "[ENGINEERING JOURNEY]", cls: "accent" },
-    { type: "out", text: "  Sep 2025 – Feb 2026 | AI Engineer · Gyan Netra (Paid Internship)" },
-    { type: "out", text: "  Nov 2024 – Aug 2025 | AI Intern (Phased) · Gyan Netra (Phase 1 Unpaid -> Phase 2 Paid)" },
-    { type: "out", text: "  Apr – Sep 2025      | Training / Coursework · School of AI (Unpaid)" },
-    { type: "out", text: "  Jul – Sep 2023      | AWS Cloud Computing Intern · LinuxWorld Informatics (Paid Training)" },
-    { type: "out", text: "  May – Jun 2023      | Frontend Developer Intern · SEED Infotech Ltd (Paid Training)" },
-    { type: "out", text: "  2021 – 2025         | B.Tech CSE (Data Science), JIET Jodhpur (verification pending)", cls: "dim" },
+    { type: "out", text: "[VERIFIED ENGINEERING JOURNEY]", cls: "accent" },
+    ...profile.experience.map((exp) => ({
+      type: "out" as const,
+      text: `  ${exp.periodLabel.padEnd(20, " ")} | ${exp.title} · ${exp.organization} (${exp.payLabel})`,
+    })),
+    {
+      type: "out",
+      text: `  ${profile.education.period.padEnd(20, " ")} | ${profile.education.degree}, ${profile.education.institution}`,
+      cls: "dim",
+    },
+    { type: "out", text: `  Status: ${profile.education.status}`, cls: "dim" },
   ],
   contact: [
     { type: "out", text: "[CONNECT]", cls: "accent" },
-    { type: "out", text: "  Email     : datascientist.hardiksankhla@gmail.com" },
-    { type: "out", text: "  Portfolio : https://hardik-sankhla.vercel.app" },
-    { type: "out", text: "  GitHub    : https://github.com/Hardik-Sankhla" },
-    { type: "out", text: "  LinkedIn  : https://linkedin.com/in/hardik-sankhla" },
+    { type: "out", text: `  Email     : ${profile.identity.email}` },
+    { type: "out", text: `  Portfolio : ${profile.identity.portfolioUrl}` },
+    { type: "out", text: `  GitHub    : ${profile.identity.githubUrl}` },
+    { type: "out", text: `  LinkedIn  : ${profile.identity.linkedinUrl}` },
   ],
 };
 
@@ -149,6 +184,68 @@ export default function Terminal() {
     }
   }, [rendered]);
 
+  const runLiveGitHubCommand = async () => {
+    setRendered((prev) => [
+      ...prev,
+      { type: "cmd", text: "github" },
+      { type: "out", text: "Fetching live engineering telemetry from /api/engineering/dashboard...", cls: "dim" },
+    ]);
+
+    try {
+      const res = await fetch("/api/engineering/dashboard");
+      const payload = (await res.json()) as {
+        success?: boolean;
+        data?: {
+          career: { displayValue: string; displayLabel: string };
+          github: {
+            source: string;
+            publicReposCount: number;
+            commitsLast30Days: number;
+            topLanguages: Array<{ language: string; count: number }>;
+            repositories: Array<{ name: string; language: string | null; pushedAt: string }>;
+          };
+        };
+      };
+
+      if (!res.ok || !payload.success || !payload.data) {
+        throw new Error("Telemetry endpoint error");
+      }
+
+      const { career, github } = payload.data;
+      const langs = github.topLanguages.map((l) => `${l.language}(${l.count})`).join(" · ") || "Python";
+      const topRepos = github.repositories.slice(0, 4);
+
+      setRendered((prev) => [
+        ...prev,
+        {
+          type: "out",
+          text: `[LIVE TELEMETRY] source=${github.source} · ${career.displayLabel}=${career.displayValue}`,
+          cls: "accent",
+        },
+        {
+          type: "out",
+          text: `  Public Original Repos : ${github.publicReposCount} · Commits (30d sample): ${github.commitsLast30Days}`,
+        },
+        { type: "out", text: `  Top Languages         : ${langs}` },
+        ...topRepos.map((repo) => ({
+          type: "out" as const,
+          text: `  ├─ ${repo.name.padEnd(28, " ")} [${repo.language ?? "Config"}] pushed ${repo.pushedAt.slice(0, 10)}`,
+        })),
+        { type: "blank" },
+      ]);
+    } catch {
+      setRendered((prev) => [
+        ...prev,
+        {
+          type: "out",
+          text: "Unable to query /api/engineering/dashboard right now. Visit /experience for full telemetry.",
+          cls: "dim",
+        },
+        { type: "blank" },
+      ]);
+    }
+  };
+
   const executeCommand = (rawCommand: string) => {
     const cmd = rawCommand.trim().toLowerCase();
     if (!cmd) {
@@ -164,7 +261,12 @@ export default function Terminal() {
       return;
     }
 
-    const output = COMMAND_OUTPUTS[cmd] ?? [
+    if (cmd === "github" || cmd === "stats") {
+      void runLiveGitHubCommand();
+      return;
+    }
+
+    const output = STATIC_OUTPUTS[cmd] ?? [
       {
         type: "out" as const,
         text: `command not found: ${cmd}. Type 'help' or click a command chip above.`,
@@ -282,7 +384,7 @@ export default function Terminal() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   className="t-input"
-                  placeholder="Type a command (help, arch, otel, evals, projects)..."
+                  placeholder="Type a command (help, github, arch, otel, evals, projects)..."
                   aria-label="Interactive terminal command input"
                   spellCheck={false}
                   autoComplete="off"
