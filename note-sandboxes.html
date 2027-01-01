@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tamper-Evident Telemetry for Isolated Agent Sandboxes | Hardik Sankhla</title>
+    <meta
+      name="description"
+      content="Why agent evaluations should rely on external observer telemetry, synthetic canaries, and SHA-256-sealed event logs."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hs-gp-theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="./index.html">Hardik Sankhla</a>
+        <nav class="nav-right" aria-label="Primary navigation">
+          <a class="nav-link" href="./projects.html">Projects</a>
+          <span class="nav-sep">/</span>
+          <a class="nav-link active" href="./notes.html">Notes</a>
+          <span class="nav-sep">/</span>
+          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="article-wrap">
+          <div class="animate">
+            <a class="pill-btn back-arrow" href="./notes.html">
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" class="arrow-line"></line>
+                <polyline points="12 19 5 12 12 5" class="arrow-chevron"></polyline>
+              </svg>
+              <span>Back to notes</span>
+            </a>
+          </div>
+
+          <p class="article-meta animate">Agent Environments &nbsp;•&nbsp; 4 min read</p>
+          <h1 class="article-title animate">Tamper-Evident Telemetry for Isolated Agent Sandboxes</h1>
+
+          <article class="article-body animate">
+            <h2>Why Self-Reported Outcomes Fail</h2>
+            <p>
+              When an autonomous coding or terminal agent runs inside a container, asking the model whether it respected filesystem, process, or network boundaries mixes reasoning text with ground truth. Any harness that evaluates agent safety without out-of-band instrumentation is grading on trust.
+            </p>
+            <p>
+              In <a href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">sandboxlab</a>, evaluation is decoupled from agent execution. An independent <code>ObserverEvaluator</code> monitors synthetic canary files and container system telemetry while <code>Attacker</code> and <code>DefenderAgent</code> roles operate inside strict Docker tiers.
+            </p>
+
+            <blockquote>
+              Measurements belong outside the sandbox boundary. If an agent can inspect or modify its own verifier logs, the evaluation signal is compromised.
+            </blockquote>
+
+            <h2>Immutable Evidence &amp; Offline Replay</h2>
+            <p>
+              Every filesystem, process, network, and policy signal is validated against JSON Schema Draft 7 contracts and appended to <code>events.jsonl</code>. After a run completes, outputs are cryptographically sealed so results can be audited offline without re-running the container:
+            </p>
+            <ul>
+              <li>Four progressive isolation profiles: <code>baseline</code>, <code>basic_docker</code>, <code>hardened_docker</code>, and <code>policy_controlled</code>.</li>
+              <li>Eight synthetic scenarios (<code>S001</code>–<code>S008</code>) targeting dummy canary credentials and filesystem flags rather than real hosts.</li>
+              <li>Recursive SHA-256 sealing (<code>checksums.sha256</code> and <code>manifest.json</code>) paired with <code>runner/replay.py</code> for forensic reconstruction.</li>
+            </ul>
+          </article>
+
+          <div class="article-nav animate">
+            <a class="pill-btn back-arrow" href="./notes.html">
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" class="arrow-line"></line>
+                <polyline points="12 19 5 12 12 5" class="arrow-chevron"></polyline>
+              </svg>
+              <span>All notes</span>
+            </a>
+            <a class="pill-btn" href="./note-relay.html">
+              <span>Next: Outbound-Dial Remote Exec</span>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
+                <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+      <span>↑</span>
+      <span>Back to top</span>
+    </button>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div class="footer-row">
+          <span>© 2027 | Hardik Sankhla</span>
+          <div class="footer-links">
+            <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
+            <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
+            <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
+            <button type="button" class="copy-email-btn" data-copy-email="datascientist.hardiksankhla@gmail.com">copy email</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

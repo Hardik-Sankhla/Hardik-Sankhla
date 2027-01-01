@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Correlating Async AI Worker Queues with OpenTelemetry LGTM | Hardik Sankhla</title>
+    <meta
+      name="description"
+      content="Operating FastAPI, Celery, RabbitMQ, Redis, and PostgreSQL pipelines in production with unified OpenTelemetry trace-to-log correlation."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hs-gp-theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="./index.html">Hardik Sankhla</a>
+        <nav class="nav-right" aria-label="Primary navigation">
+          <a class="nav-link" href="./projects.html">Projects</a>
+          <span class="nav-sep">/</span>
+          <a class="nav-link active" href="./notes.html">Notes</a>
+          <span class="nav-sep">/</span>
+          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="article-wrap">
+          <div class="animate">
+            <a class="pill-btn back-arrow" href="./notes.html">
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" class="arrow-line"></line>
+                <polyline points="12 19 5 12 12 5" class="arrow-chevron"></polyline>
+              </svg>
+              <span>Back to notes</span>
+            </a>
+          </div>
+
+          <p class="article-meta animate">Production Infrastructure &nbsp;•&nbsp; 4 min read</p>
+          <h1 class="article-title animate">Correlating Async AI Worker Queues with OpenTelemetry LGTM</h1>
+
+          <article class="article-body animate">
+            <h2>Where Latency Hides in Agentic Backends</h2>
+            <p>
+              Production LLM workflows rarely fit inside a single synchronous HTTP request. FastAPI gateways enqueue jobs onto RabbitMQ and Celery workers, coordinate state across Redis and PostgreSQL, and execute multi-step LangGraph tool transitions.
+            </p>
+            <p>
+              Without trace context propagated across broker boundaries, an upstream provider rate limit or retry storm looks identical in logs to a worker stall or OOM failure.
+            </p>
+
+            <h2>Unified Signal Correlation</h2>
+            <p>
+              Both during production debugging at Gyan Netra and in the <a href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">LGTM_Microservices_Observability_Stack</a> setup, routing OTLP (<code>4317</code>/<code>4318</code>) signals through an OpenTelemetry Collector unified four views inside Grafana:
+            </p>
+            <ul>
+              <li><strong>Prometheus (<code>9090</code>):</strong> queue depth, task execution duration, and error rate SLIs.</li>
+              <li><strong>Loki (<code>3100</code>):</strong> structured JSON logs stamped with active <code>trace_id</code> fields.</li>
+              <li><strong>Tempo (<code>3200</code>):</strong> distributed waterfalls spanning API ingress, broker handoff, and worker execution.</li>
+              <li><strong>Pyroscope (<code>4040</code>):</strong> continuous CPU/memory profiling when latency spikes hit Python workers.</li>
+            </ul>
+          </article>
+
+          <div class="article-nav animate">
+            <a class="pill-btn back-arrow" href="./note-relay.html">
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" class="arrow-line"></line>
+                <polyline points="12 19 5 12 12 5" class="arrow-chevron"></polyline>
+              </svg>
+              <span>Prev: Outbound-Dial Remote Exec</span>
+            </a>
+            <a class="pill-btn" href="./projects.html">
+              <span>View Systems &amp; Experience</span>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
+                <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+      <span>↑</span>
+      <span>Back to top</span>
+    </button>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div class="footer-row">
+          <span>© 2027 | Hardik Sankhla</span>
+          <div class="footer-links">
+            <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
+            <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
+            <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
+            <button type="button" class="copy-email-btn" data-copy-email="datascientist.hardiksankhla@gmail.com">copy email</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
