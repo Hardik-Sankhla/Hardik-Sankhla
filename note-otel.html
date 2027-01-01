@@ -113,7 +113,7 @@ processors:
   batch:
 exporters:
   otlphttp/metrics: { endpoint: http://127.0.0.1:9090/api/v1/otlp } # Prometheus
-  otlphttp/traces:  { endpoint: http://127.0.0.1:4418 }             # Tempo OTLP ingest (query UI :3200)
+  otlphttp/traces:  { endpoint: http://127.0.0.1:4418 }             # Tempo (UI :3200)
   otlphttp/logs:    { endpoint: http://127.0.0.1:3100/otlp }        # Loki
   otlp/profiles:    { endpoint: http://127.0.0.1:4040 }             # Pyroscope</code></pre>
             </div>
