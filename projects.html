@@ -6,7 +6,7 @@
     <title>Projects &amp; Experience | Hardik Sankhla</title>
     <meta
       name="description"
-      content="Open-source AI systems, engineering experience at Gyan Netra, and education — Hardik Sankhla."
+      content="Open-source AI systems and engineering experience — Hardik Sankhla."
     />
     <script>
       (function () {
@@ -23,39 +23,26 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <div class="brand-group">
-          <a class="brand-link" href="./index.html">
-            <span class="brand-badge">HS</span>
-            <span>Hardik Sankhla</span>
-          </a>
-          <span class="location-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>jodhpur, in</span>
-          </span>
-        </div>
-
+        <a class="brand-link" href="./index.html">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link active" href="./projects.html">Projects</a>
           <a class="nav-link" href="./notes.html">Notes</a>
           <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <div class="nav-controls">
-            <button id="cmd-open" class="cmd-trigger" type="button" title="Quick jump (Press /)" aria-label="Open quick jump menu">&gt;_</button>
-            <button
-              id="theme-toggle"
-              class="theme-toggle"
-              type="button"
-              aria-label="Toggle dark and light theme"
-              title="Toggle theme"
-            >
-              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-              </svg>
-            </button>
-          </div>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -63,151 +50,81 @@
     <main>
       <div class="container">
         <div class="animate">
-          <a class="pill-btn back-arrow" href="./index.html">
-            <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12" class="arrow-line"></line>
-              <polyline points="12 19 5 12 12 5" class="arrow-chevron"></polyline>
-            </svg>
-            <span>Back to home</span>
-          </a>
+          <a class="pill-btn" href="./index.html">← Back to home</a>
         </div>
 
         <section class="section-block animate" style="margin-top: 28px;">
           <div class="section-bar">
-            <h1 class="section-title" style="font-size: 1.45rem;">Open-Source Systems</h1>
+            <h1 class="section-title" style="font-size: 1.4rem;">projects</h1>
             <a class="subtle-link" href="https://github.com/Hardik-Sankhla?tab=repositories" target="_blank" rel="noopener noreferrer">all github repos ↗</a>
           </div>
 
-          <div class="systems-grid">
-            <a class="sys-card" href="https://github.com/Hardik-Sankhla/relay-connect" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="sys-card-top">
-                  <span class="sys-lang">Python · Apache-2.0</span>
-                  <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
-                    <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
-                  </svg>
-                </div>
-                <h2 class="sys-title">relay-connect</h2>
-                <p class="sys-desc">
-                  Outbound-dial WebSocket/TLS mediator broker + Python CLI (<code>relay wizard</code>, <code>relay ssh</code>, <code>relay exec</code>, <code>relay deploy</code>) with 15-minute Ed25519 session certs and zero open inbound ports.
-                </p>
+          <div class="card-stack">
+            <a class="row-card" href="https://github.com/Hardik-Sankhla/relay-connect" target="_blank" rel="noopener noreferrer">
+              <div class="row-card-main">
+                <div class="row-card-title">relay-connect</div>
+                <div class="row-card-desc">outbound-dial websocket/tls mediator broker and python cli with 15-minute ed25519 session certs and zero open inbound ports.</div>
               </div>
-              <div class="row-card-meta">
-                <span class="pill-tag">WebSockets</span>
-                <span class="pill-tag">Ed25519</span>
-                <span class="pill-tag">Click</span>
-              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
             </a>
 
-            <a class="sys-card" href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="sys-card-top">
-                  <span class="sys-lang">Python · Docker</span>
-                  <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
-                    <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
-                  </svg>
-                </div>
-                <h2 class="sys-title">sandboxlab</h2>
-                <p class="sys-desc">
-                  Agent isolation benchmark running Attacker, DefenderAgent, and ObserverEvaluator across 4 Docker tiers and 8 scenarios with JSON Schema Draft 7 and SHA-256-sealed <code>events.jsonl</code> replay.
-                </p>
+            <a class="row-card" href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">
+              <div class="row-card-main">
+                <div class="row-card-title">sandboxlab</div>
+                <div class="row-card-desc">agent sandbox isolation benchmark across 4 docker tiers, 8 scenarios, ObserverEvaluator, and sha-256 sealed events.jsonl telemetry.</div>
               </div>
-              <div class="row-card-meta">
-                <span class="pill-tag">Docker</span>
-                <span class="pill-tag">google-genai</span>
-                <span class="pill-tag">SHA-256</span>
-              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
             </a>
 
-            <a class="sys-card" href="https://github.com/Hardik-Sankhla/hardik-llm-lab" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="sys-card-top">
-                  <span class="sys-lang">Python · PyTorch · MIT</span>
-                  <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
-                    <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
-                  </svg>
-                </div>
-                <h2 class="sys-title">hardik-llm-lab</h2>
-                <p class="sys-desc">
-                  From-scratch PyTorch LLM lab implementing BPE tokenization, multi-head self-attention, pre-norm GPT blocks, mixed-precision pretraining, LoRA/PEFT, and CLI eval benchmarks tracked with MLflow.
-                </p>
+            <a class="row-card" href="https://github.com/Hardik-Sankhla/hardik-llm-lab" target="_blank" rel="noopener noreferrer">
+              <div class="row-card-main">
+                <div class="row-card-title">hardik-llm-lab</div>
+                <div class="row-card-desc">from-scratch pytorch llm lab implementing bpe tokenization, attention, pre-norm gpt pretraining, lora/peft, and evals.</div>
               </div>
-              <div class="row-card-meta">
-                <span class="pill-tag">PyTorch</span>
-                <span class="pill-tag">LoRA / PEFT</span>
-                <span class="pill-tag">MLflow</span>
-              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
             </a>
 
-            <a class="sys-card" href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="sys-card-top">
-                  <span class="sys-lang">OpenTelemetry · Apache-2.0</span>
-                  <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
-                    <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
-                  </svg>
-                </div>
-                <h2 class="sys-title">LGTM_Microservices_Observability_Stack</h2>
-                <p class="sys-desc">
-                  Unified Docker Compose observability stack routing OTLP (<code>4317</code>/<code>4318</code>) signals through OpenTelemetry Collector to Prometheus, Loki, Tempo, Pyroscope, and Grafana dashboards.
-                </p>
+            <a class="row-card" href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">
+              <div class="row-card-main">
+                <div class="row-card-title">LGTM_Microservices_Observability_Stack</div>
+                <div class="row-card-desc">docker compose observability stack wiring otlp (4317/4318) into prometheus, loki, tempo, pyroscope, and grafana.</div>
               </div>
-              <div class="row-card-meta">
-                <span class="pill-tag">Prometheus</span>
-                <span class="pill-tag">Loki</span>
-                <span class="pill-tag">Tempo</span>
-              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
             </a>
 
-            <a class="sys-card" href="https://github.com/Hardik-Sankhla/base-infrastructure" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="sys-card-top">
-                  <span class="sys-lang">Go 1.22</span>
-                  <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
-                    <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
-                  </svg>
-                </div>
-                <h2 class="sys-title">base-infrastructure</h2>
-                <p class="sys-desc">
-                  State-driven cross-platform bootstrap runtime (v0.4.0) mapping host discovery into generalized capabilities across Linux, macOS, Windows, BSD, and Android.
-                </p>
+            <a class="row-card" href="https://github.com/Hardik-Sankhla/base-infrastructure" target="_blank" rel="noopener noreferrer">
+              <div class="row-card-main">
+                <div class="row-card-title">base-infrastructure</div>
+                <div class="row-card-desc">state-driven cross-platform bootstrap runtime in go (v0.4.0) mapping host discovery into generalized capabilities.</div>
               </div>
-              <div class="row-card-meta">
-                <span class="pill-tag">Go</span>
-                <span class="pill-tag">Discovery Engine</span>
-              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
             </a>
 
-            <a class="sys-card" href="https://github.com/Hardik-Sankhla/ReadRadar" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="sys-card-top">
-                  <span class="sys-lang">Astro · TypeScript</span>
-                  <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" class="arrow-line"></line>
-                    <polyline points="12 5 19 12 12 19" class="arrow-chevron"></polyline>
-                  </svg>
-                </div>
-                <h2 class="sys-title">ReadRadar</h2>
-                <p class="sys-desc">
-                  Knowledge intelligence platform organizing technical AI books, papers, repositories, and structured learning paths.
-                </p>
+            <a class="row-card" href="https://github.com/Hardik-Sankhla/ReadRadar" target="_blank" rel="noopener noreferrer">
+              <div class="row-card-main">
+                <div class="row-card-title">ReadRadar</div>
+                <div class="row-card-desc">astro and typescript knowledge intelligence platform organizing technical ai books, papers, and repositories.</div>
               </div>
-              <div class="row-card-meta">
-                <span class="pill-tag">Astro</span>
-                <span class="pill-tag">TypeScript</span>
-              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
             </a>
           </div>
         </section>
 
         <section class="section-block animate">
           <div class="section-bar">
-            <h2 class="section-title" style="font-size: 1.28rem;">Engineering Experience &amp; Education</h2>
+            <h2 class="section-title" style="font-size: 1.25rem;">experience &amp; education</h2>
           </div>
 
           <div class="card-stack">
@@ -218,7 +135,7 @@
               </div>
               <div class="exp-org">Gyan Netra (Gyannetra Pvt Ltd) · Remote</div>
               <p class="exp-desc">
-                Engineered LLM applications, LangGraph multi-agent workflows, and asynchronous FastAPI/PostgreSQL/Redis/RabbitMQ/Celery backends instrumented with OpenTelemetry on Docker &amp; AWS.
+                Engineered LLM applications, LangGraph multi-agent workflows, and async FastAPI/PostgreSQL/Redis/RabbitMQ/Celery backends instrumented with OpenTelemetry on Docker &amp; AWS.
               </p>
             </article>
 
@@ -229,7 +146,7 @@
               </div>
               <div class="exp-org">Gyan Netra (Gyannetra Pvt Ltd) · Remote</div>
               <p class="exp-desc">
-                Built FastAPI endpoints, PostgreSQL schemas, and NLP/PyTorch pipelines (Nov 2024 – Apr 2025), then transitioned to paid ownership over production debugging with Grafana, Loki, Prometheus, and OpenTelemetry across Redis/RabbitMQ/Celery queues (May – Aug 2025).
+                Built FastAPI endpoints, PostgreSQL schemas, and NLP/PyTorch pipelines, then owned production debugging with Grafana, Loki, Prometheus, and OpenTelemetry across async worker queues.
               </p>
             </article>
 
@@ -240,7 +157,7 @@
               </div>
               <div class="exp-org">School of AI · LinuxWorld Informatics · SEED Infotech</div>
               <p class="exp-desc">
-                Multi-agent and RAG evaluation coursework (AutoGen, LangGraph, CrewAI); supervised ML/NLP with TensorFlow/Keras; AWS compute/storage/VPC/IAM training; frontend web fundamentals.
+                Multi-agent and RAG evaluation coursework (AutoGen, LangGraph, CrewAI); ML/NLP with TensorFlow/Keras; AWS compute/storage/VPC/IAM training; frontend fundamentals.
               </p>
             </article>
 
@@ -260,19 +177,18 @@
     </main>
 
     <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
-      <span>↑</span>
-      <span>top</span>
+      <span>↑ Back to top</span>
     </button>
 
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>Hardik Sankhla · Jodhpur, India</span>
+          <span>© 2027 · Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <button type="button" class="footer-action-btn" data-copy-email="datascientist.hardiksankhla@gmail.com">copy email</button>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
           </div>
         </div>
       </div>
