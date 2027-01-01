@@ -31,6 +31,7 @@
           <a class="nav-link" href="./notes.html">Notes</a>
           <span class="nav-sep">/</span>
           <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <button id="cmd-open" class="cmd-trigger" type="button" title="Quick jump (Press /)" aria-label="Open quick jump menu">&gt;_</button>
           <button
             id="theme-toggle"
             class="theme-toggle"
@@ -63,7 +64,7 @@
             </p>
             <p>
               i completed my <strong>b.tech in cse (data science)</strong> at <strong>jiet jodhpur</strong>,
-              build open-source infrastructure tools, and am particularly focused on:
+              ship open-source infra tooling, and am particularly focused on:
             </p>
             <ul class="interest-list">
               <li>llm evaluation harnesses</li>
@@ -90,13 +91,25 @@
           </div>
 
           <div class="hero-photo-wrap">
-            <img
-              class="hero-photo"
-              src="./assets/hardik.jpg"
-              alt="Hardik Sankhla"
-              width="460"
-              height="460"
-            />
+            <div class="photo-card">
+              <div id="photo-stage" class="photo-stage" title="Click to toggle candid / studio portrait">
+                <img
+                  id="hero-portrait"
+                  class="hero-photo"
+                  src="./assets/hardik-candid.jpg"
+                  alt="Hardik Sankhla holding a paintball marker outdoors in warm sunlight"
+                  width="960"
+                  height="800"
+                />
+              </div>
+              <div class="photo-meta-bar">
+                <span class="photo-caption">
+                  <span class="photo-dot" aria-hidden="true"></span>
+                  <span id="photo-caption-text">jodhpur · off-duty</span>
+                </span>
+                <button id="photo-swap" class="photo-swap-btn" type="button">studio</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -222,7 +235,8 @@
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <button type="button" class="copy-email-btn" data-copy-email="datascientist.hardiksankhla@gmail.com">copy email</button>
+            <button type="button" class="footer-action-btn" data-copy-email="datascientist.hardiksankhla@gmail.com">copy email</button>
+            <button type="button" class="footer-action-btn" data-toggle-pet>pet: on</button>
           </div>
         </div>
       </div>
