@@ -1,18 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import profileJson from "../../../../generated/profile.json";
-import projectsJson from "../../../../generated/projects.json";
+import { PROFILE_DATA, PROJECT_SUMMARIES } from "../../../../data/portfolio";
 import { getCareerStatistics } from "../../../../lib/engineering";
 import { getGitHubTelemetry } from "../../../../lib/github";
-import type { ProfileData, ProjectSummary } from "../../../../lib/types";
-
-const profile = profileJson as ProfileData;
-const projects = projectsJson.projects as ProjectSummary[];
 
 export async function GET(request: NextRequest) {
   try {
     const refresh = request.nextUrl.searchParams.get("refresh") === "1";
     const [career, github] = await Promise.all([
-      Promise.resolve(getCareerStatistics(profile.experience, projects)),
+      Promise.resolve(
+        getCareerStatistics(PROFILE_DATA.experience, PROJECT_SUMMARIES)
+      ),
       getGitHubTelemetry(refresh),
     ]);
 
@@ -21,7 +18,7 @@ export async function GET(request: NextRequest) {
         success: true,
         data: {
           career,
-          projects,
+          projects: PROJECT_SUMMARIES,
           github,
         },
         timestamp: new Date().toISOString(),

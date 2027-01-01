@@ -1,2 +1,0 @@
-# Python dependencies for validation scripts
-aiohttp>=3.9.0

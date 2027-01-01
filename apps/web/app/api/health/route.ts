@@ -1,14 +1,9 @@
 import { NextResponse } from "next/server";
-import profileJson from "../../../generated/profile.json";
-import projectsJson from "../../../generated/projects.json";
+import { PROFILE_DATA, PROJECT_SUMMARIES } from "../../../data/portfolio";
 import { getCareerStatistics } from "../../../lib/engineering";
-import type { ProfileData, ProjectSummary } from "../../../lib/types";
-
-const profile = profileJson as ProfileData;
-const projects = projectsJson.projects as ProjectSummary[];
 
 export async function GET() {
-  const career = getCareerStatistics(profile.experience, projects);
+  const career = getCareerStatistics(PROFILE_DATA.experience, PROJECT_SUMMARIES);
   const contactConfigured = Boolean(
     process.env.RESEND_API_KEY ||
       process.env.CONTACT_WEBHOOK_URL ||
@@ -21,10 +16,9 @@ export async function GET() {
       service: "hardik-portfolio-web",
       timestamp: new Date().toISOString(),
       canonical: {
-        projects: projects.length,
-        experienceRoles: profile.experience.length,
-        certifications: profile.certifications.length,
-        skillGroups: profile.skillGroups.length,
+        systems: PROJECT_SUMMARIES.length,
+        experienceRoles: PROFILE_DATA.experience.length,
+        certifications: PROFILE_DATA.certifications.length,
       },
       integrations: {
         githubTokenConfigured: Boolean(process.env.GITHUB_TOKEN),

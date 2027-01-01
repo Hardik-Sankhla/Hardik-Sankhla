@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
-import { readContentCollection } from "../lib/content";
+import { FEATURED_SYSTEMS, TECHNICAL_NOTES } from "../data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://hardik-sankhla.vercel.app";
-  const lastModified = new Date("2026-12-20");
-
-  const projects = readContentCollection("projects");
-  const guides = readContentCollection("guides");
+  const lastModified = new Date("2027-01-01");
 
   return [
     {
@@ -16,28 +13,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/experience`,
-      lastModified,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/projects`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/guides`,
+      url: `${baseUrl}/experience`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/notes`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
@@ -45,17 +36,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...projects.map((p) => ({
-      url: `${baseUrl}/projects/${p.slug}`,
+    ...FEATURED_SYSTEMS.map((sys) => ({
+      url: `${baseUrl}/systems/${sys.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...TECHNICAL_NOTES.map((note) => ({
+      url: `${baseUrl}/notes/${note.slug}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.75,
-    })),
-    ...guides.map((g) => ({
-      url: `${baseUrl}/guides/${g.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
     })),
   ];
 }

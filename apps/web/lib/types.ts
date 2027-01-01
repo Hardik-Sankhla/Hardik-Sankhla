@@ -2,6 +2,7 @@ export type ProfileIdentity = {
   name: string;
   handle: string;
   title: string;
+  headline: string;
   tagline: string;
   location: string;
   timezone: string;
@@ -10,19 +11,14 @@ export type ProfileIdentity = {
   githubUrl: string;
   linkedinUrl: string;
   summary: string;
-  philosophy: string;
-  interests: string[];
 };
 
 export type EducationInfo = {
   degree: string;
   institution: string;
   period: string;
-  startDate: string;
-  endDate: string;
-  status: string;
-  rollNumber: string;
-  enrollmentNumber: string;
+  location: string;
+  focus: string[];
   coursework: string[];
 };
 
@@ -42,23 +38,57 @@ export type ExperienceEntry = {
   technologies: string[];
 };
 
-export type SkillGroup = {
-  id: string;
-  category: string;
-  tier: string;
-  skills: string[];
-};
-
 export type CertificationEntry = {
   name: string;
   issuer: string;
   code: string;
 };
 
-export type CurrentlyBuildingItem = {
-  title: string;
-  focus: string;
+export type ArchitectureDiagramSpec = {
+  nodes: Array<{
+    code: string;
+    label: string;
+    sublabel: string;
+  }>;
+  edgeLabels: string[];
+};
+
+export type FeaturedSystem = {
+  slug: string;
+  code: string;
+  name: string;
+  subtitle: string;
+  repoName: string;
+  repoUrl: string;
+  language: string;
+  license: string;
+  problem: string;
+  architecture: string[];
+  verification: string[];
   stack: string[];
+  diagram: ArchitectureDiagramSpec;
+};
+
+export type SecondaryRepo = {
+  name: string;
+  fullName: string;
+  repoUrl: string;
+  language: string;
+  summary: string;
+};
+
+export type TechnicalNote = {
+  slug: string;
+  code: string;
+  title: string;
+  category: string;
+  summary: string;
+  readingTime: string;
+  sections: Array<{
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+  }>;
 };
 
 export type FeaturedRepoSeed = {
@@ -72,9 +102,7 @@ export type ProfileData = {
   identity: ProfileIdentity;
   education: EducationInfo;
   experience: ExperienceEntry[];
-  skillGroups: SkillGroup[];
   certifications: CertificationEntry[];
-  currentlyBuilding: CurrentlyBuildingItem[];
   featuredRepositories: FeaturedRepoSeed[];
 };
 

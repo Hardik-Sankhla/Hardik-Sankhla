@@ -1,105 +1,42 @@
 import type { Metadata } from "next";
 import ContactForm from "../../components/ContactForm";
+import CopyEmailButton from "../../components/CopyEmailButton";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
-import SpotlightCard from "../../components/SpotlightCard";
-import profileJson from "../../generated/profile.json";
-import type { ProfileData } from "../../lib/types";
+import { PROFILE_DATA } from "../../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach Hardik Sankhla for AI systems engineering roles, LLM infrastructure consulting, and technical collaborations.",
-  keywords: ["contact", "AI systems engineer", "Hardik Sankhla", "ML consulting"],
+    "Reach Hardik Sankhla for AI systems engineering roles, evaluation infrastructure, and backend collaborations.",
 };
 
-const profile = profileJson as ProfileData;
-
 export default function ContactPage() {
-  const { identity } = profile;
+  const { identity } = PROFILE_DATA;
   const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
 
   return (
     <>
       <Navbar />
-      <main>
-        <section className="page-hero-section">
+      <main id="main-content">
+        <section className="hero" style={{ paddingBottom: 40 }}>
           <div className="container">
-            <p className="label">// Contact</p>
-            <h1 className="page-title">Get In Touch</h1>
-            <p className="page-lead">
-              Open to full-time AI/ML engineering roles, LLM systems architecture consulting, and applied systems
-              research collaborations.
+            <p className="hero-kicker">Contact</p>
+            <h1 className="hero-title" style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)" }}>
+              Get In Touch
+            </h1>
+            <p className="hero-summary">
+              Open to AI systems engineering roles, evaluation &amp; sandbox infrastructure work, and backend LLM engineering collaborations.
             </p>
           </div>
         </section>
 
-        <div className="divider" />
-
-        <section className="surface-alt">
+        <section className="section section-subtle">
           <div className="container">
-            <div className="contact-grid" style={{ marginTop: 0 }}>
-              <div>
-                <div className="section-header" style={{ marginBottom: 24 }}>
-                  <div>
-                    <p className="label">// Channels</p>
-                    <h2>Direct Links</h2>
-                  </div>
-                </div>
-
-                <div className="contact-links">
-                  <a href={`mailto:${identity.email}`} className="contact-link">
-                    <span className="cl-icon">EMAIL</span>
-                    <span className="cl-text">{identity.email}</span>
-                    <span className="cl-arrow">→</span>
-                  </a>
-                  <a
-                    href={identity.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-link"
-                  >
-                    <span className="cl-icon">GITHUB</span>
-                    <span className="cl-text">github.com/Hardik-Sankhla</span>
-                    <span className="cl-arrow">→</span>
-                  </a>
-                  <a
-                    href={identity.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-link"
-                  >
-                    <span className="cl-icon">LINKEDIN</span>
-                    <span className="cl-text">linkedin.com/in/hardik-sankhla</span>
-                    <span className="cl-arrow">→</span>
-                  </a>
-                  <a
-                    href={identity.portfolioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-link"
-                  >
-                    <span className="cl-icon">PORTFOLIO</span>
-                    <span className="cl-text">hardik-sankhla.vercel.app</span>
-                    <span className="cl-arrow">→</span>
-                  </a>
-                </div>
-
-                <SpotlightCard className="system-card" style={{ marginTop: 24 }}>
-                  <div className="system-icon">SLA · RESPONSE TIME</div>
-                  <div className="system-title">24–48 Hours ({identity.timezone})</div>
-                  <p className="system-desc">
-                    Based in {identity.location}. For time-sensitive engineering inquiries, include &ldquo;URGENT&rdquo; in
-                    your message subject.
-                  </p>
-                </SpotlightCard>
-
-                <SpotlightCard className="system-card" style={{ marginTop: 16 }}>
-                  <div className="system-icon">SYNC · SCHEDULE A CALL</div>
-                  <div className="system-title">Technical Discovery &amp; Architecture Review</div>
-                  <p className="system-desc" style={{ marginBottom: 16 }}>
-                    30-min discovery call, 60-min technical consultation, or 90-min architecture review via Google Meet.
-                  </p>
+            <div className="contact-layout">
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div className="btn-row">
+                  <CopyEmailButton email={identity.email} />
                   {bookingUrl ? (
                     <a
                       href={bookingUrl}
@@ -107,28 +44,61 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="btn"
                     >
-                      Book a Meeting →
+                      Book a Meeting ↗
                     </a>
                   ) : (
                     <a
-                      href={`mailto:${identity.email}?subject=Meeting%20Request`}
-                      className="btn btn-ghost"
+                      href={`mailto:${identity.email}?subject=Engineering%20Inquiry`}
+                      className="btn"
                     >
-                      Request Slot via Email →
+                      Email Directly →
                     </a>
                   )}
-                </SpotlightCard>
+                </div>
+
+                <div className="contact-list">
+                  <a href={`mailto:${identity.email}`} className="contact-item">
+                    <span className="contact-k">EMAIL</span>
+                    <span className="contact-v">{identity.email}</span>
+                  </a>
+                  <a
+                    href={identity.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-item"
+                  >
+                    <span className="contact-k">GITHUB</span>
+                    <span className="contact-v">github.com/Hardik-Sankhla ↗</span>
+                  </a>
+                  <a
+                    href={identity.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-item"
+                  >
+                    <span className="contact-k">LINKEDIN</span>
+                    <span className="contact-v">linkedin.com/in/hardik-sankhla ↗</span>
+                  </a>
+                  <a
+                    href={identity.portfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-item"
+                  >
+                    <span className="contact-k">PORTFOLIO</span>
+                    <span className="contact-v">hardik-sankhla.vercel.app</span>
+                  </a>
+                </div>
+
+                <div className="card">
+                  <span className="spec-label">Response Window</span>
+                  <p className="spec-text">
+                    Typically 24–48 hours ({identity.location} · {identity.timezone}).
+                  </p>
+                </div>
               </div>
 
-              <div>
-                <div className="section-header" style={{ marginBottom: 24 }}>
-                  <div>
-                    <p className="label">// Message</p>
-                    <h2>Send a Message</h2>
-                  </div>
-                </div>
-                <ContactForm />
-              </div>
+              <ContactForm />
             </div>
           </div>
         </section>

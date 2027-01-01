@@ -1,13 +1,8 @@
-# apps/web
+# Hardik Sankhla — Portfolio Web (`apps/web`)
 
-Next.js portfolio surface.
-
-## Local Run
+Minimalist Next.js engineering portfolio deployed to `https://hardik-sankhla.vercel.app`.
 
 ```bash
-node ../../scripts/sync-content.mjs
 npm install
 npm run dev
 ```
-
-This app consumes canonical files from `/content`.

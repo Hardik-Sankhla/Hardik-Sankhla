@@ -1,14 +1,12 @@
-import profileJson from "../generated/profile.json";
+import { PROFILE_DATA } from "../data/portfolio";
 import type {
   GitHubTelemetry,
   LanguageStat,
   LiveGitHubCommit,
   LiveGitHubRepo,
-  ProfileData,
 } from "./types";
 
-const profile = profileJson as ProfileData;
-const GITHUB_USER = profile.identity.handle || "Hardik-Sankhla";
+const GITHUB_USER = PROFILE_DATA.identity.handle || "Hardik-Sankhla";
 const EXCLUDED_REPOS = new Set([
   "test-actions-compare",
   "undercover",
@@ -44,18 +42,22 @@ type RawGitHubCommit = {
 };
 
 let memoryCache: { expiresAt: number; data: GitHubTelemetry } | null = null;
-const CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes
+const CACHE_TTL_MS = 1000 * 60 * 30;
 
 function buildFallbackTelemetry(authenticated: boolean): GitHubTelemetry {
   const now = new Date().toISOString();
-  const repositories: LiveGitHubRepo[] = profile.featuredRepositories.map(
+  const repositories: LiveGitHubRepo[] = PROFILE_DATA.featuredRepositories.map(
     (seed, idx) => ({
       id: 1000 + idx,
       name: seed.name,
       fullName: seed.fullName,
       description: seed.description,
       htmlUrl: `https://github.com/${seed.fullName}`,
-      language: seed.category.includes("Infra") ? "Python" : "Python",
+      language: seed.category.includes("Go")
+        ? "Go"
+        : seed.category.includes("Knowledge")
+          ? "TypeScript"
+          : "Python",
       stars: 0,
       forks: 0,
       createdAt: "2025-01-01T00:00:00Z",
@@ -79,7 +81,8 @@ function buildFallbackTelemetry(authenticated: boolean): GitHubTelemetry {
     latestActivity: null,
     topLanguages: [
       { language: "Python", count: 4 },
-      { language: "TypeScript", count: 2 },
+      { language: "Go", count: 1 },
+      { language: "TypeScript", count: 1 },
     ],
     repositories,
     recentCommits: [],
@@ -90,7 +93,7 @@ function buildFallbackTelemetry(authenticated: boolean): GitHubTelemetry {
 function buildHeaders(token?: string): HeadersInit {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "Hardik-Sankhla-Portfolio/2.0",
+    "User-Agent": "Hardik-Sankhla-Portfolio/3.0",
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -98,7 +101,9 @@ function buildHeaders(token?: string): HeadersInit {
   return headers;
 }
 
-export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTelemetry> {
+export async function getGitHubTelemetry(
+  forceRefresh = false
+): Promise<GitHubTelemetry> {
   const now = Date.now();
   if (!forceRefresh && memoryCache && memoryCache.expiresAt > now) {
     return memoryCache.data;
@@ -107,7 +112,7 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
   const token = process.env.GITHUB_TOKEN?.trim() || undefined;
   const headers = buildHeaders(token);
   const featuredMap = new Map(
-    profile.featuredRepositories.map((r) => [r.name.toLowerCase(), r])
+    PROFILE_DATA.featuredRepositories.map((r) => [r.name.toLowerCase(), r])
   );
 
   try {
@@ -139,7 +144,8 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
         id: r.id,
         name: r.name,
         fullName: r.full_name,
-        description: r.description || seed?.description || "Engineering repository",
+        description:
+          r.description || seed?.description || "Engineering repository",
         htmlUrl: r.html_url,
         language: r.language,
         stars: r.stargazers_count ?? 0,
@@ -152,7 +158,6 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
       };
     });
 
-    // Sort featured first for UX, then by most recent push
     repositories.sort((a, b) => {
       if (a.isFeatured !== b.isFeatured) {
         return a.isFeatured ? -1 : 1;
@@ -160,7 +165,6 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
       return Date.parse(b.pushedAt) - Date.parse(a.pushedAt);
     });
 
-    // Language breakdown
     const langCounts = new Map<string, number>();
     let totalStars = 0;
     for (const repo of repositories) {
@@ -174,9 +178,12 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
       .sort((a, b) => b.count - a.count)
       .slice(0, 8);
 
-    // Fetch recent commits across top 6 most recently pushed original repos in parallel
     const commitTargets = [...publicOriginal]
-      .sort((a, b) => Date.parse(b.pushed_at ?? b.created_at) - Date.parse(a.pushed_at ?? a.created_at))
+      .sort(
+        (a, b) =>
+          Date.parse(b.pushed_at ?? b.created_at) -
+          Date.parse(a.pushed_at ?? a.created_at)
+      )
       .slice(0, 6);
 
     const commitResponses = await Promise.allSettled(
@@ -212,7 +219,9 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
         allCommits.push(...result.value);
       }
     }
-    allCommits.sort((a, b) => Date.parse(b.authorDate) - Date.parse(a.authorDate));
+    allCommits.sort(
+      (a, b) => Date.parse(b.authorDate) - Date.parse(a.authorDate)
+    );
 
     const thirtyDaysAgo = Date.now() - 30 * 86_400_000;
     const commitsLast30Days = allCommits.filter(
@@ -237,7 +246,8 @@ export async function getGitHubTelemetry(forceRefresh = false): Promise<GitHubTe
       totalStars,
       recentCommitsCount: allCommits.length,
       commitsLast30Days,
-      latestActivity: allCommits[0]?.authorDate ?? repositories[0]?.pushedAt ?? null,
+      latestActivity:
+        allCommits[0]?.authorDate ?? repositories[0]?.pushedAt ?? null,
       topLanguages,
       repositories,
       recentCommits: allCommits.slice(0, 15),

@@ -1,14 +1,9 @@
 import { NextResponse } from "next/server";
-import profileJson from "../../../../generated/profile.json";
-import projectsJson from "../../../../generated/projects.json";
+import { PROFILE_DATA, PROJECT_SUMMARIES } from "../../../../data/portfolio";
 import { getCareerStatistics } from "../../../../lib/engineering";
-import type { ProfileData, ProjectSummary } from "../../../../lib/types";
-
-const profile = profileJson as ProfileData;
-const projects = projectsJson.projects as ProjectSummary[];
 
 export async function GET() {
-  const career = getCareerStatistics(profile.experience, projects);
+  const career = getCareerStatistics(PROFILE_DATA.experience, PROJECT_SUMMARIES);
   return NextResponse.json(
     {
       success: true,

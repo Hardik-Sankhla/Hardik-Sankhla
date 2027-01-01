@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import test from "node:test";
+import {
+  FEATURED_SYSTEMS,
+  PROFILE_DATA,
+  PROJECT_SUMMARIES,
+  TECHNICAL_NOTES,
+} from "../data/portfolio.ts";
 import {
   buildMailtoFallback,
   SlidingWindowLimiter,
@@ -13,17 +17,6 @@ import {
   getCareerStatistics,
   mergeIntervals,
 } from "../lib/engineering.ts";
-import type { ProfileData, ProjectSummary } from "../lib/types.ts";
-
-const generatedDir = path.resolve(import.meta.dirname, "../generated");
-const profile = JSON.parse(
-  readFileSync(path.join(generatedDir, "profile.json"), "utf-8")
-) as ProfileData;
-const projects = (
-  JSON.parse(readFileSync(path.join(generatedDir, "projects.json"), "utf-8")) as {
-    projects: ProjectSummary[];
-  }
-).projects;
 
 test("calculateCalendarMonths counts inclusive months accurately", () => {
   assert.equal(calculateCalendarMonths("2025-09-01", "2026-02-28"), 6);
@@ -42,13 +35,20 @@ test("mergeIntervals merges overlapping and adjacent date ranges without double 
 });
 
 test("getCareerStatistics separates internships from training and coursework", () => {
-  const stats = getCareerStatistics(profile.experience, projects);
+  const stats = getCareerStatistics(PROFILE_DATA.experience, PROJECT_SUMMARIES);
   assert.equal(stats.breakdown.internship.totalMonths, 16);
   assert.equal(stats.breakdown.trainingAndCoursework.totalMonths, 15);
   assert.equal(stats.totalMonths, 16);
   assert.equal(stats.displayLabel, "Verified Internships");
   assert.equal(stats.displayValue, "16 Months");
-  assert.equal(stats.systemsCount, projects.length);
+  assert.equal(stats.systemsCount, FEATURED_SYSTEMS.length);
+});
+
+test("portfolio data stays grounded with clean education and real systems", () => {
+  assert.equal(FEATURED_SYSTEMS.length, 4);
+  assert.equal(TECHNICAL_NOTES.length, 3);
+  assert.ok(PROFILE_DATA.education.degree.includes("B.Tech"));
+  assert.ok(PROFILE_DATA.education.institution.includes("JIET"));
 });
 
 test("calculateElapsedClock computes days, hours, minutes, seconds", () => {
@@ -89,7 +89,7 @@ test("validateContactPayload enforces required fields, lengths, email, and honey
     name: "Hardik Reviewer",
     email: "reviewer@example.com",
     subject: "AI Systems Collaboration",
-    message: "Interested in discussing your OpenTelemetry LLM evaluation architecture.",
+    message: "Interested in discussing your sandbox and observability architecture.",
     website: "",
   });
   assert.equal(valid.ok, true);

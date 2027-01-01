@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import profileJson from "../../../generated/profile.json";
+import { PROFILE_DATA } from "../../../data/portfolio";
 import {
   SlidingWindowLimiter,
   buildMailtoFallback,
@@ -7,9 +7,7 @@ import {
   type ValidatedContact,
   validateContactPayload,
 } from "../../../lib/contact";
-import type { ProfileData } from "../../../lib/types";
 
-const profile = profileJson as ProfileData;
 const contactLimiter = new SlidingWindowLimiter(10, 60_000);
 
 function getClientIp(request: NextRequest): string {
@@ -20,7 +18,10 @@ function getClientIp(request: NextRequest): string {
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-async function deliverViaResend(data: ValidatedContact, toEmail: string): Promise<boolean> {
+async function deliverViaResend(
+  data: ValidatedContact,
+  toEmail: string
+): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     return false;
@@ -148,7 +149,7 @@ export async function POST(request: NextRequest) {
   }
 
   const toEmail =
-    process.env.CONTACT_TO_EMAIL?.trim() || profile.identity.email;
+    process.env.CONTACT_TO_EMAIL?.trim() || PROFILE_DATA.identity.email;
   const mailtoUrl = buildMailtoFallback(toEmail, validation.data);
 
   try {
@@ -198,7 +199,6 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Honest fallback when no server email/webhook provider is configured in environment
   return NextResponse.json(
     {
       success: false,

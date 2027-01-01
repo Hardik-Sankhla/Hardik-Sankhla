@@ -1,77 +1,63 @@
 import Link from "next/link";
-import profileJson from "../generated/profile.json";
-import type { ProfileData } from "../lib/types";
+import { PROFILE_DATA } from "../data/portfolio";
 import ContactForm from "./ContactForm";
-
-const profile = profileJson as ProfileData;
+import CopyEmailButton from "./CopyEmailButton";
 
 export default function Contact() {
-  const { identity } = profile;
+  const { identity } = PROFILE_DATA;
 
   return (
-    <section id="contact">
+    <section id="contact" className="section">
       <div className="container">
-        <div className="contact-grid">
-          <div className="contact-left">
-            <p className="label">// 05 — Contact</p>
-            <h2>
-              Let&apos;s build
-              <br />
-              <span>something real.</span>
-            </h2>
-            <p>
-              Open to research collaborations, full-time roles, and consulting on ML infrastructure problems. If
-              you&apos;re building something ambitious, reach out.
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">04 / Contact</p>
+            <h2>Direct Channels</h2>
+          </div>
+          <Link href="/contact" className="text-link">
+            Dedicated Contact Page →
+          </Link>
+        </div>
+
+        <div className="contact-layout">
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <p className="spec-text" style={{ fontSize: "0.98rem" }}>
+              Open to AI systems engineering roles, evaluation &amp; sandbox infrastructure work, and backend LLM engineering collaborations.
             </p>
-            <div className="contact-left-cta">
-              <Link href="/contact" className="btn btn-ghost">
-                Dedicated Contact &amp; Booking Page →
-              </Link>
+
+            <div className="btn-row">
+              <CopyEmailButton email={identity.email} />
+              <a href={`mailto:${identity.email}`} className="btn">
+                Email Directly →
+              </a>
+            </div>
+
+            <div className="contact-list">
+              <a href={`mailto:${identity.email}`} className="contact-item">
+                <span className="contact-k">EMAIL</span>
+                <span className="contact-v">{identity.email}</span>
+              </a>
+              <a
+                href={identity.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item"
+              >
+                <span className="contact-k">GITHUB</span>
+                <span className="contact-v">github.com/Hardik-Sankhla ↗</span>
+              </a>
+              <a
+                href={identity.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item"
+              >
+                <span className="contact-k">LINKEDIN</span>
+                <span className="contact-v">linkedin.com/in/hardik-sankhla ↗</span>
+              </a>
             </div>
           </div>
-          <div className="contact-links">
-            <a href={`mailto:${identity.email}`} className="contact-link">
-              <span className="cl-icon">EMAIL</span>
-              <span className="cl-text">{identity.email}</span>
-              <span className="cl-arrow">→</span>
-            </a>
-            <a
-              href={identity.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-link"
-            >
-              <span className="cl-icon">GITHUB</span>
-              <span className="cl-text">github.com/Hardik-Sankhla</span>
-              <span className="cl-arrow">→</span>
-            </a>
-            <a
-              href={identity.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-link"
-            >
-              <span className="cl-icon">LINKEDIN</span>
-              <span className="cl-text">linkedin.com/in/hardik-sankhla</span>
-              <span className="cl-arrow">→</span>
-            </a>
-            <a
-              href={identity.portfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-link"
-            >
-              <span className="cl-icon">PORTFOLIO</span>
-              <span className="cl-text">hardik-sankhla.vercel.app</span>
-              <span className="cl-arrow">→</span>
-            </a>
-          </div>
-        </div>
-        <div className="contact-form-section">
-          <div className="contact-form-header">
-            <p className="label">// Direct Relay</p>
-            <h3 className="form-title">Send a message directly</h3>
-          </div>
+
           <ContactForm />
         </div>
       </div>

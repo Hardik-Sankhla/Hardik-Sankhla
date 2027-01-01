@@ -1,138 +1,154 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArchitectureDiagram from "../../components/ArchitectureDiagram";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
-import SpotlightCard from "../../components/SpotlightCard";
-import { readContentCollection } from "../../lib/content";
+import { FEATURED_SYSTEMS, SECONDARY_REPOS } from "../../data/portfolio";
 import { getGitHubTelemetry } from "../../lib/github";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Systems & Repositories",
   description:
-    "Tier 1 canonical engineering case studies and Tier 2 live public GitHub repositories across LLM systems, agents, and MLOps.",
-  keywords: ["AI projects", "ML case studies", "system architecture", "MLOps", "engineering portfolio"],
+    "Verified open-source AI infrastructure, agent sandbox tooling, from-scratch LLM research, and observability platforms.",
 };
 
 export default async function ProjectsPage() {
-  const projects = readContentCollection("projects");
   const telemetry = await getGitHubTelemetry();
   const publicRepos = telemetry.repositories.slice(0, 8);
 
   return (
     <>
       <Navbar />
-      <main>
-        <section className="page-hero-section">
+      <main id="main-content">
+        <section className="hero" style={{ paddingBottom: 40 }}>
           <div className="container">
-            <div className="section-header">
+            <p className="hero-kicker">Systems Index</p>
+            <h1 className="hero-title" style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)" }}>
+              Open-Source Systems &amp; Repositories
+            </h1>
+            <p className="hero-summary">
+              Engineering systems verified directly against live GitHub repositories — zero inflated demos or placeholder case studies.
+            </p>
+          </div>
+        </section>
+
+        <section className="section section-subtle">
+          <div className="container">
+            <div className="section-head">
               <div>
-                <p className="label">// 06 — Tier 1 Case Studies</p>
-                <h2>Canonical Engineering Projects</h2>
+                <p className="eyebrow">01 / Featured Systems</p>
+                <h2>Core Architecture Deep-Dives</h2>
               </div>
-              <span className="section-num">{String(projects.length).padStart(2, "0")} total</span>
+              <span className="section-meta">0{FEATURED_SYSTEMS.length} systems</span>
             </div>
 
-            <div className="projects-grid">
-              {projects.map((project, index) => (
-                <SpotlightCard key={project.slug} className="project-card">
-                  <div className="project-card-head">
-                    <div className="project-num">
-                      PRJ_{String(index + 1).padStart(2, "0")} / {project.status ?? "active"}
+            <div className="grid-2">
+              {FEATURED_SYSTEMS.map((sys) => (
+                <article key={sys.slug} className="card">
+                  <div className="card-head">
+                    <div>
+                      <span className="card-code">
+                        {sys.code} · {sys.language}
+                      </span>
+                      <h3 className="card-title">{sys.name}</h3>
+                      <p className="card-subtitle">{sys.subtitle}</p>
                     </div>
-                    <span className="project-status">
-                      <span className="project-status-dot" aria-hidden="true" />
-                      {project.status ?? "active"}
-                    </span>
+                    <span className="badge badge-accent">{sys.license}</span>
                   </div>
-                  <div className="project-title">{project.title}</div>
-                  <p className="project-desc">{project.summary}</p>
-                  {project.stack.length > 0 ? (
-                    <div className="project-stack">
-                      {project.stack.map((tech) => (
-                        <span key={tech} className="system-tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                  <div className="project-links">
-                    <Link href={`/projects/${project.slug}`} className="project-link">
+                  <ArchitectureDiagram title={sys.name} spec={sys.diagram} />
+                  <p className="spec-text">{sys.problem}</p>
+                  <div className="tag-list">
+                    {sys.stack.map((tech) => (
+                      <span key={tech} className="tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="card-links">
+                    <Link href={`/systems/${sys.slug}`} className="text-link">
                       Case Study →
                     </Link>
                     <a
-                      href={`https://github.com/Hardik-Sankhla/Hardik-Sankhla/blob/main/content/projects/${project.slug}.md`}
+                      href={sys.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-link"
+                      className="text-link"
                     >
-                      Source →
+                      GitHub ↗
                     </a>
                   </div>
-                </SpotlightCard>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        <div className="divider" />
-
-        <section className="surface-alt">
+        <section className="section">
           <div className="container">
-            <div className="section-header">
+            <div className="section-head">
               <div>
-                <p className="label">// Tier 2 — GitHub Public Telemetry</p>
-                <h2>Open-Source &amp; Lab Repositories</h2>
+                <p className="eyebrow">02 / Additional Systems</p>
+                <h2>Supporting Tooling &amp; Live GitHub Feed</h2>
               </div>
-              <span className="section-num">{telemetry.publicReposCount} public</span>
+              <span className="section-meta">{telemetry.publicReposCount} public repos</span>
             </div>
 
-            <div className="projects-grid">
-              {publicRepos.map((repo, idx) => (
-                <SpotlightCard key={repo.name} className="project-card">
-                  <div className="project-card-head">
-                    <div className="project-num">
-                      REPO_{String(idx + 1).padStart(2, "0")} · {repo.category ?? "Public"}
-                    </div>
-                    <span className="system-flow-badge">
-                      {repo.language ?? "Code"} · ★ {repo.stars}
-                    </span>
-                  </div>
-                  <div className="project-title">{repo.name}</div>
-                  <p className="project-desc">{repo.description}</p>
-                  <div className="project-links">
+            <div className="grid-3" style={{ marginBottom: 24 }}>
+              {SECONDARY_REPOS.map((repo) => (
+                <div key={repo.name} className="card">
+                  <div className="card-head">
+                    <span className="card-code">{repo.language}</span>
                     <a
-                      href={repo.htmlUrl}
+                      href={repo.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-link"
+                      className="text-link"
                     >
-                      Repository →
+                      Repo ↗
                     </a>
-                    <Link href="/experience" className="project-link">
-                      Live Clock →
-                    </Link>
                   </div>
-                </SpotlightCard>
+                  <div>
+                    <h3 className="card-title" style={{ fontSize: "1.05rem" }}>
+                      {repo.name}
+                    </h3>
+                    <p className="card-subtitle">{repo.summary}</p>
+                  </div>
+                </div>
               ))}
             </div>
 
-            <div className="project-links" style={{ marginTop: 28 }}>
-              <Link href="/" className="project-link">
-                Home →
-              </Link>
-              <Link href="/experience" className="project-link">
-                Engineering Chronicle →
-              </Link>
-              <a
-                href="https://github.com/Hardik-Sankhla?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link"
-              >
-                All GitHub Repositories →
-              </a>
+            <div className="data-table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Repository</th>
+                    <th>Language</th>
+                    <th>Last Pushed</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {publicRepos.map((repo) => (
+                    <tr key={repo.name}>
+                      <td>
+                        <a
+                          href={repo.htmlUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link"
+                        >
+                          {repo.name} ↗
+                        </a>
+                      </td>
+                      <td>{repo.language ?? "Code"}</td>
+                      <td>{repo.pushedAt.slice(0, 10)}</td>
+                      <td>{repo.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 import "./globals.css";
-import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import type { ReactNode } from "react";
 import Analytics from "../components/Analytics";
 
 export const viewport: Viewport = {
@@ -13,56 +13,58 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://hardik-sankhla.vercel.app"),
   title: {
-    default: "Hardik Sankhla | AI Systems Engineer",
+    default: "Hardik Sankhla | AI Systems & ML Infrastructure Engineer",
     template: "%s | Hardik Sankhla",
   },
   description:
-    "Production-grade AI systems engineering portfolio featuring live GitHub telemetry, interactive architecture explorer, case studies, and engineering guides.",
+    "AI Systems & ML Infrastructure Engineer building evaluation harnesses, isolated agent environments, and observable async backends.",
   keywords: [
     "Hardik Sankhla",
     "AI Systems Engineer",
-    "ML Engineer",
-    "MLOps",
-    "LLM Engineering",
-    "Agentic AI",
+    "ML Infrastructure",
+    "Agent Evaluation",
     "OpenTelemetry",
-    "AI Portfolio",
+    "FastAPI",
   ],
   openGraph: {
-    title: "Hardik Sankhla | AI Systems Engineer",
+    title: "Hardik Sankhla | AI Systems & ML Infrastructure Engineer",
     description:
-      "Explore case studies, live engineering telemetry, and production-grade AI system architecture by Hardik Sankhla.",
+      "Evaluation harnesses, isolated agent environments, from-scratch LLM research, and async backend infrastructure.",
     url: "https://hardik-sankhla.vercel.app",
     siteName: "Hardik Sankhla",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/assets/images/hero-background.webp",
-        width: 900,
-        height: 879,
-        alt: "Hardik Sankhla AI Systems Engineering",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hardik Sankhla | AI Systems Engineer",
-    description:
-      "Case studies, live GitHub engineering chronicle, and production AI system architecture.",
-    images: ["/assets/images/hero-background.webp"],
   },
 };
+
+const THEME_INIT = `
+(function(){
+  try {
+    var saved = localStorage.getItem('hs-theme');
+    var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : preferred);
+  } catch (e) {}
+})();
+`.trim();
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         {gaId ? (
           <>
-            <Script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+            <Script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            />
             <Script id="gtag" strategy="afterInteractive">
               {`
 window.dataLayer = window.dataLayer || [];
