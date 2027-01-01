@@ -3,32 +3,74 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
     <title>Hardik Sankhla</title>
     <meta
       name="description"
-      content="Hardik Sankhla — AI Systems & ML Infrastructure Engineer."
+      content="Hardik Sankhla — AI Systems & ML Infrastructure Engineer. Minimal engineering overview, curated projects, and technical notes."
     />
     <link rel="canonical" href="https://hardik-sankhla.github.io/Hardik-Sankhla/" />
+    <meta property="og:title" content="Hardik Sankhla" />
+    <meta
+      property="og:description"
+      content="AI Systems & ML Infrastructure Engineer — LLM evaluation harnesses, isolated agent sandboxes, and OpenTelemetry async backends."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hardik-sankhla.github.io/Hardik-Sankhla/" />
+    <meta property="og:site_name" content="Hardik Sankhla" />
+    <meta
+      property="og:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hardik Sankhla" />
+    <meta
+      name="twitter:description"
+      content="AI Systems & ML Infrastructure Engineer — evaluation harnesses, agent sandboxes, and async backends."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem("hs-gp-theme");
           var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./site.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=6" />
+    <script defer src="./site.js?v=6"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="./index.html">Hardik Sankhla</a>
+        <a class="brand-link active" href="./index.html" aria-current="page">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link" href="./projects.html">Projects</a>
           <a class="nav-link" href="./notes.html">Notes</a>
-          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
           <button
             id="theme-toggle"
             class="theme-toggle"
@@ -48,77 +90,106 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div class="container">
-        <section class="hero-split animate">
+        <section class="hero-split">
           <div class="hero-bio">
-            <h1>hey, i'm hardik.</h1>
+            <h1>hey, i’m hardik.</h1>
             <p>
-              an <strong>ai systems &amp; ml infrastructure engineer</strong> based in jodhpur, india.
-              previously an <strong>ai engineer at gyan netra</strong> (nov 2024 – feb 2026), building llm/rag workflows, async backends with fastapi, postgresql, redis, rabbitmq, and celery, plus opentelemetry observability on aws.
+              an <strong>AI Systems &amp; ML Infrastructure Engineer</strong> based in Jodhpur, India.
+              previously built AI systems &amp; ML infrastructure at <strong>Gyan Netra</strong> (Nov 2024 – Feb 2026), shipping LLM/RAG workflows and async FastAPI, PostgreSQL, Redis, RabbitMQ, and Celery backends with OpenTelemetry observability on AWS.
             </p>
             <p>
-              i studied <strong>b.tech cse (data science)</strong> at <strong>jiet jodhpur</strong>, ship open-source infra tools, and focus on:
+              i studied <strong>B.Tech CSE (Data Science)</strong> at <strong>JIET Jodhpur</strong>, build open-source infrastructure tooling, and focus on:
             </p>
             <ul class="interest-list">
-              <li>llm evaluation harnesses</li>
+              <li>LLM evaluation harnesses</li>
               <li>isolated agent environments</li>
               <li>async backend infrastructure</li>
-              <li>opentelemetry observability</li>
+              <li>OpenTelemetry observability</li>
             </ul>
           </div>
 
           <div class="hero-photo-wrap">
             <img
               class="hero-photo"
-              src="./assets/hardik.jpg?v=5"
+              src="./assets/hardik.jpg?v=6"
               alt="Hardik Sankhla"
               width="800"
               height="800"
+              fetchpriority="high"
             />
           </div>
         </section>
 
-        <section class="section-block animate" aria-labelledby="projects-heading">
+        <section class="section-block" aria-labelledby="projects-heading">
           <div class="section-bar">
             <h2 id="projects-heading" class="section-title">projects</h2>
             <a class="subtle-link" href="./projects.html">see all</a>
           </div>
           <div class="card-stack">
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/relay-connect" target="_blank" rel="noopener noreferrer">
+            <a
+              class="row-card"
+              href="https://hardik-sankhla.vercel.app/systems/relay-connect"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="row-card-main">
                 <div class="row-card-title">relay-connect</div>
-                <div class="row-card-desc">outbound-dial websocket/tls remote execution and deploy cli with zero open ports and 15-min ed25519 certs.</div>
+                <div class="row-card-desc">
+                  outbound-dial WebSocket/TLS remote execution and deploy CLI with zero open ports and 15-min Ed25519 certs.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
               </svg>
             </a>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">
+            <a
+              class="row-card"
+              href="https://hardik-sankhla.vercel.app/systems/sandboxlab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="row-card-main">
                 <div class="row-card-title">sandboxlab</div>
-                <div class="row-card-desc">agent sandbox isolation benchmark across 4 docker tiers, 8 scenarios, and sha-256 sealed telemetry.</div>
+                <div class="row-card-desc">
+                  Docker agent sandbox isolation benchmark across 4 tiers, 8 adversarial scenarios (S001–S008), and SHA-256 sealed telemetry.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
               </svg>
             </a>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/hardik-llm-lab" target="_blank" rel="noopener noreferrer">
+            <a
+              class="row-card"
+              href="https://hardik-sankhla.vercel.app/systems/hardik-llm-lab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="row-card-main">
                 <div class="row-card-title">hardik-llm-lab</div>
-                <div class="row-card-desc">from-scratch pytorch llm lab covering bpe, attention, gpt pretraining, lora/peft, and evals.</div>
+                <div class="row-card-desc">
+                  from-scratch PyTorch LLM lab covering BPE tokenization, attention, pre-norm GPT pretraining, LoRA/PEFT, and evals.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
               </svg>
             </a>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">
+            <a
+              class="row-card"
+              href="https://hardik-sankhla.vercel.app/systems/lgtm-observability-stack"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="row-card-main">
                 <div class="row-card-title">LGTM_Microservices_Observability_Stack</div>
-                <div class="row-card-desc">dockerized opentelemetry collector, prometheus, loki, tempo, pyroscope, and grafana stack.</div>
+                <div class="row-card-desc">
+                  Dockerized OpenTelemetry Collector, Prometheus, Loki, Tempo, Pyroscope, and Grafana observability stack.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
@@ -127,7 +198,7 @@
           </div>
         </section>
 
-        <section class="section-block animate" aria-labelledby="notes-heading">
+        <section class="section-block" aria-labelledby="notes-heading">
           <div class="section-bar">
             <h2 id="notes-heading" class="section-title">notes</h2>
             <a class="subtle-link" href="./notes.html">see all</a>
@@ -136,7 +207,9 @@
             <a class="row-card" href="./note-sandboxes.html">
               <div class="row-card-main">
                 <div class="row-card-title">Tamper-Evident Telemetry for Isolated Agent Sandboxes</div>
-                <div class="row-card-desc">separating execution from evaluation using external observers, synthetic canaries, and sha-256 logs.</div>
+                <div class="row-card-desc">
+                  separating execution from evaluation using ObserverEvaluator, synthetic canaries, and SHA-256 event seals.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
@@ -146,7 +219,9 @@
             <a class="row-card" href="./note-relay.html">
               <div class="row-card-main">
                 <div class="row-card-title">Outbound-Dial Remote Execution Without Open Inbound Ports</div>
-                <div class="row-card-desc">trading port 22 exposure for outbound websocket/tls agents and 15-minute ed25519 certs.</div>
+                <div class="row-card-desc">
+                  trading port 22 exposure for outbound WebSocket/TLS agents and 15-minute Ed25519 certs.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
@@ -156,7 +231,9 @@
             <a class="row-card" href="./note-otel.html">
               <div class="row-card-main">
                 <div class="row-card-title">Correlating Async AI Worker Queues with OpenTelemetry LGTM</div>
-                <div class="row-card-desc">propagating trace context across fastapi, rabbitmq, celery, redis, and grafana lgtm.</div>
+                <div class="row-card-desc">
+                  propagating trace context across FastAPI, RabbitMQ, Celery, Redis, and Grafana LGTM.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
@@ -174,12 +251,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>© 2027 · Hardik Sankhla</span>
+          <span>© 2026 Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
           </div>
         </div>
       </div>

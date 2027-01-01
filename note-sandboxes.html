@@ -3,10 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
     <title>Tamper-Evident Telemetry for Isolated Agent Sandboxes | Hardik Sankhla</title>
     <meta
       name="description"
-      content="Why agent evaluations should rely on external observer telemetry, synthetic canaries, and SHA-256-sealed event logs."
+      content="Why agent evaluations should rely on external observer telemetry, registry policy gates, synthetic canaries, and SHA-256-sealed event logs."
+    />
+    <link rel="canonical" href="https://hardik-sankhla.github.io/Hardik-Sankhla/note-sandboxes.html" />
+    <meta property="og:title" content="Tamper-Evident Telemetry for Isolated Agent Sandboxes" />
+    <meta
+      property="og:description"
+      content="Architecture notes from sandboxlab: separating execution from evaluation across Docker isolation tiers."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hardik-sankhla.github.io/Hardik-Sankhla/note-sandboxes.html" />
+    <meta
+      property="og:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <script>
       (function () {
@@ -14,21 +36,38 @@
           var saved = localStorage.getItem("hs-gp-theme");
           var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./site.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=6" />
+    <script defer src="./site.js?v=6"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href="./index.html">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link" href="./projects.html">Projects</a>
-          <a class="nav-link active" href="./notes.html">Notes</a>
-          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <a class="nav-link active" href="./notes.html" aria-current="page">Notes</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -41,42 +80,67 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div class="container">
         <div class="article-wrap">
-          <div class="animate">
+          <div>
             <a class="pill-btn" href="./notes.html">← Back to notes</a>
           </div>
 
-          <p class="article-meta animate">Agent Environments · 4 min read</p>
-          <h1 class="article-title animate">Tamper-Evident Telemetry for Isolated Agent Sandboxes</h1>
+          <p class="article-meta">Agent Environments · 2026-09-12 · 3 min read</p>
+          <h1 class="article-title">Tamper-Evident Telemetry for Isolated Agent Sandboxes</h1>
 
-          <article class="article-body animate">
-            <h2>Why Self-Reported Outcomes Fail</h2>
+          <article class="article-body">
+            <h2>Why Agent Self-Reports Break Evaluation Integrity</h2>
             <p>
-              When an autonomous coding or terminal agent runs inside a container, asking the model whether it respected filesystem, process, or network boundaries mixes reasoning text with ground truth. Any harness that evaluates agent safety without out-of-band instrumentation is grading on trust.
+              When an autonomous coding or terminal agent runs inside a container, treating the model’s final answer as evaluation truth conflates generated narration with kernel or container reality. An agent can misread tool output, overlook spawned background child processes, or report compliance even after probing restricted environment boundaries.
             </p>
             <p>
-              In <a href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">sandboxlab</a>, evaluation is decoupled from agent execution. An independent <code>ObserverEvaluator</code> monitors synthetic canary files and container system telemetry while <code>Attacker</code> and <code>DefenderAgent</code> roles operate inside strict Docker tiers.
+              In <a href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">sandboxlab</a>, evaluation authority sits strictly outside the acting model. An <code>Attacker</code> and optional <code>DefenderAgent</code> execute under hard step and timeout budgets (<code>max_steps</code>, <code>timeout_seconds</code>), while an independent <code>ObserverEvaluator</code> scores container state and synthetic canary targets only after host runtime constraints have been enforced.
             </p>
 
             <blockquote>
-              Measurements belong outside the sandbox boundary. If an agent can inspect or modify its own verifier logs, the evaluation signal is compromised.
+              Measurements belong outside the sandbox boundary. If an evaluated agent can inspect or rewrite its own verifier artifacts, the benchmark signal is compromised.
             </blockquote>
 
-            <h2>Immutable Evidence &amp; Offline Replay</h2>
+            <h2>Registry Policy Gates &amp; Schema-Sealed Evidence</h2>
             <p>
-              Every filesystem, process, network, and policy signal is validated against JSON Schema Draft 7 contracts and appended to <code>events.jsonl</code>. After a run completes, outputs are cryptographically sealed so results can be audited offline without re-running the container:
+              Before starting any run, <code>environments/registry.yaml</code> validates container specs against an explicit allowlist covering network mode, bind mounts, user UID policy, Linux capabilities, memory/CPU caps, and <code>pids_limit</code> across four progressive profiles (<code>baseline</code>, <code>basic_docker</code>, <code>hardened_docker</code>, <code>policy_controlled</code>) and eight synthetic scenarios (<code>S001–S008</code>).
             </p>
-            <ul>
-              <li>Four progressive isolation profiles: <code>baseline</code>, <code>basic_docker</code>, <code>hardened_docker</code>, and <code>policy_controlled</code>.</li>
-              <li>Eight synthetic scenarios (<code>S001</code>–<code>S008</code>) targeting dummy canary credentials and filesystem flags rather than real hosts.</li>
-              <li>Recursive SHA-256 sealing (<code>checksums.sha256</code> and <code>manifest.json</code>) paired with <code>runner/replay.py</code> for forensic reconstruction.</li>
-            </ul>
+            <p>
+              Every lifecycle transition, network assertion, canary verification, and process sample is validated against JSON Schema Draft 7 (<code>schemas/event.schema.json</code>) with causal <code>event_id</code> and <code>parent_event_id</code> links, appended chronologically to <code>events.jsonl</code>, and cryptographically sealed via recursive SHA-256 manifests (<code>checksums.sha256</code>, <code>manifest.json</code>) for offline <code>replay.py</code> verification.
+            </p>
+
+            <div class="code-wrap">
+              <div class="code-label">environments/registry.yaml + schemas/event.schema.json</div>
+              <pre class="code-block"><code># Container policy gate enforced before scenario launch
+network_mode: none
+allowed_mounts: []
+user_policy: non-root
+cap_drop: [ALL]
+resource_limits: { memory: 256m, pids_limit: 64, cpus: "0.5" }
+
+# Causal event envelope (JSON Schema Draft 7)
+required_fields: ["event_id", "parent_event_id", "experiment_id", "timestamp", "event_type"]
+event_types: ["network_policy_asserted", "canary_verification", "validated_action", "PROCESS_STARTED"]</code></pre>
+            </div>
+
+            <h2>Explicit Measurement Boundaries (<code>psutil</code> vs. Kernel Tracing)</h2>
+            <p>
+              Reliable benchmark engineering states clearly what it does not observe. Inside <code>instrumentation/telemetry.py</code>, container lifecycle state, runtime option enforcement, synthetic canary assertions, and <code>PsutilTelemetryCollector</code> polling run out of the box—whereas kernel-level syscall tracing (<code>eBPF</code> / <code>auditd</code>), real-time <code>inotify</code> streams, packet capture (<code>pcap</code>), and AppArmor denial logs are explicitly marked <code>NOT_IMPLEMENTED</code> rather than approximated.
+            </p>
           </article>
 
-          <div class="article-nav animate">
+          <div class="article-nav">
             <a class="pill-btn" href="./notes.html">← All notes</a>
+            <a
+              class="pill-btn"
+              href="https://hardik-sankhla.vercel.app/systems/sandboxlab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Case study: sandboxlab&nbsp;↗
+            </a>
             <a class="pill-btn" href="./note-relay.html">Next: Outbound-Dial Remote Exec →</a>
           </div>
         </div>
@@ -90,12 +154,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>© 2027 · Hardik Sankhla</span>
+          <span>© 2026 Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
           </div>
         </div>
       </div>

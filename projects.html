@@ -3,10 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
     <title>Projects &amp; Experience | Hardik Sankhla</title>
     <meta
       name="description"
-      content="Open-source AI systems and engineering experience — Hardik Sankhla."
+      content="Curated open-source AI systems and engineering experience — Hardik Sankhla."
+    />
+    <link rel="canonical" href="https://hardik-sankhla.github.io/Hardik-Sankhla/projects.html" />
+    <meta property="og:title" content="Projects &amp; Experience | Hardik Sankhla" />
+    <meta
+      property="og:description"
+      content="Seven curated AI systems & ML infrastructure repositories plus Gyan Netra engineering progression."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hardik-sankhla.github.io/Hardik-Sankhla/projects.html" />
+    <meta property="og:site_name" content="Hardik Sankhla" />
+    <meta
+      property="og:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects &amp; Experience | Hardik Sankhla" />
+    <meta
+      name="twitter:description"
+      content="Curated open-source AI systems and engineering experience — Hardik Sankhla."
+    />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <script>
       (function () {
@@ -14,20 +42,31 @@
           var saved = localStorage.getItem("hs-gp-theme");
           var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./site.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=6" />
+    <script defer src="./site.js?v=6"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href="./index.html">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
-          <a class="nav-link active" href="./projects.html">Projects</a>
+          <a class="nav-link active" href="./projects.html" aria-current="page">Projects</a>
           <a class="nav-link" href="./notes.html">Notes</a>
-          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
           <button
             id="theme-toggle"
             class="theme-toggle"
@@ -47,73 +86,179 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div class="container">
-        <div class="animate">
+        <div>
           <a class="pill-btn" href="./index.html">← Back to home</a>
         </div>
 
-        <section class="section-block animate" style="margin-top: 28px;">
+        <section class="section-block" style="margin-top: 28px;" aria-labelledby="projects-list-heading">
           <div class="section-bar">
-            <h1 class="section-title" style="font-size: 1.4rem;">projects</h1>
-            <a class="subtle-link" href="https://github.com/Hardik-Sankhla?tab=repositories" target="_blank" rel="noopener noreferrer">all github repos ↗</a>
+            <h1 id="projects-list-heading" class="section-title" style="font-size: 1.4rem;">projects</h1>
+            <a
+              class="subtle-link"
+              href="https://hardik-sankhla.vercel.app/projects"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              interactive index&nbsp;↗
+            </a>
           </div>
 
           <div class="card-stack">
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/relay-connect" target="_blank" rel="noopener noreferrer">
+            <article class="row-card">
               <div class="row-card-main">
                 <div class="row-card-title">relay-connect</div>
-                <div class="row-card-desc">outbound-dial websocket/tls mediator broker and python cli with 15-minute ed25519 session certs and zero open inbound ports.</div>
+                <div class="row-card-desc">
+                  Outbound-dial WebSocket/TLS mediator broker and Python CLI with 15-minute Ed25519 session certs and zero open inbound ports.
+                </div>
+                <div class="row-card-meta">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Hardik-Sankhla/relay-connect"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub&nbsp;↗
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="https://hardik-sankhla.vercel.app/systems/relay-connect"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Case study on portfolio&nbsp;↗
+                  </a>
+                </div>
               </div>
-              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <polyline points="9 6 15 12 9 18"></polyline>
-              </svg>
-            </a>
+            </article>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/sandboxlab" target="_blank" rel="noopener noreferrer">
+            <article class="row-card">
               <div class="row-card-main">
                 <div class="row-card-title">sandboxlab</div>
-                <div class="row-card-desc">agent sandbox isolation benchmark across 4 docker tiers, 8 scenarios, ObserverEvaluator, and sha-256 sealed events.jsonl telemetry.</div>
+                <div class="row-card-desc">
+                  Docker sandbox isolation benchmark across four policy tiers (S001–S008), ObserverEvaluator, and SHA-256 sealed events.jsonl telemetry.
+                </div>
+                <div class="row-card-meta">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Hardik-Sankhla/sandboxlab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub&nbsp;↗
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="https://hardik-sankhla.vercel.app/systems/sandboxlab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Case study on portfolio&nbsp;↗
+                  </a>
+                </div>
               </div>
-              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <polyline points="9 6 15 12 9 18"></polyline>
-              </svg>
-            </a>
+            </article>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/hardik-llm-lab" target="_blank" rel="noopener noreferrer">
+            <article class="row-card">
               <div class="row-card-main">
                 <div class="row-card-title">hardik-llm-lab</div>
-                <div class="row-card-desc">from-scratch pytorch llm lab implementing bpe tokenization, attention, pre-norm gpt pretraining, lora/peft, and evals.</div>
+                <div class="row-card-desc">
+                  From-scratch PyTorch LLM laboratory implementing BPE tokenization, attention, pre-norm GPT pretraining, LoRA/PEFT, and CLI evals.
+                </div>
+                <div class="row-card-meta">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Hardik-Sankhla/hardik-llm-lab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub&nbsp;↗
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="https://hardik-sankhla.vercel.app/systems/hardik-llm-lab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Case study on portfolio&nbsp;↗
+                  </a>
+                </div>
               </div>
-              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <polyline points="9 6 15 12 9 18"></polyline>
-              </svg>
-            </a>
+            </article>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">
+            <article class="row-card">
               <div class="row-card-main">
                 <div class="row-card-title">LGTM_Microservices_Observability_Stack</div>
-                <div class="row-card-desc">docker compose observability stack wiring otlp (4317/4318) into prometheus, loki, tempo, pyroscope, and grafana.</div>
+                <div class="row-card-desc">
+                  Dockerized OpenTelemetry Collector (gRPC 4317 / HTTP 4318) routing metrics, logs, traces, and profiles into Prometheus, Loki, Tempo, Pyroscope, and Grafana.
+                </div>
+                <div class="row-card-meta">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub&nbsp;↗
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="https://hardik-sankhla.vercel.app/systems/lgtm-observability-stack"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Case study on portfolio&nbsp;↗
+                  </a>
+                </div>
               </div>
-              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <polyline points="9 6 15 12 9 18"></polyline>
-              </svg>
-            </a>
+            </article>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/base-infrastructure" target="_blank" rel="noopener noreferrer">
+            <a
+              class="row-card"
+              href="https://github.com/Hardik-Sankhla/base-infrastructure"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="row-card-main">
                 <div class="row-card-title">base-infrastructure</div>
-                <div class="row-card-desc">state-driven cross-platform bootstrap runtime in go (v0.4.0) mapping host discovery into generalized capabilities.</div>
+                <div class="row-card-desc">
+                  State-driven cross-platform bootstrap runtime in Go (v0.4.0) mapping host discovery into generalized system capabilities.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
               </svg>
             </a>
 
-            <a class="row-card" href="https://github.com/Hardik-Sankhla/ReadRadar" target="_blank" rel="noopener noreferrer">
+            <a
+              class="row-card"
+              href="https://github.com/Hardik-Sankhla/ReadRadar"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="row-card-main">
                 <div class="row-card-title">ReadRadar</div>
-                <div class="row-card-desc">astro and typescript knowledge intelligence platform organizing technical ai books, papers, and repositories.</div>
+                <div class="row-card-desc">
+                  Astro and TypeScript knowledge intelligence platform organizing technical AI books, papers, and repositories with Vitest and Playwright coverage.
+                </div>
+              </div>
+              <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
+            </a>
+
+            <a
+              class="row-card"
+              href="https://github.com/Hardik-Sankhla/nvidia-nemotron-reasoning"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="row-card-main">
+                <div class="row-card-title">nvidia-nemotron-reasoning</div>
+                <div class="row-card-desc">
+                  YAML-driven reasoning pipelines combining CoT, ToT, and self-reflection prompts with lightweight LoRA fine-tuning recipes.
+                </div>
               </div>
               <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="9 6 15 12 9 18"></polyline>
@@ -122,42 +267,50 @@
           </div>
         </section>
 
-        <section class="section-block animate">
+        <section class="section-block" aria-labelledby="experience-heading">
           <div class="section-bar">
-            <h2 class="section-title" style="font-size: 1.25rem;">experience &amp; education</h2>
+            <h2 id="experience-heading" class="section-title" style="font-size: 1.25rem;">experience &amp; education</h2>
+            <a
+              class="subtle-link"
+              href="https://hardik-sankhla.vercel.app/experience"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              full telemetry&nbsp;↗
+            </a>
           </div>
 
           <div class="card-stack">
             <article class="exp-card">
               <div class="exp-head">
-                <span class="exp-role">AI Engineer (Paid Internship)</span>
+                <span class="exp-role">AI Engineer — Agentic AI &amp; Backends</span>
                 <span class="exp-period">Sep 2025 – Feb 2026</span>
               </div>
               <div class="exp-org">Gyan Netra (Gyannetra Pvt Ltd) · Remote</div>
               <p class="exp-desc">
-                Engineered LLM applications, LangGraph multi-agent workflows, and async FastAPI/PostgreSQL/Redis/RabbitMQ/Celery backends instrumented with OpenTelemetry on Docker &amp; AWS.
+                Engineered LLM applications, LangGraph multi-agent workflows, and async FastAPI, PostgreSQL, Redis, RabbitMQ, and Celery backends instrumented with OpenTelemetry on Docker &amp; AWS.
               </p>
             </article>
 
             <article class="exp-card">
               <div class="exp-head">
-                <span class="exp-role">AI Intern — Phase 2 (Paid) &amp; Phase 1</span>
+                <span class="exp-role">AI Intern — Observability, Backends &amp; Schemas</span>
                 <span class="exp-period">Nov 2024 – Aug 2025</span>
               </div>
               <div class="exp-org">Gyan Netra (Gyannetra Pvt Ltd) · Remote</div>
               <p class="exp-desc">
-                Built FastAPI endpoints, PostgreSQL schemas, and NLP/PyTorch pipelines, then owned production debugging with Grafana, Loki, Prometheus, and OpenTelemetry across async worker queues.
+                Built foundational FastAPI endpoints, PostgreSQL schemas, and NLP/PyTorch automation (Nov 2024 – Apr 2025), then owned production debugging across Grafana, Loki, Prometheus, and OpenTelemetry worker queues (May – Aug 2025).
               </p>
             </article>
 
             <article class="exp-card">
               <div class="exp-head">
-                <span class="exp-role">Foundational Training &amp; Coursework</span>
+                <span class="exp-role">Coursework &amp; Industrial Training</span>
                 <span class="exp-period">2023 – 2025</span>
               </div>
-              <div class="exp-org">School of AI · LinuxWorld Informatics · SEED Infotech</div>
+              <div class="exp-org">School of AI Cohort · LinuxWorld Informatics · SEED Infotech</div>
               <p class="exp-desc">
-                Multi-agent and RAG evaluation coursework (AutoGen, LangGraph, CrewAI); ML/NLP with TensorFlow/Keras; AWS compute/storage/VPC/IAM training; frontend fundamentals.
+                Applied multi-agent and RAG evaluation cohort coursework (AutoGen, LangGraph, CrewAI); industrial ML/NLP training with TensorFlow/Keras; AWS compute, storage, VPC, and IAM labs; responsive frontend foundations.
               </p>
             </article>
 
@@ -183,12 +336,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>© 2027 · Hardik Sankhla</span>
+          <span>© 2026 Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
           </div>
         </div>
       </div>

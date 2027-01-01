@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
+    <title>Page Not Found | Hardik Sankhla</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hs-gp-theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/Hardik-Sankhla/style.css?v=6" />
+    <script defer src="/Hardik-Sankhla/site.js?v=6"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="/Hardik-Sankhla/index.html">Hardik Sankhla</a>
+        <nav class="nav-right" aria-label="Primary navigation">
+          <a class="nav-link" href="/Hardik-Sankhla/projects.html">Projects</a>
+          <a class="nav-link" href="/Hardik-Sankhla/notes.html">Notes</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="container">
+        <section class="section-block" style="margin-top: 24px;">
+          <p class="article-meta" style="margin-top: 0;">HTTP 404 · Not Found</p>
+          <h1 class="article-title">page not found.</h1>
+          <p style="max-width: 540px; margin: 0 0 24px;">
+            this path doesn’t exist on the static bio site. head back home, browse curated engineering projects, or read technical notes.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="pill-btn" href="/Hardik-Sankhla/index.html">← Back to home</a>
+            <a class="pill-btn" href="/Hardik-Sankhla/projects.html">Projects</a>
+            <a class="pill-btn" href="/Hardik-Sankhla/notes.html">Notes</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-row">
+          <span>© 2026 Hardik Sankhla</span>
+          <div class="footer-links">
+            <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
+            <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
+            <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

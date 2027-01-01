@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hardik-sankhla.github.io/Hardik-Sankhla/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://hardik-sankhla.github.io/Hardik-Sankhla/projects.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hardik-sankhla.github.io/Hardik-Sankhla/notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hardik-sankhla.github.io/Hardik-Sankhla/note-sandboxes.html</loc>
+    <lastmod>2026-09-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hardik-sankhla.github.io/Hardik-Sankhla/note-relay.html</loc>
+    <lastmod>2026-04-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hardik-sankhla.github.io/Hardik-Sankhla/note-otel.html</loc>
+    <lastmod>2026-02-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+</urlset>

@@ -3,10 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
     <title>Correlating Async AI Worker Queues with OpenTelemetry LGTM | Hardik Sankhla</title>
     <meta
       name="description"
-      content="Operating FastAPI, Celery, RabbitMQ, Redis, and PostgreSQL pipelines in production with unified OpenTelemetry trace-to-log correlation."
+      content="Operating FastAPI, Celery, RabbitMQ, Redis, and PostgreSQL pipelines with OpenTelemetry Collector ingestion into Prometheus, Loki, Tempo, and Pyroscope."
+    />
+    <link rel="canonical" href="https://hardik-sankhla.github.io/Hardik-Sankhla/note-otel.html" />
+    <meta property="og:title" content="Correlating Async AI Worker Queues with OpenTelemetry LGTM" />
+    <meta
+      property="og:description"
+      content="Unified OTLP ingestion and trace-to-log correlation across FastAPI, RabbitMQ, Celery, and Grafana LGTM."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hardik-sankhla.github.io/Hardik-Sankhla/note-otel.html" />
+    <meta
+      property="og:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <script>
       (function () {
@@ -14,21 +36,38 @@
           var saved = localStorage.getItem("hs-gp-theme");
           var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./site.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=6" />
+    <script defer src="./site.js?v=6"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href="./index.html">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link" href="./projects.html">Projects</a>
-          <a class="nav-link active" href="./notes.html">Notes</a>
-          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <a class="nav-link active" href="./notes.html" aria-current="page">Notes</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -41,39 +80,67 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div class="container">
         <div class="article-wrap">
-          <div class="animate">
+          <div>
             <a class="pill-btn" href="./notes.html">← Back to notes</a>
           </div>
 
-          <p class="article-meta animate">Production Infrastructure · 4 min read</p>
-          <h1 class="article-title animate">Correlating Async AI Worker Queues with OpenTelemetry LGTM</h1>
+          <p class="article-meta">Production Infrastructure · 2026-02-18 · 3 min read</p>
+          <h1 class="article-title">Correlating Async AI Worker Queues with OpenTelemetry LGTM</h1>
 
-          <article class="article-body animate">
-            <h2>Where Latency Hides in Agentic Backends</h2>
+          <article class="article-body">
+            <h2>Where Latency Hides in Agentic &amp; Queue-Backed Services</h2>
             <p>
-              Production LLM workflows rarely fit inside a single synchronous HTTP request. FastAPI gateways enqueue jobs onto RabbitMQ and Celery workers, coordinate state across Redis and PostgreSQL, and execute multi-step LangGraph tool transitions.
+              Production LLM backends rarely behave like synchronous HTTP handlers. Requests enter through FastAPI gateways, persist records in PostgreSQL, check caches and locks in Redis, enqueue multi-step LangGraph workloads onto RabbitMQ for Celery workers, and wait on external model APIs.
             </p>
             <p>
-              Without trace context propagated across broker boundaries, an upstream provider rate limit or retry storm looks identical in logs to a worker stall or OOM failure.
+              When tail latency degrades or task retries climb, separate log streams cannot distinguish broker queueing saturation from slow database transactions, embedding retrieval bottlenecks, or upstream provider rate limits.
             </p>
 
-            <h2>Unified Signal Correlation</h2>
+            <h2>Single OTLP Ingestion Into Four Correlated Stores</h2>
             <p>
-              Both during production debugging at Gyan Netra and in the <a href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">LGTM_Microservices_Observability_Stack</a> setup, routing OTLP (<code>4317</code>/<code>4318</code>) signals through an OpenTelemetry Collector unified four views inside Grafana:
+              Both during production debugging at Gyan Netra and in the <a href="https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack" target="_blank" rel="noopener noreferrer">LGTM_Microservices_Observability_Stack</a> platform, centralizing telemetry through an OpenTelemetry Collector (ingesting OTLP on <code>4317</code> gRPC and <code>4318</code> HTTP) ties every backend layer together inside Grafana (<code>3000</code>):
             </p>
+
+            <div class="code-wrap">
+              <div class="code-label">docker/otelcol-config.yaml Routing Topology</div>
+              <pre class="code-block"><code>receivers:
+  otlp:
+    protocols: { grpc: 0.0.0.0:4317, http: 0.0.0.0:4318 }
+processors:
+  batch:
+exporters:
+  otlphttp/metrics: { endpoint: http://127.0.0.1:9090/api/v1/otlp } # Prometheus
+  otlphttp/traces:  { endpoint: http://127.0.0.1:4418 }             # Tempo OTLP ingest (query UI :3200)
+  otlphttp/logs:    { endpoint: http://127.0.0.1:3100/otlp }        # Loki
+  otlp/profiles:    { endpoint: http://127.0.0.1:4040 }             # Pyroscope</code></pre>
+            </div>
+
             <ul>
-              <li><strong>Prometheus (<code>9090</code>):</strong> queue depth, task execution duration, and error rate SLIs.</li>
-              <li><strong>Loki (<code>3100</code>):</strong> structured JSON logs stamped with active <code>trace_id</code> fields.</li>
-              <li><strong>Tempo (<code>3200</code>):</strong> distributed waterfalls spanning API ingress, broker handoff, and worker execution.</li>
-              <li><strong>Pyroscope (<code>4040</code>):</strong> continuous CPU/memory profiling when latency spikes hit Python workers.</li>
+              <li><strong>Prometheus (<code>9090</code>):</strong> queue depth, worker execution duration, and API error-rate RED metrics.</li>
+              <li><strong>Loki (<code>3100</code>):</strong> structured JSON logs stamped with active <code>trace_id</code> and <code>span_id</code> fields.</li>
+              <li><strong>Tempo (<code>4418</code> OTLP / <code>3200</code> HTTP API):</strong> distributed request waterfalls spanning API ingress, broker handoff, and Celery workers.</li>
+              <li><strong>Pyroscope (<code>4040</code>):</strong> continuous CPU/allocation profiles when Python workers hit compute bottlenecks.</li>
             </ul>
+
+            <h2>Collector Hygiene &amp; Scaling Tradeoffs</h2>
+            <p>
+              An intermediate collector layer (<code>processors.batch</code>) buffers bursts from worker storage outages and strips verbose <code>debug/*</code> exporters or high-cardinality labels without rebuilding services. For local development, co-located <code>./container/</code> bind mounts in <code>run-lgtm.sh</code> keep bring-up fast, while multi-node staging or production deployments split services with external object storage via the repository’s <code>k8s/</code> manifests.
+            </p>
           </article>
 
-          <div class="article-nav animate">
+          <div class="article-nav">
             <a class="pill-btn" href="./note-relay.html">← Prev: Outbound-Dial Remote Exec</a>
+            <a
+              class="pill-btn"
+              href="https://hardik-sankhla.vercel.app/systems/lgtm-observability-stack"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Case study: LGTM Stack&nbsp;↗
+            </a>
             <a class="pill-btn" href="./projects.html">View Projects &amp; Experience →</a>
           </div>
         </div>
@@ -87,12 +154,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>© 2027 · Hardik Sankhla</span>
+          <span>© 2026 Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
           </div>
         </div>
       </div>

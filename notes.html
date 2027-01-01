@@ -3,10 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
     <title>Notes | Hardik Sankhla</title>
     <meta
       name="description"
       content="Technical notes on isolated agent sandboxes, zero-inbound-port remote tooling, and OpenTelemetry observability."
+    />
+    <link rel="canonical" href="https://hardik-sankhla.github.io/Hardik-Sankhla/notes.html" />
+    <meta property="og:title" content="Notes | Hardik Sankhla" />
+    <meta
+      property="og:description"
+      content="Architecture write-ups covering tamper-evident agent sandboxes, outbound-dial transport, and OpenTelemetry LGTM pipelines."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hardik-sankhla.github.io/Hardik-Sankhla/notes.html" />
+    <meta property="og:site_name" content="Hardik Sankhla" />
+    <meta
+      property="og:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Notes | Hardik Sankhla" />
+    <meta
+      name="twitter:description"
+      content="Technical notes on agent sandboxes, outbound-dial remote tooling, and OpenTelemetry LGTM."
+    />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <script>
       (function () {
@@ -14,20 +42,31 @@
           var saved = localStorage.getItem("hs-gp-theme");
           var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./site.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=6" />
+    <script defer src="./site.js?v=6"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href="./index.html">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link" href="./projects.html">Projects</a>
-          <a class="nav-link active" href="./notes.html">Notes</a>
-          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <a class="nav-link active" href="./notes.html" aria-current="page">Notes</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
           <button
             id="theme-toggle"
             class="theme-toggle"
@@ -47,14 +86,24 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div class="container">
-        <div class="animate">
+        <div>
           <a class="pill-btn" href="./index.html">← Back to home</a>
         </div>
 
-        <section class="section-block animate" style="margin-top: 28px;">
-          <h1 class="section-title" style="font-size: 1.4rem;">notes</h1>
+        <section class="section-block" style="margin-top: 28px;" aria-labelledby="notes-page-heading">
+          <div class="section-bar">
+            <h1 id="notes-page-heading" class="section-title" style="font-size: 1.4rem;">notes</h1>
+            <a
+              class="subtle-link"
+              href="https://hardik-sankhla.vercel.app/notes"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              case studies&nbsp;↗
+            </a>
+          </div>
 
           <div class="year-group">
             <h2 class="year-label">2026</h2>
@@ -63,7 +112,7 @@
                 <div class="row-card-main">
                   <div class="row-card-title">Tamper-Evident Telemetry for Isolated Agent Sandboxes</div>
                   <div class="row-card-desc">
-                    Why agent evaluations should rely on external observer telemetry, synthetic canaries, and SHA-256-sealed event logs rather than model self-reports.
+                    2026-09-12 · 3 min read — Why agent evaluations require external ObserverEvaluator instrumentation, registry policy gates, and SHA-256 event seals (plus psutil vs. kernel boundaries).
                   </div>
                 </div>
                 <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -75,7 +124,7 @@
                 <div class="row-card-main">
                   <div class="row-card-title">Outbound-Dial Remote Execution Without Open Inbound Ports</div>
                   <div class="row-card-desc">
-                    Lessons from building relay-connect: trading inbound port 22 exposure and static SSH keys for outbound WebSocket/TLS agents and 15-minute Ed25519 certs.
+                    2026-04-02 · 3 min read — Inverting port 22 exposure in relay-connect with outbound WebSocket/TLS agents, zero key custody, and 15-minute Ed25519 certs.
                   </div>
                 </div>
                 <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -87,7 +136,7 @@
                 <div class="row-card-main">
                   <div class="row-card-title">Correlating Async AI Worker Queues with OpenTelemetry LGTM</div>
                   <div class="row-card-desc">
-                    Operating FastAPI, Celery, RabbitMQ, Redis, and PostgreSQL pipelines in production requires unified trace-to-log correlation across async boundaries.
+                    2026-02-18 · 3 min read — Unifying FastAPI, RabbitMQ, Celery, Redis, and PostgreSQL pipelines through OTLP Collector ingestion into Prometheus, Loki, Tempo, and Pyroscope.
                   </div>
                 </div>
                 <svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -107,12 +156,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>© 2027 · Hardik Sankhla</span>
+          <span>© 2026 Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
           </div>
         </div>
       </div>

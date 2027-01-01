@@ -3,10 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
     <title>Outbound-Dial Remote Execution Without Open Inbound Ports | Hardik Sankhla</title>
     <meta
       name="description"
-      content="Lessons from building relay-connect: trading inbound port 22 exposure and static SSH keys for outbound WebSocket/TLS agents and 15-minute Ed25519 certs."
+      content="Architecture notes from relay-connect: trading port 22 exposure and static SSH keys for outbound WebSocket/TLS agents and 15-minute Ed25519 certs."
+    />
+    <link rel="canonical" href="https://hardik-sankhla.github.io/Hardik-Sankhla/note-relay.html" />
+    <meta property="og:title" content="Outbound-Dial Remote Execution Without Open Inbound Ports" />
+    <meta
+      property="og:description"
+      content="Zero open host ports and ephemeral 15-minute Ed25519 session certificates with relay-connect."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hardik-sankhla.github.io/Hardik-Sankhla/note-relay.html" />
+    <meta
+      property="og:image"
+      content="https://hardik-sankhla.github.io/Hardik-Sankhla/assets/hardik.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/Hardik-Sankhla/favicon.ico" sizes="any" />
+    <link rel="icon" href="/Hardik-Sankhla/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <script>
       (function () {
@@ -14,21 +36,38 @@
           var saved = localStorage.getItem("hs-gp-theme");
           var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "light" ? "#f7f7f5" : "#121316");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./site.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=6" />
+    <script defer src="./site.js?v=6"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href="./index.html">Hardik Sankhla</a>
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link" href="./projects.html">Projects</a>
-          <a class="nav-link active" href="./notes.html">Notes</a>
-          <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <a class="nav-link active" href="./notes.html" aria-current="page">Notes</a>
+          <a
+            class="nav-link"
+            href="https://hardik-sankhla.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portfolio&nbsp;↗
+          </a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -41,38 +80,61 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div class="container">
         <div class="article-wrap">
-          <div class="animate">
+          <div>
             <a class="pill-btn" href="./notes.html">← Back to notes</a>
           </div>
 
-          <p class="article-meta animate">Systems &amp; Security · 3 min read</p>
-          <h1 class="article-title animate">Outbound-Dial Remote Execution Without Open Inbound Ports</h1>
+          <p class="article-meta">Systems &amp; Security · 2026-04-02 · 3 min read</p>
+          <h1 class="article-title">Outbound-Dial Remote Execution Without Open Inbound Ports</h1>
 
-          <article class="article-body animate">
+          <article class="article-body">
             <h2>Inverting the Connection Direction</h2>
             <p>
-              Routine remote deploys and device administration usually assume open inbound ports: expose port 22, track changing IPs, distribute SSH keys across laptops, and wire custom <code>rsync</code> or <code>scp</code> flags per host.
+              Traditional remote administration and deploy scripts assume inbound reachability: open port 22 on every machine, distribute static private keys across developer laptops, and track ephemeral IP addresses or custom <code>rsync</code> flags whenever hosts rotate.
             </p>
             <p>
-              <a href="https://github.com/Hardik-Sankhla/relay-connect" target="_blank" rel="noopener noreferrer">relay-connect</a> flips the connection direction. A lightweight <code>relay-agent</code> running on Linux, macOS, Windows, or Android Termux dials outbound over TLS/WebSockets to a broker relay, leaving zero listening ports exposed on target hosts.
+              <a href="https://github.com/Hardik-Sankhla/relay-connect" target="_blank" rel="noopener noreferrer">relay-connect</a> flips the connection model. Target machines across Linux, macOS, Windows, and Android Termux never bind an exposed listening socket—instead, <code>relay-agent</code> initiates an outbound TLS/WebSocket session to a mediator broker (<code>relay server</code>), leaving host firewalls closed to unsolicited inbound traffic.
             </p>
 
-            <h2>Ephemeral Credentials &amp; Auditability</h2>
+            <h2>Ephemeral Credentials &amp; Zero Key Custody</h2>
             <p>
-              Rather than persisting long-lived passwords or sharing private keys with an intermediary, the broker issues short-lived Ed25519 session certificates with a 15-minute TTL and logs session commands as metadata:
+              Centralizing routing through a mediator makes credential isolation critical: broker compromise must not reveal long-lived SSH keys or static host passwords. Rather than storing credentials, the broker issues short-lived Ed25519 session certificates with a <code>15-min TTL</code> and logs per-session metadata (actor, host tag, timestamp, and command scope).
             </p>
+
+            <div class="code-wrap">
+              <div class="code-label">Three-Process Outbound Relay Flow (QUICKSTART.md)</div>
+              <pre class="code-block"><code># 1. Start mediator broker (routes sessions without storing private keys)
+RELAY_TOKEN=dev-token relay server start --host 0.0.0.0 --port 8765
+
+# 2. Target machine or Termux node dials outbound (zero open inbound ports)
+relay-agent --relay ws://YOUR_HOST_IP:8765 --name my-phone --tags termux
+
+# 3. Client issues ephemeral Ed25519 certs & runs health diagnostics
+relay doctor --relay ws://YOUR_HOST_IP:8765
+relay exec my-phone "uname -a"
+relay deploy ./scripts my-phone</code></pre>
+            </div>
+
+            <h2>Operational Tradeoffs: Mediator Hop vs. Direct Peer Links</h2>
             <ul>
-              <li><code>relay wizard</code> and auto-profile creation remove manual host-file setup.</li>
-              <li><code>relay doctor</code> verifies WebSocket reachability and certificate flows before running deploys.</li>
-              <li>Session certificates expire automatically within 15 minutes, bounding credential exposure.</li>
+              <li><strong>Single audit choke point vs. latency:</strong> traffic traverses the mediator rather than peer-to-peer NAT hole punching, adding a small relay hop while enabling reliable connectivity behind strict carrier NATs without STUN/TURN infrastructure.</li>
+              <li><strong>Pre-1.0 distribution scope:</strong> packaged at <code>v0.1.0</code> (declared <code>Apache-2.0</code>) directly via GitHub source install until PyPI stabilization, with 15-minute cert re-issuance trading convenience against bounded replay exposure.</li>
             </ul>
           </article>
 
-          <div class="article-nav animate">
+          <div class="article-nav">
             <a class="pill-btn" href="./note-sandboxes.html">← Prev: Agent Sandboxes</a>
+            <a
+              class="pill-btn"
+              href="https://hardik-sankhla.vercel.app/systems/relay-connect"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Case study: relay-connect&nbsp;↗
+            </a>
             <a class="pill-btn" href="./note-otel.html">Next: Async Backends &amp; OTel →</a>
           </div>
         </div>
@@ -86,12 +148,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-row">
-          <span>© 2027 · Hardik Sankhla</span>
+          <span>© 2026 Hardik Sankhla</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
-            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">vercel</a>
+            <a href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">portfolio</a>
           </div>
         </div>
       </div>
