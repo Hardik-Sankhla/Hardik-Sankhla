@@ -17,9 +17,14 @@ import { getGitHubTelemetry } from "../lib/github";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: {
+    absolute: "Hardik Sankhla | AI Systems & ML Infrastructure Engineer",
+  },
   description:
     "Hardik Sankhla — Building reliable AI infrastructure, evaluation harnesses, isolated sandboxes, and async backend systems.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default async function HomePage() {
@@ -37,7 +42,7 @@ export default async function HomePage() {
           experienceCompact={career.displayCompact}
           experienceLabel={career.displayLabel}
           systemsCount={FEATURED_SYSTEMS.length}
-          publicReposCount={telemetry.publicReposCount}
+          curatedReposCount={telemetry.publicReposCount}
           certificationsCount={PROFILE_DATA.certifications.length}
         />
         <SystemsSection />

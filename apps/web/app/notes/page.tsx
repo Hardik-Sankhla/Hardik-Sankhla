@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
+import { RichText } from "../../components/RichText";
 import { PROFILE_DATA, TECHNICAL_NOTES } from "../../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Technical Notes & Education",
   description:
     "Engineering notes on isolated agent sandboxes, zero-inbound-port remote tooling, async AI backends, and academic credentials.",
+  alternates: {
+    canonical: "/notes",
+  },
 };
 
 export default function NotesIndexPage() {
@@ -20,11 +24,15 @@ export default function NotesIndexPage() {
         <section className="hero" style={{ paddingBottom: 40 }}>
           <div className="container">
             <p className="hero-kicker">Writing &amp; Credentials</p>
-            <h1 className="hero-title" style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)" }}>
+            <h1
+              className="hero-title"
+              style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)" }}
+            >
               Technical Notes &amp; Academic Focus
             </h1>
             <p className="hero-summary">
-              Practical architecture notes distilled from sandbox evaluation, remote infrastructure, and async observability work.
+              Practical architecture write-ups grounded in sandbox telemetry,
+              outbound-dial transport, and OpenTelemetry collector design.
             </p>
           </div>
         </section>
@@ -36,7 +44,9 @@ export default function NotesIndexPage() {
                 <p className="eyebrow">01 / Engineering Notes</p>
                 <h2>Architecture Write-Ups</h2>
               </div>
-              <span className="section-meta">0{TECHNICAL_NOTES.length} notes</span>
+              <span className="section-meta">
+                {String(TECHNICAL_NOTES.length).padStart(2, "0")} notes
+              </span>
             </div>
 
             <div className="grid-3">
@@ -44,7 +54,7 @@ export default function NotesIndexPage() {
                 <article key={note.slug} className="card">
                   <div className="card-head">
                     <span className="card-code">
-                      {note.code} · {note.category}
+                      {note.code} · {note.publishedAt}
                     </span>
                     <span className="badge">{note.readingTime}</span>
                   </div>
@@ -52,12 +62,22 @@ export default function NotesIndexPage() {
                     <h3 className="card-title" style={{ fontSize: "1.1rem" }}>
                       {note.title}
                     </h3>
-                    <p className="card-subtitle">{note.summary}</p>
+                    <p className="card-subtitle">
+                      <RichText text={note.summary} />
+                    </p>
                   </div>
                   <div className="card-links">
                     <Link href={`/notes/${note.slug}`} className="text-link">
                       Read Note →
                     </Link>
+                    {note.relatedSystem ? (
+                      <Link
+                        href={`/systems/${note.relatedSystem.slug}`}
+                        className="text-link"
+                      >
+                        {note.relatedSystem.name} ↗
+                      </Link>
+                    ) : null}
                   </div>
                 </article>
               ))}
@@ -94,12 +114,13 @@ export default function NotesIndexPage() {
               <div className="card">
                 <div className="card-head">
                   <span className="card-code">CERTIFICATIONS</span>
-                  <span className="badge">{certifications.length} verified</span>
+                  <span className="badge">{certifications.length} OCI creds</span>
                 </div>
                 <div>
                   <h2 className="card-title">Oracle Cloud Infrastructure</h2>
                   <p className="card-subtitle">
-                    Verified certifications across Generative AI, Vector Search, and Data Foundations.
+                    Credentials across Generative AI, Vector Search, and Data
+                    Foundations.
                   </p>
                 </div>
                 <ul className="spec-list">

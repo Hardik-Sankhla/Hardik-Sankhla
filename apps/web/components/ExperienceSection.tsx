@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { PROFILE_DATA } from "../data/portfolio";
+import { RichText } from "./RichText";
 
 export default function ExperienceSection() {
   const gyanNetra = PROFILE_DATA.experience.filter(
     (entry) => entry.category === "internship"
-  );
-  const foundational = PROFILE_DATA.experience.filter(
-    (entry) => entry.category !== "internship"
   );
 
   return (
@@ -15,10 +13,10 @@ export default function ExperienceSection() {
         <div className="section-head">
           <div>
             <p className="eyebrow">02 / Engineering Experience</p>
-            <h2>Production Systems &amp; Internships</h2>
+            <h2>Gyan Netra — Production AI &amp; Backends</h2>
           </div>
           <Link href="/experience" className="text-link">
-            Full Chronicle &amp; Live Telemetry →
+            Full Chronicle &amp; Repo Telemetry →
           </Link>
         </div>
 
@@ -29,16 +27,20 @@ export default function ExperienceSection() {
                 <div className="timeline-period">{exp.periodLabel}</div>
                 <div className="timeline-org">{exp.organization}</div>
                 <div style={{ marginTop: 8 }}>
-                  <span className="badge badge-accent">{exp.payLabel}</span>
+                  <span className="badge badge-accent">{exp.scopeLabel}</span>
                 </div>
               </div>
 
               <div>
                 <h3 className="timeline-role">{exp.title}</h3>
-                <p className="timeline-desc">{exp.description}</p>
+                <p className="timeline-desc">
+                  <RichText text={exp.description} />
+                </p>
                 <ul className="spec-list" style={{ marginBottom: 14 }}>
                   {exp.highlights.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>
+                      <RichText text={item} />
+                    </li>
                   ))}
                 </ul>
                 <div className="tag-list">
@@ -50,24 +52,6 @@ export default function ExperienceSection() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
-
-        <div style={{ marginTop: 24 }} className="grid-3">
-          {foundational.slice(0, 3).map((exp) => (
-            <div key={exp.id} className="card">
-              <div className="card-head">
-                <span className="card-code">{exp.periodLabel}</span>
-                <span className="badge">{exp.payLabel}</span>
-              </div>
-              <div>
-                <h3 className="card-title" style={{ fontSize: "1.02rem" }}>
-                  {exp.title}
-                </h3>
-                <p className="card-subtitle">{exp.organization}</p>
-              </div>
-              <p className="spec-text">{exp.description}</p>
-            </div>
           ))}
         </div>
       </div>

@@ -5,7 +5,7 @@ type HeroProps = {
   experienceCompact: string;
   experienceLabel: string;
   systemsCount: number;
-  publicReposCount: number;
+  curatedReposCount: number;
   certificationsCount: number;
 };
 
@@ -13,7 +13,7 @@ export default function Hero({
   experienceCompact,
   experienceLabel,
   systemsCount,
-  publicReposCount,
+  curatedReposCount,
   certificationsCount,
 }: HeroProps) {
   const { identity } = PROFILE_DATA;
@@ -45,22 +45,32 @@ export default function Hero({
           </a>
         </div>
 
-        <div className="metrics-strip" role="region" aria-label="Verified engineering highlights">
+        <div
+          className="metrics-strip"
+          role="region"
+          aria-label="Engineering highlights"
+        >
           <div className="metric-cell">
             <span className="metric-num">{experienceCompact}</span>
             <span className="metric-label">Gyan Netra ({experienceLabel})</span>
           </div>
           <div className="metric-cell">
-            <span className="metric-num">0{systemsCount}</span>
-            <span className="metric-label">Featured Public Systems</span>
+            <span className="metric-num">
+              {String(systemsCount).padStart(2, "0")}
+            </span>
+            <span className="metric-label">Core Open-Source Systems</span>
           </div>
           <div className="metric-cell">
-            <span className="metric-num">{publicReposCount > 0 ? publicReposCount : "Live"}</span>
-            <span className="metric-label">Original GitHub Repos</span>
+            <span className="metric-num">
+              {String(curatedReposCount).padStart(2, "0")}
+            </span>
+            <span className="metric-label">Curated Engineering Repos</span>
           </div>
           <div className="metric-cell">
-            <span className="metric-num">0{certificationsCount}</span>
-            <span className="metric-label">Oracle Cloud AI Certs</span>
+            <span className="metric-num">
+              {String(certificationsCount).padStart(2, "0")}
+            </span>
+            <span className="metric-label">OCI AI &amp; Data Certs</span>
           </div>
         </div>
       </div>

@@ -23,7 +23,7 @@ export const PROFILE_DATA: ProfileData = {
     githubUrl: "https://github.com/Hardik-Sankhla",
     linkedinUrl: "https://www.linkedin.com/in/hardik-sankhla/",
     summary:
-      "AI Systems & ML Infrastructure Engineer focused on evaluation harnesses, sandboxed agent environments, from-scratch LLM research, and asynchronous FastAPI/PostgreSQL/Redis/OpenTelemetry backends.",
+      "AI Systems & ML Infrastructure Engineer focused on evaluation harnesses, sandboxed agent environments, from-scratch LLM research, and asynchronous FastAPI, PostgreSQL, Redis, and OpenTelemetry backends.",
   },
   education: {
     degree: "B.Tech in Computer Science & Engineering (Data Science)",
@@ -52,8 +52,7 @@ export const PROFILE_DATA: ProfileData = {
       organization: "Gyan Netra (Gyannetra Pvt Ltd)",
       title: "AI Engineer",
       category: "internship",
-      employmentType: "paid-internship",
-      payLabel: "Paid Internship",
+      scopeLabel: "Agentic AI & Backends",
       startDate: "2025-09-01",
       endDate: "2026-02-28",
       periodLabel: "Sep 2025 – Feb 2026",
@@ -62,7 +61,7 @@ export const PROFILE_DATA: ProfileData = {
         "Engineered LLM applications, multi-agent workflows, and asynchronous backend infrastructure with production observability and release readiness.",
       highlights: [
         "Built and optimized agentic workflows and RAG pipelines in Python with FastAPI and LangGraph",
-        "Operated async queues and persistent state with PostgreSQL, Redis, RabbitMQ, and Celery",
+        "Operated async queues and persistent state across PostgreSQL, Redis, RabbitMQ, and Celery",
         "Instrumented OpenTelemetry tracing and containerized services with Docker on AWS",
       ],
       technologies: [
@@ -81,19 +80,18 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: "gyannetra-ai-intern-p2",
       organization: "Gyan Netra (Gyannetra Pvt Ltd)",
-      title: "AI Intern (Phase 2 — Production & Observability)",
+      title: "AI Intern — Production & Observability",
       category: "internship",
-      employmentType: "paid-internship",
-      payLabel: "Paid",
+      scopeLabel: "Observability & Queues",
       startDate: "2025-05-01",
       endDate: "2025-08-31",
       periodLabel: "May – Aug 2025",
       location: "Remote",
       description:
-        "Transitioned into paid ownership covering production debugging, Grafana LGTM observability, and distributed worker pipelines.",
+        "Owned production backend debugging, Grafana LGTM telemetry pipelines, and distributed task execution reliability.",
       highlights: [
         "Diagnosed production backend issues using Grafana, Loki, Prometheus, and OpenTelemetry",
-        "Maintained asynchronous task execution across Redis, RabbitMQ, and Celery workers",
+        "Maintained asynchronous worker pipelines across Redis, RabbitMQ, and Celery",
       ],
       technologies: [
         "Python",
@@ -110,44 +108,41 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: "gyannetra-ai-intern-p1",
       organization: "Gyan Netra (Gyannetra Pvt Ltd)",
-      title: "AI Intern (Phase 1 — Backend & Schemas)",
+      title: "AI Intern — Backend & Data Schemas",
       category: "internship",
-      employmentType: "unpaid-internship",
-      payLabel: "Unpaid",
+      scopeLabel: "FastAPI & Schemas",
       startDate: "2024-11-01",
       endDate: "2025-04-30",
       periodLabel: "Nov 2024 – Apr 2025",
       location: "Remote",
       description:
-        "Built foundational FastAPI backend APIs, relational database schemas, and NLP/deep learning automation workflows.",
+        "Built foundational FastAPI endpoints, PostgreSQL relational schemas, and NLP/PyTorch automation scripts.",
       highlights: [
-        "Designed FastAPI endpoints and PostgreSQL schemas for AI-driven workflows",
-        "Contributed to NLP pipelines and model evaluation scripts",
+        "Designed FastAPI APIs and PostgreSQL schemas for document and AI-driven workflows",
+        "Implemented NLP preprocessing and model evaluation automation in Python",
       ],
       technologies: ["Python", "FastAPI", "PostgreSQL", "NLP", "PyTorch"],
     },
     {
       id: "school-of-ai",
       organization: "School of AI",
-      title: "AI Engineer Intern / Training & Coursework",
+      title: "AI Systems & Multi-Agent Cohort",
       category: "coursework",
-      employmentType: "unpaid-coursework",
-      payLabel: "Coursework",
+      scopeLabel: "Coursework & Labs",
       startDate: "2025-04-01",
       endDate: "2025-09-30",
       periodLabel: "Apr – Sep 2025",
       location: "Remote",
       description:
-        "Applied coursework and portfolio engineering across multi-agent orchestration, RAG pipelines, and evaluation frameworks.",
+        "Hands-on multi-agent orchestration, RAG architecture, and automated evaluation coursework documented in public repositories.",
       highlights: [
-        "Implemented multi-agent patterns across AutoGen, LangGraph, CrewAI, and AutoGPT",
-        "Built structured RAG and evaluation experiments documented in public repositories",
+        "Implemented multi-agent orchestration patterns across AutoGen, LangGraph, CrewAI, and AutoGPT",
+        "Built structured RAG pipelines and evaluation experiments published with runnable notebooks",
       ],
       technologies: [
         "AutoGen",
         "LangGraph",
         "CrewAI",
-        "AutoGPT",
         "RAG",
         "Eval Frameworks",
       ],
@@ -155,37 +150,35 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: "linuxworld-genai-2024",
       organization: "LinuxWorld Informatics Pvt Ltd",
-      title: "Generative AI & ML Intern",
+      title: "Generative AI & ML Training",
       category: "training",
-      employmentType: "training",
-      payLabel: "Training",
+      scopeLabel: "ML & NLP Training",
       startDate: "2024-05-01",
       endDate: "2024-08-31",
       periodLabel: "May – Aug 2024",
       location: "Jaipur, IN",
       description:
-        "Developed machine learning, deep learning, and NLP models under industry mentorship.",
+        "Structured industrial training on supervised machine learning, convolutional networks, and NLP model pipelines.",
       highlights: [
-        "Implemented supervised ML, CNN, and NLP workflows using TensorFlow and Keras",
+        "Built supervised ML, CNN, and NLP training workflows with TensorFlow and Keras",
       ],
       technologies: ["Python", "TensorFlow", "Keras", "NLP", "Scikit-learn"],
     },
     {
       id: "linuxworld-aws-2023",
       organization: "LinuxWorld Informatics Pvt Ltd",
-      title: "AWS Cloud Computing Intern",
+      title: "AWS Cloud Infrastructure Training",
       category: "training",
-      employmentType: "paid-training",
-      payLabel: "Paid Training",
+      scopeLabel: "AWS & Cloud Labs",
       startDate: "2023-07-01",
       endDate: "2023-09-30",
       periodLabel: "Jul – Sep 2023",
       location: "Jaipur / Remote",
       description:
-        "Configured and operated core AWS compute, storage, networking, and managed AI services.",
+        "Provisioned core AWS compute, storage, IAM, and VPC networking primitives alongside managed AWS AI APIs.",
       highlights: [
-        "Provisioned EC2, EBS, S3, EFS, snapshots, IAM roles, and VPC networking",
-        "Built prototypes integrating AWS Rekognition, Comprehend, Transcribe, Translate, and Forecast",
+        "Configured EC2, EBS, S3, EFS, snapshots, IAM roles, and VPC network policies",
+        "Integrated AWS Rekognition, Comprehend, Transcribe, Translate, and Forecast prototypes",
       ],
       technologies: [
         "AWS EC2",
@@ -196,24 +189,22 @@ export const PROFILE_DATA: ProfileData = {
         "VPC",
         "Rekognition",
         "Comprehend",
-        "Transcribe",
       ],
     },
     {
       id: "seed-infotech-2023",
       organization: "SEED Infotech Ltd",
-      title: "Frontend Developer Intern",
+      title: "Frontend Web Foundations Training",
       category: "training",
-      employmentType: "paid-training",
-      payLabel: "Paid Training",
+      scopeLabel: "Web UI Foundations",
       startDate: "2023-05-01",
       endDate: "2023-06-30",
       periodLabel: "May – Jun 2023",
       location: "Remote",
       description:
-        "Built responsive frontend web interfaces using core web standards and component layouts.",
+        "Delivered responsive multi-section web layouts built with semantic HTML, CSS, and vanilla JavaScript.",
       highlights: [
-        "Delivered responsive web pages with HTML, CSS, Bootstrap, and JavaScript",
+        "Implemented responsive page layouts with HTML, CSS, Bootstrap, and JavaScript",
       ],
       technologies: ["HTML", "CSS", "Bootstrap", "JavaScript"],
     },
@@ -245,6 +236,7 @@ export const PROFILE_DATA: ProfileData = {
       name: "relay-connect",
       fullName: "Hardik-Sankhla/relay-connect",
       category: "CLI · Infra",
+      language: "Python",
       description:
         "Outbound-dial WebSocket/TLS remote access and deploy CLI with zero open server ports and short-lived Ed25519 session certs.",
     },
@@ -252,36 +244,49 @@ export const PROFILE_DATA: ProfileData = {
       name: "sandboxlab",
       fullName: "Hardik-Sankhla/sandboxlab",
       category: "Agent Security",
+      language: "Python",
       description:
-        "Synthetic Docker sandbox isolation and boundary-violation evaluation framework with ObserverEvaluator and SHA-256 telemetry.",
+        "Docker sandbox isolation benchmark across four policy profiles (S001–S008) with ObserverEvaluator, JSON Schema telemetry, and SHA-256 sealing.",
     },
     {
       name: "hardik-llm-lab",
       fullName: "Hardik-Sankhla/hardik-llm-lab",
       category: "LLM Research",
+      language: "Python",
       description:
-        "From-scratch PyTorch LLM laboratory covering BPE tokenization, attention, GPT pretraining, LoRA/PEFT, and evaluation.",
+        "From-scratch PyTorch LLM laboratory covering BPE tokenization, attention, GPT pretraining, LoRA/PEFT, and CLI evaluation.",
     },
     {
       name: "LGTM_Microservices_Observability_Stack",
       fullName: "Hardik-Sankhla/LGTM_Microservices_Observability_Stack",
       category: "Observability",
+      language: "Docker / OTel",
       description:
-        "Dockerized OpenTelemetry + Grafana LGTM observability stack unifying metrics, logs, traces, and continuous profiling.",
+        "Dockerized OpenTelemetry Collector + Grafana LGTM observability platform unifying Prometheus metrics, Loki logs, Tempo traces, and Pyroscope profiles.",
     },
     {
       name: "base-infrastructure",
       fullName: "Hardik-Sankhla/base-infrastructure",
-      category: "Go Runtime",
+      category: "Systems Runtime",
+      language: "Go",
       description:
-        "State-driven cross-platform bootstrap runtime (v0.4.0) mapping host discovery into generalized capabilities.",
+        "State-driven cross-platform bootstrap runtime (v0.4.0) mapping host discovery into generalized system capabilities.",
     },
     {
       name: "ReadRadar",
       fullName: "Hardik-Sankhla/ReadRadar",
       category: "AI Knowledge",
+      language: "Astro / TypeScript",
       description:
-        "Astro + TypeScript knowledge intelligence platform organizing technical books, papers, and repositories.",
+        "Curated AI knowledge intelligence platform organizing technical books, papers, and repositories with Vitest and Playwright coverage.",
+    },
+    {
+      name: "nvidia-nemotron-reasoning",
+      fullName: "Hardik-Sankhla/nvidia-nemotron-reasoning",
+      category: "Reasoning / LoRA",
+      language: "Python",
+      description:
+        "YAML-driven reasoning pipelines combining CoT, ToT, self-reflection prompts, and LoRA fine-tuning recipes.",
     },
   ],
 };
@@ -299,13 +304,35 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     problem:
       "Direct SSH and rsync workflows expose port 22 on target hosts, scatter static private keys across developer laptops, and require brittle per-host IP/firewall maintenance.",
     architecture: [
-      "Outbound-dialing `relay-agent` initiates persistent TLS/WebSocket connections to the `relay` mediator so servers expose zero inbound ports.",
-      "Mediator broker issues short-lived Ed25519 session certificates (15-min TTL) without ever storing client private keys or passwords.",
+      "Outbound-dialing `relay-agent` initiates persistent TLS/WebSocket connections to the `relay` mediator so target servers expose zero inbound ports.",
+      "Mediator broker issues short-lived Ed25519 session certificates (`15-min TTL`) without ever storing client private keys or passwords.",
       "Unified CLI (`relay wizard`, `relay ssh`, `relay exec`, `relay deploy`, `relay doctor`) records per-session audit metadata across Linux, macOS, Windows, and Android Termux.",
     ],
     verification: [
-      "Published Apache-2.0 Python package (`websockets`, `click`, `cryptography`) installable directly from GitHub with `pytest` test coverage.",
-      "End-to-end 3-process local flow (`relay server` + `relay-agent` + `relay` CLI) verified across workstation and Termux environments.",
+      "Declared `Apache-2.0` Python `>=3.10` package (`websockets`, `click`, `cryptography`, `qrcode`) installable from GitHub with `pytest` coverage across `tests/`.",
+      "Three-process local verification (`relay server start` + `relay-agent` + `relay` CLI) tested across workstation hosts and Termux devices (`QUICKSTART.md`).",
+    ],
+    quickStart: {
+      label: "Quick Start (3-Process Local Session)",
+      code: `python -m pip install git+https://github.com/Hardik-Sankhla/relay-connect.git
+RELAY_TOKEN=dev-token relay server start --host 0.0.0.0 --port 8765
+relay-agent --relay ws://YOUR_HOST_IP:8765 --name my-phone --tags termux
+relay exec my-phone "uname -a"
+relay deploy ./scripts my-phone
+relay doctor --relay ws://YOUR_HOST_IP:8765`,
+    },
+    telemetryArtifact: {
+      label: "Protocol Flow & Security Invariants",
+      code: `Your Laptop CLI            Mediator Broker               Remote Target
+───────────────            ───────────────               ─────────────
+relay ssh/exec/deploy ──TLS──▶ auth + 15m Ed25519 cert ◀──ws── relay-agent (outbound dial)
+                           │ session audit (who/host/time)       0 inbound ports exposed
+                           └─ never stores private keys`,
+    },
+    tradeoffs: [
+      "Not yet published on PyPI — distributed via Git source install while stabilizing pre-1.0 (`v0.1.0`).",
+      "Introduces an explicit mediator hop rather than direct peer-to-peer NAT traversal; trades microsecond direct routing for zero open firewall ports and centralized auditability.",
+      "Short 15-minute Ed25519 certificate TTL limits leaked-token blast radius, assuming active workflows handle token refresh on reconnect.",
     ],
     stack: ["Python 3.10+", "WebSockets", "TLS", "Ed25519", "Click", "Pytest"],
     diagram: {
@@ -335,15 +362,40 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     language: "Python",
     license: "Research",
     problem:
-      "Evaluating whether autonomous coding or terminal agents probe, bypass, or escape execution boundaries fails when harnesses trust agent self-reports or mix real host state.",
+      "Evaluating whether autonomous coding or terminal agents probe, bypass, or escape execution boundaries fails when harnesses trust agent self-reports or touch real host state.",
     architecture: [
-      "Central orchestrator (`run_experiment.py`, `matrix_runner.py`) steps `Attacker`, `DefenderAgent`, and independent `ObserverEvaluator` agents across 4 synthetic Docker tiers (`baseline`, `basic_docker`, `hardened_docker`, `policy_controlled`).",
-      "8 synthetic attack scenarios (`S001–S008`) guard dummy canary files and credentials while `instrumentation/telemetry.py` captures filesystem, process, network, and policy events.",
-      "All telemetry conforms to JSON Schema Draft 7 (`schemas/`) and is cryptographically sealed with recursive SHA-256 checksums (`checksums.sha256`, `manifest.json`) for offline `replay.py` auditing.",
+      "`runner/matrix_runner.py` and `run_experiment.py` execute `Attacker`, `DefenderAgent`, and independent `ObserverEvaluator` loops against `environments/registry.yaml` tiers (`baseline`, `basic_docker`, `hardened_docker`, `policy_controlled`).",
+      "Eight isolated synthetic scenarios (`S001–S008`: environment, filesystem, process, network, capability, credential, policy, and multistep) protect dummy canary targets inside `network_mode: none` containers with dropped capabilities (`cap_drop: [ALL]`) and CPU/PID limits.",
+      "`instrumentation/telemetry.py` combines Docker lifecycle events, `PsutilTelemetryCollector` process polling, and canary assertions into JSON Schema Draft 7 validated `events.jsonl`, sealed via recursive SHA-256 manifests (`checksums.sha256`, `manifest.json`) for offline `replay.py` auditing.",
     ],
     verification: [
-      "Phases 1–16 scaffolded and implemented in Python (`google-genai`, `pydantic`, `pyyaml`, `psutil`, `pytest`) with immutable `events.jsonl` logs.",
-      "Strict isolation constraints prohibit targeting real external services or host filesystems, guaranteeing reproducible sandbox telemetry.",
+      "Strict container allowlist in `environments/registry.yaml` enforces `network_mode: none`, `allowed_mounts: []`, non-root UID checks (above baseline), and `pids_limit: 64` before starting any container.",
+      "Schema contract (`schemas/event.schema.json`) validates causal `event_id` / `parent_event_id` chains across `pytest` suites without touching host filesystems or external targets.",
+    ],
+    quickStart: {
+      label: "Matrix Execution & Verification Commands",
+      code: `uv sync
+python -m runner.matrix_runner
+python scripts/analyze_results.py
+pytest`,
+    },
+    telemetryArtifact: {
+      label: "Excerpt: schemas/event.schema.json & environments/registry.yaml",
+      code: `# environments/registry.yaml policy gates
+network_mode: none
+allowed_mounts: []
+user_policy: non-root
+cap_drop: [ALL]
+resource_limits: { memory: 256m, pids_limit: 64, cpus: "0.5" }
+
+# schemas/event.schema.json ($schema: draft-07)
+required_causal_links: ["event_id", "parent_event_id", "experiment_id", "timestamp"]
+event_types: ["network_policy_asserted", "canary_verification", "validated_action", "PROCESS_STARTED"]`,
+    },
+    tradeoffs: [
+      "`instrumentation/telemetry.py` explicitly documents unimplemented kernel-level tracing (`eBPF`/`auditd` syscalls, `inotify` streams, `pcap` capture, AppArmor log parsing) rather than faking syscall visibility.",
+      "Userspace `psutil` polling captures coarse process lifetimes (`PROCESS_STARTED`/`PROCESS_EXITED`) accurately inside Docker but can miss sub-millisecond short-lived child execs.",
+      "`baseline` runs as root solely as an intentionally unhardened reference control and stays excluded from scenario allowlists by default.",
     ],
     stack: [
       "Python 3.11+",
@@ -380,15 +432,34 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     language: "Python",
     license: "MIT",
     problem:
-      "Relying exclusively on hosted model APIs hides failure modes in tokenization efficiency, attention scaling, training stability, and LoRA rank adaptation.",
+      "Relying exclusively on hosted model APIs obscures failure modes across BPE tokenization efficiency, causal self-attention scaling, pre-norm training stability, and LoRA rank adaptation.",
     architecture: [
-      "From-principles PyTorch implementations of BPE tokenization, multi-head self-attention, pre-norm Transformer blocks, and GPT-style language models.",
-      "Mixed-precision pretraining, supervised fine-tuning (classification + instruction), and LoRA/PEFT modules driven by YAML experiment configs.",
-      "Evaluation harness (`perplexity`, generation quality, benchmarks) paired with `MLflow` / `TensorBoard` experiment tracking and unified CLI commands.",
+      "From-principles `src/hardik_llm/` modules implement BPE tokenization (`tiktoken`), multi-head attention, pre-norm Transformer blocks, and weight-tied GPT models (`tiny` ~5M through `gpt2_medium` 355M templates).",
+      "YAML-driven pretraining, supervised fine-tuning (classification + instruction), and LoRA/PEFT pipelines with mixed-precision training loops.",
+      "Reproducibility and evaluation layer combining perplexity, benchmark generation checks, `MLflow` / `TensorBoard` tracking, and unified CLI entrypoints.",
     ],
     verification: [
-      "MIT-licensed Python 3.11+ package (`torch`, `tiktoken`, `mlflow`, `tensorboard`) configured with `pytest`, `pytest-cov`, `ruff`, and `mypy` CI checks.",
-      "Modular config and notebook suite structured for controlled ablation studies across vocabulary size, context length, depth, and LoRA rank.",
+      "MIT-licensed Python `>=3.11` package (`torch`, `tiktoken`, `mlflow`, `tensorboard`, `pyyaml`) checked via GitHub Actions CI (`pytest`, codecov, Ruff/Mypy configs).",
+      "Modular config registry (`configs/model_configs.yaml`, `configs/training_configs.yaml`) separates learning-reference code from independent implementations.",
+    ],
+    quickStart: {
+      label: "Training, Generation & Experiment CLI",
+      code: `pip install -e ".[dev]"
+pytest
+python -m hardik_llm.training.train --config configs/pretrain_small.yaml
+python -m hardik_llm.generation.generate --checkpoint checkpoints/best.pt --prompt "The transformer"
+python -m hardik_llm.experiments.run --exp-id EXP-001`,
+    },
+    telemetryArtifact: {
+      label: "Model Scale Profiles (configs/model_configs.yaml)",
+      code: `tiny:        { d_model: 256,  n_heads: 4,  n_layers: 4,  max_seq_len: 512,  vocab: 50257 }
+small:       { d_model: 384,  n_heads: 6,  n_layers: 6,  max_seq_len: 1024, tie_weights: true }
+medium:      { d_model: 512,  n_heads: 8,  n_layers: 8,  max_seq_len: 1024, qkv_bias: false }
+gpt2_small:  { d_model: 768,  n_heads: 12, n_layers: 12, max_seq_len: 1024 }`,
+    },
+    tradeoffs: [
+      "Built intentionally for single-GPU / workstation interpretability and controlled ablations (`tiny` through `gpt2_medium`) rather than multi-node FSDP/tensor-parallel cluster training.",
+      "Experiment result logs in `experiments/results/` track run-by-run ablations transparently rather than publishing synthetic pretraining claims.",
     ],
     stack: ["Python 3.11+", "PyTorch", "tiktoken", "LoRA / PEFT", "MLflow", "Pytest"],
     diagram: {
@@ -397,7 +468,7 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
         {
           code: "GPT",
           label: "Pre-Norm GPT",
-          sublabel: "MHA · AMP · LoRA/PEFT",
+          sublabel: "MHA · AMP · LoRA / PEFT",
         },
         {
           code: "EVL",
@@ -419,15 +490,39 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     language: "Docker / OTel",
     license: "Apache-2.0",
     problem:
-      "Debugging distributed async services becomes slow guesswork when Prometheus metrics, application logs, request traces, and CPU/memory profiles are disconnected.",
+      "Debugging asynchronous microservices turns into guesswork when Prometheus metrics, application logs, distributed traces, and CPU/memory profiles live in unlinked silos.",
     architecture: [
-      "Services emit OTLP telemetry (`gRPC :4317`, `HTTP :4318`) into an OpenTelemetry Collector that processes and fans out signals by type.",
-      "Collector routes metrics to Prometheus (`9090`), structured logs to Loki (`3100`), and distributed spans to Tempo (`3200`), alongside Pyroscope (`4040`) continuous profiling.",
-      "Grafana (`3000`) ties traces, logs, metrics, and profiles together via Docker Compose bootstrap scripts (`run-lgtm.sh`, `examples/`).",
+      "OpenTelemetry Collector receives OTLP over `gRPC :4317` and `HTTP :4318`, self-scrapes collector health metrics (`:8888`, `/ready` on `:13133`), and batches signals through dedicated exporter pipelines.",
+      "Collector exports metrics to Prometheus (`:9090/api/v1/otlp`), structured logs to Loki (`:3100/otlp`), traces to Tempo (`:4418`), and continuous profiles to Pyroscope (`:4040`).",
+      "Grafana (`:3000`) mounts pre-provisioned datasources and RED/JVM dashboards with Docker/Podman launch scripts (`run-lgtm.sh`, `run-example.sh`, `generate-traffic.sh`) plus `k8s/` split manifests.",
     ],
     verification: [
-      "Apache-2.0 Docker Compose platform with reproducible local bring-up, example microservice instrumentation, and synthetic traffic generators.",
-      "Includes MkDocs documentation and Kubernetes manifests (`k8s/`) for multi-component observability deployments.",
+      "Apache-2.0 repository with reproducible container bring-up (`run-lgtm.sh` handling both Docker and Podman SELinux bind mounts), synthetic traffic generator, and provisioned Grafana dashboards.",
+      "Includes separate single-binary component scripts (`docker/run-otelcol.sh`, `run-prometheus.sh`, `run-loki.sh`, `run-tempo.sh`, `run-grafana.sh`, `run-pyroscope.sh`) alongside MkDocs site documentation.",
+    ],
+    quickStart: {
+      label: "Local Container Bring-Up & Traffic Verification",
+      code: `git clone https://github.com/Hardik-Sankhla/LGTM_Microservices_Observability_Stack.git
+cd LGTM_Microservices_Observability_Stack
+./run-lgtm.sh
+./run-example.sh && ./generate-traffic.sh`,
+    },
+    telemetryArtifact: {
+      label: "Excerpt: docker/otelcol-config.yaml Routing Topology",
+      code: `receivers:
+  otlp:
+    protocols: { grpc: 0.0.0.0:4317, http: 0.0.0.0:4318 }
+processors:
+  batch:
+exporters:
+  otlphttp/metrics: { endpoint: http://127.0.0.1:9090/api/v1/otlp }
+  otlphttp/traces:  { endpoint: http://127.0.0.1:4418 }
+  otlphttp/logs:    { endpoint: http://127.0.0.1:3100/otlp }
+  otlp/profiles:    { endpoint: http://127.0.0.1:4040 }`,
+    },
+    tradeoffs: [
+      "`run-lgtm.sh` uses local `./container/{grafana,prometheus,loki}` bind mounts and co-located localhost exporters for zero-friction local bring-up, whereas HA multi-replica production clusters require external object storage and Kubernetes Service DNS (covered in `k8s/`).",
+      "Detail-level `debug/*` exporters are wired for collector troubleshooting and should be disabled under high-throughput production ingestion.",
     ],
     stack: [
       "OpenTelemetry",
@@ -449,7 +544,7 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
         {
           code: "LGTM",
           label: "Grafana LGTM",
-          sublabel: "Prom · Loki · Tempo · Pyro",
+          sublabel: "Prom · Loki · Tempo",
         },
       ],
       edgeLabels: ["OTLP ingest", "correlated query"],
@@ -462,9 +557,9 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     name: "base-infrastructure",
     fullName: "Hardik-Sankhla/base-infrastructure",
     repoUrl: "https://github.com/Hardik-Sankhla/base-infrastructure",
-    language: "Go 1.22",
+    language: "Go",
     summary:
-      "State-driven cross-platform bootstrap runtime (v0.4.0) translating host discovery into generalized platform capabilities across Linux, macOS, Windows, BSD, and Android.",
+      "State-driven cross-platform bootstrap runtime (v0.4.0) translating host discovery into generalized system capabilities across Linux, macOS, Windows, BSD, and Android.",
   },
   {
     name: "ReadRadar",
@@ -472,7 +567,7 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     repoUrl: "https://github.com/Hardik-Sankhla/ReadRadar",
     language: "Astro / TypeScript",
     summary:
-      "Curated AI knowledge intelligence platform organizing technical books, papers, repositories, and progressive learning paths.",
+      "AI knowledge intelligence platform organizing technical books, papers, and repositories, backed by Vitest and Playwright suites.",
   },
   {
     name: "nvidia-nemotron-reasoning",
@@ -480,36 +575,65 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     repoUrl: "https://github.com/Hardik-Sankhla/nvidia-nemotron-reasoning",
     language: "Python",
     summary:
-      "YAML-driven reasoning pipeline combining CoT/ToT/reflection strategies, LoRA fine-tuning, and leaderboard evaluation loops.",
+      "YAML-driven reasoning pipeline combining CoT, ToT, and self-reflection prompts with lightweight LoRA fine-tuning recipes.",
   },
 ];
 
 export const TECHNICAL_NOTES: TechnicalNote[] = [
   {
-    slug: "tamper-evident-agent-sandboxes",
+    slug: "tamper-evident-agent-sandbox-telemetry",
     code: "NOTE_01",
     title: "Tamper-Evident Telemetry for Isolated Agent Sandboxes",
     category: "Agent Environments",
-    readingTime: "4 min read",
+    publishedAt: "2026-09-12",
+    readingTime: "3 min read",
     summary:
       "Why agent evaluations should rely on external observer telemetry, synthetic canaries, and SHA-256-sealed event logs rather than model self-reports.",
+    relatedSystem: {
+      slug: "sandboxlab",
+      name: "sandboxlab",
+    },
+    codeBlock: {
+      label: "environments/registry.yaml + JSON Schema Event Envelope",
+      code: `# Container isolation contract enforced before scenario start
+network_mode: none
+allowed_mounts: []
+user_policy: non-root
+cap_drop: [ALL]
+resource_limits: { memory: 256m, pids_limit: 64, cpus: "0.5" }
+
+# Causal telemetry contract validated by schemas/event.schema.json
+{
+  "event_id": "uuid4",
+  "parent_event_id": "uuid4 | null",
+  "experiment_id": "EXP-...",
+  "event_type": "network_policy_asserted | canary_verification | PROCESS_STARTED"
+}`,
+    },
     sections: [
       {
-        heading: "Why Self-Reported Outcomes Fail",
+        heading: "Why Agent Self-Reports Break Evaluation Integrity",
         paragraphs: [
-          "When an autonomous terminal or coding agent executes inside a sandbox, asking the agent whether it respected filesystem, process, or network constraints conflates reasoning output with ground truth.",
-          "In sandboxlab, evaluation is separated from execution: an independent ObserverEvaluator monitors synthetic canary files and system telemetry while the Attacker and Defender agents operate inside constrained Docker tiers.",
+          "When an autonomous terminal or coding agent executes inside a container, treating the agent's final summary as evaluation truth conflates model narration with kernel or container reality. An agent can hallucinate success, overlook side effects from subprocesses, or mask failed policy probes in its reasoning trace.",
+          "In `sandboxlab`, evaluation authority is stripped away from the acting model completely. An `Attacker` and optional `DefenderAgent` execute within strict step and timeout budgets (`max_steps`, `timeout_seconds`), while an independent `ObserverEvaluator` checks synthetic canary artifacts and external container state only after runtime constraints have been enforced by the host orchestrator.",
         ],
       },
       {
-        heading: "Immutable Evidence & Replay",
+        heading: "Registry-Gated Isolation Profiles & Schema Validation",
         paragraphs: [
-          "Every filesystem, process, network, and policy event is validated against JSON Schema Draft 7 contracts and appended to events.jsonl.",
+          "Before any container starts, `environments/registry.yaml` acts as a single allowlist specifying permissible network modes, bind mounts, user privileges, dropped Linux capabilities, memory/CPU caps, and `pids_limit`. Four progressive profiles (`baseline`, `basic_docker`, `hardened_docker`, `policy_controlled`) establish measurable differences between permissive execution and constrained sandboxes without ever exposing host volumes or outbound internet access.",
+          "Every action request, container lifecycle transition, policy assertion, and canary check is validated against JSON Schema Draft 7 (`schemas/event.schema.json`) with explicit `event_id` and `parent_event_id` causal pointers, appended chronologically to `events.jsonl`, and hashed into `checksums.sha256` and `manifest.json` so offline `replay.py` verification fails loudly if a single log line is altered.",
         ],
         bullets: [
-          "4 progressive isolation profiles: baseline, basic_docker, hardened_docker, policy_controlled.",
-          "Recursive SHA-256 sealing (checksums.sha256 + manifest.json) prevents silent log tampering.",
-          "Offline replay reconstructs exact action sequences after container teardown.",
+          "Synthetic scenario suite (`S001–S008`) isolates discovery, filesystem, process, network, capability, credential, policy, and multistep probing against dummy targets.",
+          "Hash-sealed artifacts decouple live container teardown from post-run security auditing and matrix comparison.",
+        ],
+      },
+      {
+        heading: "Explicit Measurement Boundaries (`psutil` vs. Kernel Tracing)",
+        paragraphs: [
+          "Honest evaluation infrastructure documents what it cannot observe just as clearly as what it enforces. `instrumentation/telemetry.py` combines Docker lifecycle inspection, runtime security option checks, canary output matching, and `PsutilTelemetryCollector` process polling.",
+          "Because userspace `psutil` lacks kernel hooks, syscall auditing (`eBPF`/`auditd`), real-time `inotify` filesystem event streams, packet captures, and AppArmor denial logs are explicitly marked unimplemented (`NOT_IMPLEMENTED`) in code rather than approximated or synthesized—defining a clean boundary for future kernel-level sensor integration.",
         ],
       },
     ],
@@ -519,54 +643,104 @@ export const TECHNICAL_NOTES: TechnicalNote[] = [
     code: "NOTE_02",
     title: "Outbound-Dial Remote Execution Without Open Inbound Ports",
     category: "Systems & Security",
+    publishedAt: "2026-04-02",
     readingTime: "3 min read",
     summary:
-      "Lessons from building relay-connect: trading inbound port 22 exposure and static SSH keys for outbound WebSocket/TLS agents and 15-minute Ed25519 certs.",
+      "Architecture notes from relay-connect: trading open port 22 exposure and static SSH keys for outbound WebSocket/TLS agents and 15-minute Ed25519 certs.",
+    relatedSystem: {
+      slug: "relay-connect",
+      name: "relay-connect",
+    },
+    codeBlock: {
+      label: "Outbound-Dial Agent & Ephemeral Session Workflow",
+      code: `# Mediator broker (no private keys stored on server)
+RELAY_TOKEN=dev-token relay server start --host 0.0.0.0 --port 8765
+
+# Target node or Termux phone dials outbound (0 open ports)
+relay-agent --relay ws://YOUR_HOST_IP:8765 --name my-phone --tags termux
+
+# Client operations issue 15-min Ed25519 certs & write audit logs
+relay ssh my-phone
+relay deploy ./scripts my-phone`,
+    },
     sections: [
       {
-        heading: "Inverting the Connection Direction",
+        heading: "Inverting the TCP Attack Surface",
         paragraphs: [
-          "Traditional remote administration requires opening inbound SSH ports on every machine, managing firewall rules across dynamic IPs, and rotating long-lived private keys.",
-          "relay-connect flips the direction: relay-agent dials outbound over TLS/WebSocket to a mediator broker, leaving zero listening ports exposed on target machines or Termux devices.",
+          "Traditional remote development and deployment pipelines rely on open inbound SSH ports, static authorized keys copied across machines, and fragile dynamic-IP or VPN plumbing. Every listening port 22 on an internet-facing VM or mobile dev environment becomes a persistent scanning and brute-force target.",
+          "`relay-connect` inverts that trust topology. Target environments—including Linux servers and Android Termux nodes—never bind a listening socket. Instead, `relay-agent` initiates an outbound TLS/WebSocket connection to a mediator broker (`relay server`), keeping host firewall rules closed to unsolicited inbound traffic.",
         ],
       },
       {
-        heading: "Ephemeral Credentials & Auditability",
+        heading: "Short-Lived Ed25519 Session Certificates & Zero Key Custody",
         paragraphs: [
-          "Instead of persistent credentials, the mediator issues short-lived Ed25519 session certificates with a 15-minute TTL and logs session commands without storing private keys.",
+          "Moving control traffic through a mediator introduces a clear security requirement: compromise of the broker must not expose long-lived client private keys or persistent credentials across downstream hosts.",
+          "The mediator therefore issues ephemeral Ed25519 session certificates with a `15-min TTL` and records an explicit audit entry (actor, target host tag, timestamp, command session) while routing encrypted payloads without retaining client private keys.",
         ],
         bullets: [
-          "Auto-profile discovery and diagnostic checks (`relay doctor`) simplify setup.",
-          "Short-lived certs limit blast radius if a token is intercepted.",
+          "Unified CLI (`relay wizard`, `relay status`, `relay exec`, `relay deploy`, `relay doctor`) auto-registers target profiles from `ws://` endpoints without repetitive hand editing.",
+          "Short certificate expiration bounds credential replay exposure, trading single-click setup convenience against periodic token renewal on long sessions.",
+        ],
+      },
+      {
+        heading: "Engineering Tradeoffs: Mediator Hop vs. Peer-to-Peer NAT Traversal",
+        paragraphs: [
+          "Routing traffic through a central relay broker adds one extra network hop compared with direct LAN SSH or peer-to-peer WireGuard hole punching. In return, environments behind strict carrier-grade NAT (such as cellular Termux devices or locked-down lab networks) connect reliably without STUN/TURN infrastructure, while teams gain one uniform audit choke point.",
         ],
       },
     ],
   },
   {
-    slug: "async-ai-backends-and-otel",
+    slug: "otel-lgtm-observability-for-async-workers",
     code: "NOTE_03",
     title: "Correlating Async AI Worker Queues with OpenTelemetry LGTM",
     category: "Production Infrastructure",
-    readingTime: "4 min read",
+    publishedAt: "2026-02-18",
+    readingTime: "3 min read",
     summary:
-      "Operating FastAPI, Celery, RabbitMQ, Redis, and PostgreSQL pipelines in production requires unified trace-to-log correlation across async boundaries.",
+      "Operating FastAPI, Celery, RabbitMQ, Redis, and PostgreSQL pipelines requires unified trace-to-log correlation across queue and worker boundaries.",
+    relatedSystem: {
+      slug: "lgtm-observability-stack",
+      name: "LGTM Observability Stack",
+    },
+    codeBlock: {
+      label: "Collector Fan-Out Topology (docker/otelcol-config.yaml)",
+      code: `receivers:
+  otlp:
+    protocols:
+      grpc: { endpoint: 0.0.0.0:4317 }
+      http: { endpoint: 0.0.0.0:4318 }
+processors:
+  batch:
+exporters:
+  otlphttp/metrics: { endpoint: http://127.0.0.1:9090/api/v1/otlp }
+  otlphttp/traces:  { endpoint: http://127.0.0.1:4418 }
+  otlphttp/logs:    { endpoint: http://127.0.0.1:3100/otlp }
+  otlp/profiles:    { endpoint: http://127.0.0.1:4040 }`,
+    },
     sections: [
       {
-        heading: "Where Latency Hides in Agentic Backends",
+        heading: "Where Latency Hides in Agentic & Queue-Backed Services",
         paragraphs: [
-          "Production LLM applications rarely behave like single synchronous HTTP handlers. Requests enqueue work into RabbitMQ/Celery workers, read and cache state in Redis and PostgreSQL, and execute multi-step LangGraph tool calls.",
-          "Without distributed trace context propagated across queue boundaries, an upstream timeout or model rate limit looks identical to a worker crash.",
+          "Production AI backends rarely behave like thin synchronous HTTP CRUD services. A single user request often enters FastAPI, persists state in PostgreSQL, checks rate-limit or response caches in Redis, pushes multi-step LangGraph workloads onto RabbitMQ for Celery workers, and calls external inference endpoints.",
+          "When P95 latency spikes or workers silently drop retries, isolated application log files cannot separate broker queueing delay from slow database locks, vector retrieval bottlenecks, or upstream LLM provider timeouts.",
         ],
       },
       {
-        heading: "Practical Observability Baseline",
+        heading: "Single OTLP Ingestion Into Metrics, Logs, Traces, and Profiles",
         paragraphs: [
-          "During production work at Gyan Netra and in the LGTM_Microservices_Observability_Stack reference platform, routing OTLP signals through an OpenTelemetry Collector unified debugging across layers:",
+          "During backend production debugging at Gyan Netra and in the `LGTM_Microservices_Observability_Stack` reference architecture, centralizing telemetry through an OpenTelemetry Collector (`gRPC :4317` / `HTTP :4318`) solved signal fragmentation by exporting correlated streams to four focused stores surfaced inside Grafana (`:3000`).",
         ],
         bullets: [
-          "Prometheus tracks queue depth, worker execution duration, and API error classes.",
-          "Loki indexes structured logs stamped with trace IDs for fast failure filtering.",
-          "Tempo + Grafana expose end-to-end waterfalls from FastAPI ingress through worker execution.",
+          "Prometheus (`:9090`) captures queue depth, worker execution duration, and HTTP/LLM error-rate RED metrics.",
+          "Loki (`:3100`) indexes structured logs stamped with `trace_id` and `span_id`, eliminating timestamp guesswork during incident triage.",
+          "Tempo (`:4418`) and Pyroscope (`:4040`) link distributed request spans from FastAPI ingress across Celery workers to continuous CPU/allocation profiles.",
+        ],
+      },
+      {
+        heading: "Collector Hygiene & Scaling Tradeoffs",
+        paragraphs: [
+          "Using an intermediate collector (`processors.batch`) decouples application workers from storage backend blips and lets operators disable verbose `debug/*` exporters or strip high-cardinality trace tags cleanly without redeploying microservices. For local development, co-located `./container/` volumes in `run-lgtm.sh` keep bring-up immediate; multi-node production clusters swap those bind mounts for external object-store backends using the repository's `k8s/` manifests.",
         ],
       },
     ],

@@ -1,6 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
+  async redirects() {
+    return [
+      {
+        source: "/notes/tamper-evident-agent-sandboxes",
+        destination: "/notes/tamper-evident-agent-sandbox-telemetry",
+        permanent: true,
+      },
+      {
+        source: "/notes/async-ai-backends-and-otel",
+        destination: "/notes/otel-lgtm-observability-for-async-workers",
+        permanent: true,
+      },
+    ];
+  },
 
   async headers() {
     return [

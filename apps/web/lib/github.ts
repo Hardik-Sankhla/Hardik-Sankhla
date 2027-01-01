@@ -1,19 +1,14 @@
-import { PROFILE_DATA } from "../data/portfolio";
+import { PROFILE_DATA } from "../data/portfolio.ts";
 import type {
+  FeaturedRepoSeed,
   GitHubTelemetry,
   LanguageStat,
-  LiveGitHubCommit,
   LiveGitHubRepo,
 } from "./types";
 
 const GITHUB_USER = PROFILE_DATA.identity.handle || "Hardik-Sankhla";
-const EXCLUDED_REPOS = new Set([
-  "test-actions-compare",
-  "undercover",
-  "hermes-workspace-backup-dell-7390",
-]);
 
-type RawGitHubRepo = {
+export type RawGitHubRepo = {
   id: number;
   name: string;
   full_name: string;
@@ -30,70 +25,121 @@ type RawGitHubRepo = {
   topics?: string[];
 };
 
-type RawGitHubCommit = {
-  sha: string;
-  html_url: string;
-  commit: {
-    message: string;
-    author: {
-      date: string;
-    } | null;
-  };
-};
+const CORE_SLUGS = new Set([
+  "relay-connect",
+  "sandboxlab",
+  "hardik-llm-lab",
+  "lgtm_microservices_observability_stack",
+]);
 
 let memoryCache: { expiresAt: number; data: GitHubTelemetry } | null = null;
 const CACHE_TTL_MS = 1000 * 60 * 30;
 
-function buildFallbackTelemetry(authenticated: boolean): GitHubTelemetry {
-  const now = new Date().toISOString();
-  const repositories: LiveGitHubRepo[] = PROFILE_DATA.featuredRepositories.map(
-    (seed, idx) => ({
-      id: 1000 + idx,
-      name: seed.name,
-      fullName: seed.fullName,
-      description: seed.description,
-      htmlUrl: `https://github.com/${seed.fullName}`,
-      language: seed.category.includes("Go")
-        ? "Go"
-        : seed.category.includes("Knowledge")
-          ? "TypeScript"
-          : "Python",
-      stars: 0,
-      forks: 0,
-      createdAt: "2025-01-01T00:00:00Z",
-      pushedAt: now,
-      topics: [],
-      isFeatured: true,
-      category: seed.category,
-    })
+/**
+ * Filter raw GitHub repositories down to the strict curated allowlist,
+ * normalize canonical language & clean descriptions from seeds, and sort
+ * strictly newest-pushed first.
+ */
+export function curateGitHubRepositories(
+  rawRepos: RawGitHubRepo[],
+  curatedSeeds: FeaturedRepoSeed[] = PROFILE_DATA.featuredRepositories
+): LiveGitHubRepo[] {
+  const seedMap = new Map(
+    curatedSeeds.map((seed) => [seed.name.toLowerCase(), seed])
   );
+
+  const curated: LiveGitHubRepo[] = [];
+
+  for (const r of rawRepos) {
+    if (r.private || r.fork || r.archived) {
+      continue;
+    }
+    const seed = seedMap.get(r.name.toLowerCase());
+    if (!seed) {
+      continue;
+    }
+
+    curated.push({
+      id: r.id,
+      name: r.name,
+      fullName: r.full_name,
+      description: seed.description,
+      htmlUrl: r.html_url,
+      language: seed.language || r.language || "Code",
+      stars: r.stargazers_count ?? 0,
+      forks: r.forks_count ?? 0,
+      createdAt: r.created_at,
+      pushedAt: r.pushed_at ?? r.created_at,
+      topics: Array.isArray(r.topics) ? r.topics : [],
+      isFeatured: CORE_SLUGS.has(r.name.toLowerCase()),
+      category: seed.category,
+    });
+  }
+
+  curated.sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt));
+  return curated;
+}
+
+function summarizeLanguages(repositories: LiveGitHubRepo[]): LanguageStat[] {
+  const counts = new Map<string, number>();
+  for (const repo of repositories) {
+    counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .map(([language, count]) => ({ language, count }))
+    .sort((a, b) => b.count - a.count);
+}
+
+function buildFallbackTelemetry(authenticated: boolean): GitHubTelemetry {
+  const fallbackDates: Record<string, string> = {
+    ReadRadar: "2026-12-13T15:57:05Z",
+    "hardik-llm-lab": "2026-10-19T09:37:47Z",
+    sandboxlab: "2026-09-08T09:34:22Z",
+    "base-infrastructure": "2026-07-23T15:44:27Z",
+    "nvidia-nemotron-reasoning": "2026-03-29T18:59:42Z",
+    "relay-connect": "2026-03-29T18:43:24Z",
+    LGTM_Microservices_Observability_Stack: "2026-01-08T03:33:38Z",
+  };
+
+  const repositories: LiveGitHubRepo[] = PROFILE_DATA.featuredRepositories
+    .map((seed, idx) => {
+      const pushed = fallbackDates[seed.name] ?? "2026-01-08T00:00:00Z";
+      return {
+        id: 1000 + idx,
+        name: seed.name,
+        fullName: seed.fullName,
+        description: seed.description,
+        htmlUrl: `https://github.com/${seed.fullName}`,
+        language: seed.language,
+        stars: 0,
+        forks: 0,
+        createdAt: "2025-01-01T00:00:00Z",
+        pushedAt: pushed,
+        topics: [],
+        isFeatured: CORE_SLUGS.has(seed.name.toLowerCase()),
+        category: seed.category,
+      };
+    })
+    .sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt));
 
   return {
     username: GITHUB_USER,
     source: "snapshot-fallback",
     authenticated,
-    fetchedAt: now,
+    fetchedAt: new Date().toISOString(),
     rateLimitRemaining: null,
     publicReposCount: repositories.length,
     totalStars: 0,
-    recentCommitsCount: 0,
-    commitsLast30Days: 0,
-    latestActivity: null,
-    topLanguages: [
-      { language: "Python", count: 4 },
-      { language: "Go", count: 1 },
-      { language: "TypeScript", count: 1 },
-    ],
+    latestActivity: repositories[0]?.pushedAt ?? null,
+    topLanguages: summarizeLanguages(repositories),
     repositories,
-    recentCommits: [],
-    activityCalendar: {},
   };
 }
 
 function buildHeaders(token?: string): HeadersInit {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "Hardik-Sankhla-Portfolio/3.0",
+    "User-Agent": "Hardik-Sankhla-Portfolio/3.1",
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -111,9 +157,6 @@ export async function getGitHubTelemetry(
 
   const token = process.env.GITHUB_TOKEN?.trim() || undefined;
   const headers = buildHeaders(token);
-  const featuredMap = new Map(
-    PROFILE_DATA.featuredRepositories.map((r) => [r.name.toLowerCase(), r])
-  );
 
   try {
     const reposRes = await fetch(
@@ -134,105 +177,8 @@ export async function getGitHubTelemetry(
       rateLimitHeader !== null ? Number.parseInt(rateLimitHeader, 10) : null;
 
     const rawRepos = (await reposRes.json()) as RawGitHubRepo[];
-    const publicOriginal = rawRepos.filter(
-      (r) => !r.fork && !r.private && !r.archived && !EXCLUDED_REPOS.has(r.name)
-    );
-
-    const repositories: LiveGitHubRepo[] = publicOriginal.map((r) => {
-      const seed = featuredMap.get(r.name.toLowerCase());
-      return {
-        id: r.id,
-        name: r.name,
-        fullName: r.full_name,
-        description:
-          r.description || seed?.description || "Engineering repository",
-        htmlUrl: r.html_url,
-        language: r.language,
-        stars: r.stargazers_count ?? 0,
-        forks: r.forks_count ?? 0,
-        createdAt: r.created_at,
-        pushedAt: r.pushed_at ?? r.created_at,
-        topics: Array.isArray(r.topics) ? r.topics : [],
-        isFeatured: Boolean(seed),
-        category: seed?.category,
-      };
-    });
-
-    repositories.sort((a, b) => {
-      if (a.isFeatured !== b.isFeatured) {
-        return a.isFeatured ? -1 : 1;
-      }
-      return Date.parse(b.pushedAt) - Date.parse(a.pushedAt);
-    });
-
-    const langCounts = new Map<string, number>();
-    let totalStars = 0;
-    for (const repo of repositories) {
-      totalStars += repo.stars;
-      if (repo.language) {
-        langCounts.set(repo.language, (langCounts.get(repo.language) ?? 0) + 1);
-      }
-    }
-    const topLanguages: LanguageStat[] = Array.from(langCounts.entries())
-      .map(([language, count]) => ({ language, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 8);
-
-    const commitTargets = [...publicOriginal]
-      .sort(
-        (a, b) =>
-          Date.parse(b.pushed_at ?? b.created_at) -
-          Date.parse(a.pushed_at ?? a.created_at)
-      )
-      .slice(0, 6);
-
-    const commitResponses = await Promise.allSettled(
-      commitTargets.map(async (repo) => {
-        const res = await fetch(
-          `https://api.github.com/repos/${encodeURIComponent(GITHUB_USER)}/${encodeURIComponent(repo.name)}/commits?per_page=20`,
-          {
-            headers,
-            signal: AbortSignal.timeout(4000),
-            next: { revalidate: 3600 },
-          }
-        );
-        if (!res.ok) {
-          return [] as LiveGitHubCommit[];
-        }
-        const items = (await res.json()) as RawGitHubCommit[];
-        return items
-          .filter((c) => Boolean(c.commit?.author?.date))
-          .map((c) => ({
-            sha: c.sha,
-            shortSha: c.sha.slice(0, 7),
-            repo: repo.name,
-            message: c.commit.message.split("\n")[0].slice(0, 120),
-            authorDate: c.commit.author?.date ?? repo.created_at,
-            url: c.html_url,
-          }));
-      })
-    );
-
-    const allCommits: LiveGitHubCommit[] = [];
-    for (const result of commitResponses) {
-      if (result.status === "fulfilled") {
-        allCommits.push(...result.value);
-      }
-    }
-    allCommits.sort(
-      (a, b) => Date.parse(b.authorDate) - Date.parse(a.authorDate)
-    );
-
-    const thirtyDaysAgo = Date.now() - 30 * 86_400_000;
-    const commitsLast30Days = allCommits.filter(
-      (c) => Date.parse(c.authorDate) >= thirtyDaysAgo
-    ).length;
-
-    const activityCalendar: Record<string, number> = {};
-    for (const commit of allCommits) {
-      const day = commit.authorDate.slice(0, 10);
-      activityCalendar[day] = (activityCalendar[day] ?? 0) + 1;
-    }
+    const repositories = curateGitHubRepositories(rawRepos);
+    const totalStars = repositories.reduce((sum, repo) => sum + repo.stars, 0);
 
     const telemetry: GitHubTelemetry = {
       username: GITHUB_USER,
@@ -244,14 +190,9 @@ export async function getGitHubTelemetry(
         : rateLimitRemaining,
       publicReposCount: repositories.length,
       totalStars,
-      recentCommitsCount: allCommits.length,
-      commitsLast30Days,
-      latestActivity:
-        allCommits[0]?.authorDate ?? repositories[0]?.pushedAt ?? null,
-      topLanguages,
+      latestActivity: repositories[0]?.pushedAt ?? null,
+      topLanguages: summarizeLanguages(repositories),
       repositories,
-      recentCommits: allCommits.slice(0, 15),
-      activityCalendar,
     };
 
     memoryCache = {

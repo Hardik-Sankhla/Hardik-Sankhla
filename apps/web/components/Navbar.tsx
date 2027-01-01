@@ -5,16 +5,27 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
+const NAV_LINKS = [
+  { href: "/", label: "Home", match: "/" },
+  { href: "/projects", label: "Systems", match: "/systems" },
+  { href: "/experience", label: "Experience", match: "/experience" },
+  { href: "/notes", label: "Notes", match: "/notes" },
+  { href: "/contact", label: "Contact", match: "/contact" },
+] as const;
+
+function isRouteActive(pathname: string, match: string): boolean {
+  if (match === "/") {
+    return pathname === "/";
+  }
+  if (match === "/systems") {
+    return pathname.startsWith("/systems") || pathname.startsWith("/projects");
+  }
+  return pathname.startsWith(match);
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  const links = [
-    { href: pathname === "/" ? "#systems" : "/projects", label: "Systems", match: "/systems" },
-    { href: "/experience", label: "Experience", match: "/experience" },
-    { href: "/notes", label: "Notes", match: "/notes" },
-    { href: "/contact", label: "Contact", match: "/contact" },
-  ];
+  const pathname = usePathname() ?? "/";
 
   const closeNav = () => setOpen(false);
 
@@ -28,16 +39,14 @@ export default function Navbar() {
 
         <nav aria-label="Primary navigation">
           <ul className="nav-links">
-            {links.map((item) => {
-              const isActive =
-                item.match === "/systems"
-                  ? pathname.startsWith("/systems") || pathname.startsWith("/projects")
-                  : pathname.startsWith(item.match);
+            {NAV_LINKS.map((item) => {
+              const active = isRouteActive(pathname, item.match);
               return (
-                <li key={item.label}>
+                <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={isActive ? "active" : undefined}
+                    className={active ? "active" : undefined}
+                    aria-current={active ? "page" : undefined}
                   >
                     {item.label}
                   </Link>
@@ -66,21 +75,20 @@ export default function Navbar() {
 
       <div id="mobile-nav" className={`mobile-drawer${open ? " open" : ""}`}>
         <div className="container mobile-drawer-inner">
-          <Link href="/" onClick={closeNav}>
-            Home
-          </Link>
-          <Link href="/projects" onClick={closeNav}>
-            Systems
-          </Link>
-          <Link href="/experience" onClick={closeNav}>
-            Experience
-          </Link>
-          <Link href="/notes" onClick={closeNav}>
-            Notes
-          </Link>
-          <Link href="/contact" onClick={closeNav}>
-            Contact
-          </Link>
+          {NAV_LINKS.map((item) => {
+            const active = isRouteActive(pathname, item.match);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={active ? "active" : undefined}
+                aria-current={active ? "page" : undefined}
+                onClick={closeNav}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </header>

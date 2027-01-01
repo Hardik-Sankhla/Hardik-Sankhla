@@ -11,7 +11,10 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Verified Gyan Netra engineering experience, foundational internships, and live GitHub telemetry.",
+    "Gyan Netra engineering experience, foundational training, and curated GitHub telemetry.",
+  alternates: {
+    canonical: "/experience",
+  },
 };
 
 export default async function ExperiencePage() {

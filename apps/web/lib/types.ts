@@ -28,8 +28,7 @@ export type ExperienceEntry = {
   organization: string;
   title: string;
   category: "professional" | "internship" | "training" | "coursework";
-  employmentType: string;
-  payLabel: string;
+  scopeLabel: string;
   startDate: string;
   endDate: string | null;
   periodLabel: string;
@@ -66,6 +65,15 @@ export type FeaturedSystem = {
   problem: string;
   architecture: string[];
   verification: string[];
+  quickStart: {
+    label: string;
+    code: string;
+  };
+  telemetryArtifact: {
+    label: string;
+    code: string;
+  };
+  tradeoffs: string[];
   stack: string[];
   diagram: ArchitectureDiagramSpec;
 };
@@ -83,8 +91,17 @@ export type TechnicalNote = {
   code: string;
   title: string;
   category: string;
-  summary: string;
+  publishedAt: string;
   readingTime: string;
+  summary: string;
+  relatedSystem?: {
+    slug: string;
+    name: string;
+  };
+  codeBlock?: {
+    label: string;
+    code: string;
+  };
   sections: Array<{
     heading: string;
     paragraphs: string[];
@@ -96,6 +113,7 @@ export type FeaturedRepoSeed = {
   name: string;
   fullName: string;
   category: string;
+  language: string;
   description: string;
 };
 
@@ -145,23 +163,14 @@ export type LiveGitHubRepo = {
   fullName: string;
   description: string;
   htmlUrl: string;
-  language: string | null;
+  language: string;
   stars: number;
   forks: number;
   createdAt: string;
   pushedAt: string;
   topics: string[];
   isFeatured: boolean;
-  category?: string;
-};
-
-export type LiveGitHubCommit = {
-  sha: string;
-  shortSha: string;
-  repo: string;
-  message: string;
-  authorDate: string;
-  url: string;
+  category: string;
 };
 
 export type LanguageStat = {
@@ -177,19 +186,7 @@ export type GitHubTelemetry = {
   rateLimitRemaining: number | null;
   publicReposCount: number;
   totalStars: number;
-  recentCommitsCount: number;
-  commitsLast30Days: number;
   latestActivity: string | null;
   topLanguages: LanguageStat[];
   repositories: LiveGitHubRepo[];
-  recentCommits: LiveGitHubCommit[];
-  activityCalendar: Record<string, number>;
-};
-
-export type ElapsedClock = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  totalSeconds: number;
 };

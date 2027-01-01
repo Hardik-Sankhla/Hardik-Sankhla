@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...TECHNICAL_NOTES.map((note) => ({
       url: `${baseUrl}/notes/${note.slug}`,
-      lastModified,
+      lastModified: new Date(note.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),

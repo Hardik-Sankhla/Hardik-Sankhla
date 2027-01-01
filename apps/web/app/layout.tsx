@@ -12,6 +12,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hardik-sankhla.vercel.app"),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "Hardik Sankhla | AI Systems & ML Infrastructure Engineer",
     template: "%s | Hardik Sankhla",
@@ -35,6 +38,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hardik Sankhla | AI Systems & ML Infrastructure Engineer",
+    description:
+      "Evaluation harnesses, isolated agent environments, from-scratch LLM research, and async backend infrastructure.",
+  },
 };
 
 const THEME_INIT = `
@@ -42,7 +51,10 @@ const THEME_INIT = `
   try {
     var saved = localStorage.getItem('hs-theme');
     var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : preferred);
+    var next = saved === 'light' || saved === 'dark' ? saved : preferred;
+    document.documentElement.setAttribute('data-theme', next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#fafaf8' : '#0a0b0d');
   } catch (e) {}
 })();
 `.trim();
@@ -53,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <meta name="theme-color" content="#0a0b0d" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body>
@@ -70,7 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gaId}', { send_page_view: true });
+gtag('config', '${gaId}', { send_page_view: false });
               `.trim()}
             </Script>
             <Analytics gaId={gaId} />

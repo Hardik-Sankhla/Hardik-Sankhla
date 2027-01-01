@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { FEATURED_SYSTEMS, SECONDARY_REPOS } from "../data/portfolio";
+import { FEATURED_SYSTEMS } from "../data/portfolio";
 import ArchitectureDiagram from "./ArchitectureDiagram";
+import { RichText } from "./RichText";
 
 export default function SystemsSection() {
   return (
@@ -12,7 +13,7 @@ export default function SystemsSection() {
             <h2>Verified Open-Source Systems</h2>
           </div>
           <Link href="/projects" className="text-link">
-            Full Repository Index →
+            Full Systems Index →
           </Link>
         </div>
 
@@ -34,21 +35,27 @@ export default function SystemsSection() {
 
               <div className="spec-block">
                 <span className="spec-label">Problem</span>
-                <p className="spec-text">{sys.problem}</p>
+                <p className="spec-text">
+                  <RichText text={sys.problem} />
+                </p>
               </div>
 
               <div className="spec-block">
                 <span className="spec-label">Architecture</span>
                 <ul className="spec-list">
                   {sys.architecture.slice(0, 2).map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>
+                      <RichText text={item} />
+                    </li>
                   ))}
                 </ul>
               </div>
 
               <div className="spec-block">
                 <span className="spec-label">Verification</span>
-                <p className="spec-text">{sys.verification[0]}</p>
+                <p className="spec-text">
+                  <RichText text={sys.verification[0]} />
+                </p>
               </div>
 
               <div className="tag-list">
@@ -74,32 +81,6 @@ export default function SystemsSection() {
               </div>
             </article>
           ))}
-        </div>
-
-        <div style={{ marginTop: 28 }}>
-          <div className="grid-3">
-            {SECONDARY_REPOS.map((repo) => (
-              <div key={repo.name} className="card">
-                <div className="card-head">
-                  <span className="card-code">{repo.language}</span>
-                  <a
-                    href={repo.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-link"
-                  >
-                    Repo ↗
-                  </a>
-                </div>
-                <div>
-                  <h3 className="card-title" style={{ fontSize: "1.05rem" }}>
-                    {repo.name}
-                  </h3>
-                  <p className="card-subtitle">{repo.summary}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

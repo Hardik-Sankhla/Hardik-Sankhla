@@ -1,7 +1,8 @@
 "use client";
 
 import type { ChangeEvent, FormEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { buildMailtoFallback } from "../lib/contact";
 
 const SUBJECT_OPTIONS = [
   "Professional Opportunity",
@@ -22,7 +23,15 @@ type FormState = {
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-export default function ContactForm() {
+type ContactFormProps = {
+  isDeliveryConfigured: boolean;
+  recipientEmail: string;
+};
+
+export default function ContactForm({
+  isDeliveryConfigured,
+  recipientEmail,
+}: ContactFormProps) {
   const [formData, setFormData] = useState<FormState>({
     name: "",
     email: "",
@@ -34,6 +43,23 @@ export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [bannerMessage, setBannerMessage] = useState("");
   const [mailtoFallback, setMailtoFallback] = useState<string | null>(null);
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const subjectRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  const focusFirstInvalid = (errs: Record<string, string>) => {
+    if (errs.name) {
+      nameRef.current?.focus();
+    } else if (errs.email) {
+      emailRef.current?.focus();
+    } else if (errs.subject) {
+      subjectRef.current?.focus();
+    } else if (errs.message) {
+      messageRef.current?.focus();
+    }
+  };
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -49,12 +75,15 @@ export default function ContactForm() {
     }
   };
 
-  const validateClient = (): Record<string, string> => {
+  const validateClient = (requireSenderEmail: boolean): Record<string, string> => {
     const errs: Record<string, string> = {};
     if (formData.name.trim().length < 2) {
       errs.name = "Please enter your name (at least 2 characters).";
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())) {
+    if (
+      requireSenderEmail &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())
+    ) {
       errs.email = "Please enter a valid email address.";
     }
     if (!formData.subject.trim()) {
@@ -73,11 +102,28 @@ export default function ContactForm() {
     setBannerMessage("");
     setMailtoFallback(null);
 
-    const clientErrs = validateClient();
+    const clientErrs = validateClient(isDeliveryConfigured);
     if (Object.keys(clientErrs).length > 0) {
       setFieldErrors(clientErrs);
       setStatus("error");
-      setBannerMessage("Please fix the highlighted fields before sending.");
+      setBannerMessage("Please fix the highlighted fields before continuing.");
+      focusFirstInvalid(clientErrs);
+      return;
+    }
+
+    if (!isDeliveryConfigured) {
+      const mailto = buildMailtoFallback(recipientEmail, {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+      });
+      setStatus("success");
+      setBannerMessage(
+        "Your pre-filled message is ready. Launch your email client below or copy the address directly."
+      );
+      setMailtoFallback(mailto);
+      window.location.href = mailto;
       return;
     }
 
@@ -115,6 +161,7 @@ export default function ContactForm() {
         setStatus("error");
         if (data.errors) {
           setFieldErrors(data.errors);
+          focusFirstInvalid(data.errors);
         }
         setBannerMessage(data.error || "Unable to send message right now.");
         if (data.mailtoUrl) {
@@ -123,7 +170,9 @@ export default function ContactForm() {
       }
     } catch {
       setStatus("error");
-      setBannerMessage("Network error. Please check your connection and try again.");
+      setBannerMessage(
+        "Network error. Check your connection or use direct email."
+      );
     }
   };
 
@@ -145,7 +194,15 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="contact-form-panel" noValidate>
-      {/* Honeypot field: hidden from human users, rejects bots when filled */}
+      {!isDeliveryConfigured ? (
+        <div className="form-banner" role="note">
+          <strong>Direct Email Composer:</strong> Fill out the fields below to
+          open a pre-addressed draft to{" "}
+          <code className="inline-code">{recipientEmail}</code> in your email
+          app.
+        </div>
+      ) : null}
+
       <div className="sr-only-honeypot" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
@@ -165,6 +222,7 @@ export default function ContactForm() {
             Full Name
           </label>
           <input
+            ref={nameRef}
             type="text"
             id="name"
             name="name"
@@ -174,7 +232,7 @@ export default function ContactForm() {
             maxLength={100}
             disabled={status === "submitting"}
             className={`form-input${fieldErrors.name ? " input-error" : ""}`}
-            placeholder="Your full name"
+            placeholder="Your full name…"
             autoComplete="name"
             aria-invalid={Boolean(fieldErrors.name)}
           />
@@ -187,16 +245,19 @@ export default function ContactForm() {
 
         <div className="form-group">
           <label htmlFor="email" className="form-label">
-            Email Address
+            <span>Email Address</span>
+            {!isDeliveryConfigured ? <span>Optional</span> : null}
           </label>
           <input
+            ref={emailRef}
             type="email"
             id="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
-            required
+            required={isDeliveryConfigured}
             maxLength={254}
+            spellCheck={false}
             disabled={status === "submitting"}
             className={`form-input${fieldErrors.email ? " input-error" : ""}`}
             placeholder="your@email.com"
@@ -216,6 +277,7 @@ export default function ContactForm() {
           Subject
         </label>
         <select
+          ref={subjectRef}
           id="subject"
           name="subject"
           value={formData.subject}
@@ -225,7 +287,7 @@ export default function ContactForm() {
           className={`form-select${fieldErrors.subject ? " input-error" : ""}`}
           aria-invalid={Boolean(fieldErrors.subject)}
         >
-          <option value="">Select an inquiry topic</option>
+          <option value="">Select an inquiry topic…</option>
           {SUBJECT_OPTIONS.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -247,6 +309,7 @@ export default function ContactForm() {
           </span>
         </label>
         <textarea
+          ref={messageRef}
           id="message"
           name="message"
           value={formData.message}
@@ -256,7 +319,7 @@ export default function ContactForm() {
           rows={5}
           disabled={status === "submitting"}
           className={`form-textarea${fieldErrors.message ? " input-error" : ""}`}
-          placeholder="Share details on your AI system, architecture problem, or role..."
+          placeholder="Share details on your AI system, architecture problem, or role…"
           aria-invalid={Boolean(fieldErrors.message)}
         />
         {fieldErrors.message ? (
@@ -270,10 +333,11 @@ export default function ContactForm() {
         <div
           className={`form-banner ${status === "success" ? "form-banner-success" : "form-banner-error"}`}
           role="status"
+          aria-live="polite"
         >
           <p>{bannerMessage}</p>
           {mailtoFallback ? (
-            <a href={mailtoFallback} className="btn form-fallback-btn">
+            <a href={mailtoFallback} className="btn btn-sm form-fallback-btn">
               Open Pre-filled Email →
             </a>
           ) : null}
@@ -286,7 +350,11 @@ export default function ContactForm() {
           disabled={status === "submitting"}
           className="btn"
         >
-          {status === "submitting" ? "Sending..." : "Send Message →"}
+          {status === "submitting"
+            ? "Sending…"
+            : isDeliveryConfigured
+              ? "Send Message →"
+              : "Compose Email →"}
         </button>
         <button
           type="button"

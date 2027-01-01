@@ -1,7 +1,6 @@
 import type {
   CareerStatistics,
   DurationBucket,
-  ElapsedClock,
   ExperienceEntry,
   ProjectSummary,
 } from "./types";
@@ -110,7 +109,6 @@ export function getCareerStatistics(
   const internship = summarizeIntervals(internshipIntervals);
   const trainingAndCoursework = summarizeIntervals(trainingIntervals);
 
-  // Career duration excludes training and coursework
   const employmentMerged = mergeIntervals([
     ...professionalIntervals,
     ...internshipIntervals,
@@ -138,7 +136,7 @@ export function getCareerStatistics(
         ? `${professional.years}+ Yrs`
         : `${professional.totalMonths} Mos`;
   } else if (internship.totalMonths > 0) {
-    displayLabel = "Verified Internships";
+    displayLabel = "Applied AI Engineering";
     displayValue = `${String(internship.totalMonths).padStart(2, "0")} Months`;
     displayCompact = `${internship.totalMonths} Mos`;
   }
@@ -164,25 +162,4 @@ export function getCareerStatistics(
       trainingAndCoursework,
     },
   };
-}
-
-/**
- * Compute elapsed wall-clock time since a project/repository ISO timestamp.
- */
-export function calculateElapsedClock(
-  startTimestamp: string,
-  nowMs: number = Date.now()
-): ElapsedClock {
-  const startMs = Date.parse(startTimestamp);
-  if (Number.isNaN(startMs) || nowMs <= startMs) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, totalSeconds: 0 };
-  }
-
-  const totalSeconds = Math.floor((nowMs - startMs) / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return { days, hours, minutes, seconds, totalSeconds };
 }

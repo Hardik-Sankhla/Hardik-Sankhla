@@ -19,6 +19,16 @@ export type ContactValidationResult =
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+export function isContactDeliveryConfigured(
+  env: Record<string, string | undefined> = process.env
+): boolean {
+  return Boolean(
+    env.RESEND_API_KEY?.trim() ||
+      env.WEB3FORMS_ACCESS_KEY?.trim() ||
+      env.CONTACT_WEBHOOK_URL?.trim()
+  );
+}
+
 export function validateContactPayload(
   payload: ContactPayload | null | undefined
 ): ContactValidationResult {
@@ -94,9 +104,8 @@ export function buildMailtoFallback(
   data: ValidatedContact
 ): string {
   const subject = encodeURIComponent(`[Portfolio] ${data.subject}`);
-  const body = encodeURIComponent(
-    `From: ${data.name} (${data.email})\n\n${data.message}`
-  );
+  const senderLine = data.email ? `From: ${data.name} (${data.email})` : `From: ${data.name}`;
+  const body = encodeURIComponent(`${senderLine}\n\n${data.message}`);
   return `mailto:${toEmail}?subject=${subject}&body=${body}`;
 }
 
@@ -120,7 +129,10 @@ export class SlidingWindowLimiter {
 
     if (timestamps.length >= this.maxRequests) {
       const oldest = timestamps[0];
-      const retryAfterSeconds = Math.max(1, Math.ceil((oldest + this.windowMs - nowMs) / 1000));
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil((oldest + this.windowMs - nowMs) / 1000)
+      );
       this.hits.set(key, timestamps);
       return {
         allowed: false,
@@ -132,7 +144,6 @@ export class SlidingWindowLimiter {
     timestamps.push(nowMs);
     this.hits.set(key, timestamps);
 
-    // Opportunistic cleanup so memory remains bounded in long-lived instances
     if (this.hits.size > 500) {
       for (const [k, list] of this.hits.entries()) {
         if (list.every((ts) => ts <= cutoff)) {

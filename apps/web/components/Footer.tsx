@@ -16,7 +16,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Website
+            Bio Site
           </a>
           <a href={identity.githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
@@ -28,6 +28,7 @@ export default function Footer() {
           >
             LinkedIn
           </a>
+          <Link href="/projects">Systems</Link>
           <Link href="/notes">Notes</Link>
           <Link href="/contact">Contact</Link>
         </div>
