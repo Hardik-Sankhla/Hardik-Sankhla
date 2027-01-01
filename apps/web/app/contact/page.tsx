@@ -80,6 +80,15 @@ export default function ContactPage() {
                     <span className="contact-v">linkedin.com/in/hardik-sankhla ↗</span>
                   </a>
                   <a
+                    href={identity.personalSiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-item"
+                  >
+                    <span className="contact-k">WEBSITE</span>
+                    <span className="contact-v">hardik-sankhla.github.io/Hardik-Sankhla ↗</span>
+                  </a>
+                  <a
                     href={identity.portfolioUrl}
                     target="_blank"
                     rel="noopener noreferrer"

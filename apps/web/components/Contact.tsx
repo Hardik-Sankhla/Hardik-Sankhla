@@ -38,6 +38,15 @@ export default function Contact() {
                 <span className="contact-v">{identity.email}</span>
               </a>
               <a
+                href={identity.personalSiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item"
+              >
+                <span className="contact-k">WEBSITE</span>
+                <span className="contact-v">hardik-sankhla.github.io/Hardik-Sankhla ↗</span>
+              </a>
+              <a
                 href={identity.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"

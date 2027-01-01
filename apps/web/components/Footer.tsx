@@ -11,6 +11,13 @@ export default function Footer() {
           {identity.name} · {identity.location} · © 2027
         </span>
         <div className="footer-links">
+          <a
+            href={identity.personalSiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Website
+          </a>
           <a href={identity.githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>

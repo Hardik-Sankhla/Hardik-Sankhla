@@ -8,6 +8,7 @@ export type ProfileIdentity = {
   timezone: string;
   email: string;
   portfolioUrl: string;
+  personalSiteUrl: string;
   githubUrl: string;
   linkedinUrl: string;
   summary: string;

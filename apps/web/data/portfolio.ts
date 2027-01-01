@@ -19,6 +19,7 @@ export const PROFILE_DATA: ProfileData = {
     timezone: "UTC+5:30",
     email: "datascientist.hardiksankhla@gmail.com",
     portfolioUrl: "https://hardik-sankhla.vercel.app",
+    personalSiteUrl: "https://hardik-sankhla.github.io/Hardik-Sankhla/",
     githubUrl: "https://github.com/Hardik-Sankhla",
     linkedinUrl: "https://www.linkedin.com/in/hardik-sankhla/",
     summary:
