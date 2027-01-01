@@ -419,7 +419,7 @@ event_types: ["network_policy_asserted", "canary_verification", "validated_actio
           sublabel: "events.jsonl · SHA-256",
         },
       ],
-      edgeLabels: ["action budget", "canary telemetry"],
+      edgeLabels: ["action budget", "canary audit"],
     },
   },
   {
@@ -547,7 +547,7 @@ exporters:
           sublabel: "Prom · Loki · Tempo",
         },
       ],
-      edgeLabels: ["OTLP ingest", "correlated query"],
+      edgeLabels: ["OTLP ingest", "LGTM query"],
     },
   },
 ];
