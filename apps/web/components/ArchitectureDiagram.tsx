@@ -22,7 +22,18 @@ export default function ArchitectureDiagram({
         {nodes.map((node, idx) => (
           <div key={node.code} className="pipeline-step">
             <div className="pipeline-node">
-              <span className="pipeline-code">{node.code}</span>
+              <div className="pipeline-node-top">
+                <span className="pipeline-code">{node.code}</span>
+                {idx < nodes.length - 1 ? (
+                  <span className="pipeline-step-idx" aria-hidden="true">
+                    0{idx + 1} → 0{idx + 2}
+                  </span>
+                ) : (
+                  <span className="pipeline-step-idx" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                )}
+              </div>
               <span className="pipeline-title">{node.label}</span>
               <span className="pipeline-sub">{node.sublabel}</span>
             </div>

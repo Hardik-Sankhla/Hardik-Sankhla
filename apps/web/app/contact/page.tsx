@@ -100,7 +100,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="contact-item"
                   >
-                    <span className="contact-k">ENGINEERING PORTFOLIO</span>
+                    <span className="contact-k">PORTFOLIO</span>
                     <span className="contact-v">hardik-sankhla.vercel.app</span>
                   </a>
                   <a
@@ -109,7 +109,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="contact-item"
                   >
-                    <span className="contact-k">MINIMAL BIO SITE</span>
+                    <span className="contact-k">BIO SITE</span>
                     <span className="contact-v">
                       hardik-sankhla.github.io/Hardik-Sankhla ↗
                     </span>
