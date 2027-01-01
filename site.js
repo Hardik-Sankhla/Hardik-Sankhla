@@ -1,6 +1,5 @@
 (function () {
   var THEME_KEY = "hs-gp-theme";
-  var PET_KEY = "hs-gp-pet";
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -32,17 +31,19 @@
     var mode = "candid";
     var toggle = function () {
       mode = mode === "candid" ? "studio" : "candid";
-      img.style.opacity = "0.65";
+      img.style.opacity = "0.6";
       window.setTimeout(function () {
         if (mode === "candid") {
           img.src = "./assets/hardik-candid.jpg";
           img.alt = "Hardik Sankhla holding a paintball marker outdoors in warm sunlight";
+          img.classList.remove("studio-fit");
           caption.textContent = "jodhpur · off-duty";
           swapBtn.textContent = "studio";
         } else {
           img.src = "./assets/hardik.jpg";
           img.alt = "Hardik Sankhla studio portrait";
-          caption.textContent = "studio · on-duty";
+          img.classList.add("studio-fit");
+          caption.textContent = "studio · portrait";
           swapBtn.textContent = "candid";
         }
         img.style.opacity = "1";
@@ -97,99 +98,8 @@
     items.forEach(function (el, idx) {
       window.setTimeout(function () {
         el.classList.add("show");
-      }, idx * 85);
+      }, idx * 80);
     });
-  }
-
-  function initPixelCompanion() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.innerWidth < 640) return;
-
-    var enabled = true;
-    try {
-      enabled = localStorage.getItem(PET_KEY) !== "off";
-    } catch (e) {}
-
-    var pet = document.createElement("div");
-    pet.id = "hs-pet";
-    pet.className = "hs-pet sleeping" + (enabled ? "" : " hidden");
-    pet.setAttribute("aria-hidden", "true");
-    pet.innerHTML =
-      '<span class="hs-pet-zzz">zZ</span>' +
-      '<svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges">' +
-      '<rect x="3" y="2" width="2" height="3" fill="var(--text-strong)"/>' +
-      '<rect x="11" y="2" width="2" height="3" fill="var(--text-strong)"/>' +
-      '<rect x="3" y="4" width="10" height="7" fill="var(--text-strong)"/>' +
-      '<rect x="4" y="6" width="2" height="2" fill="var(--bg)"/>' +
-      '<rect x="10" y="6" width="2" height="2" fill="var(--bg)"/>' +
-      '<rect x="7" y="8" width="2" height="1" fill="var(--accent)"/>' +
-      '<rect x="4" y="11" width="8" height="3" fill="var(--text-strong)"/>' +
-      '<rect x="4" y="14" width="2" height="1" fill="var(--text-strong)"/>' +
-      '<rect x="10" y="14" width="2" height="1" fill="var(--text-strong)"/>' +
-      '<rect x="12" y="10" width="3" height="2" fill="var(--text-strong)"/>' +
-      "</svg>";
-    document.body.appendChild(pet);
-
-    var toggleBtn = document.querySelector("[data-toggle-pet]");
-    var updateBtnLabel = function () {
-      if (toggleBtn) {
-        toggleBtn.textContent = enabled ? "pet: on" : "pet: off";
-      }
-    };
-    updateBtnLabel();
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", function () {
-        enabled = !enabled;
-        try {
-          localStorage.setItem(PET_KEY, enabled ? "on" : "off");
-        } catch (e) {}
-        pet.classList.toggle("hidden", !enabled);
-        updateBtnLabel();
-      });
-    }
-
-    var x = Math.min(window.innerWidth * 0.48, 520);
-    var y = 260;
-    var tx = x;
-    var ty = y;
-    var lastMove = Date.now();
-    pet.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-
-    window.addEventListener(
-      "mousemove",
-      function (e) {
-        tx = e.clientX - 14;
-        ty = e.clientY + 26;
-        lastMove = Date.now();
-      },
-      { passive: true }
-    );
-
-    function tick() {
-      if (enabled) {
-        var dx = tx - x;
-        var dy = ty - y;
-        var dist = Math.hypot(dx, dy);
-        if (dist > 6) {
-          var step = Math.min(2.1, dist * 0.08);
-          x += (dx / dist) * step;
-          y += (dy / dist) * step;
-          pet.classList.add("walking");
-          pet.classList.remove("sleeping");
-        } else {
-          pet.classList.remove("walking");
-          if (Date.now() - lastMove > 1800) {
-            pet.classList.add("sleeping");
-          }
-        }
-        pet.style.transform =
-          "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-      }
-      window.requestAnimationFrame(tick);
-    }
-
-    window.requestAnimationFrame(tick);
   }
 
   function initCommandPalette() {
@@ -313,7 +223,6 @@
     initScrollAndTop();
     initCopyEmail();
     initAnimate();
-    initPixelCompanion();
     initCommandPalette();
   });
 })();

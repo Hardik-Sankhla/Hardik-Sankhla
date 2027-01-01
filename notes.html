@@ -23,29 +23,33 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="./index.html">Hardik Sankhla</a>
+        <div class="brand-group">
+          <a class="brand-link" href="./index.html">
+            <span class="brand-badge">HS</span>
+            <span>Hardik Sankhla</span>
+          </a>
+          <span class="location-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>jodhpur, in</span>
+          </span>
+        </div>
+
         <nav class="nav-right" aria-label="Primary navigation">
           <a class="nav-link" href="./projects.html">Projects</a>
-          <span class="nav-sep">/</span>
           <a class="nav-link active" href="./notes.html">Notes</a>
-          <span class="nav-sep">/</span>
           <a class="nav-link" href="https://hardik-sankhla.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <button id="cmd-open" class="cmd-trigger" type="button" title="Quick jump (Press /)" aria-label="Open quick jump menu">&gt;_</button>
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle dark and light theme"
-            title="Toggle theme"
-          >
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-          </button>
+          <div class="nav-controls">
+            <button id="cmd-open" class="cmd-trigger" type="button" title="Quick jump (Press /)" aria-label="Open quick jump menu">&gt;_</button>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+          </div>
         </nav>
       </div>
     </header>
@@ -63,7 +67,7 @@
         </div>
 
         <section class="section-block animate" style="margin-top: 28px;">
-          <h1 class="section-title" style="font-size: 1.5rem;">notes</h1>
+          <h1 class="section-title" style="font-size: 1.45rem;">Technical Notes</h1>
 
           <div class="year-group">
             <h2 class="year-label">2026</h2>
@@ -114,19 +118,18 @@
 
     <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
       <span>↑</span>
-      <span>Back to top</span>
+      <span>top</span>
     </button>
 
     <footer class="site-footer">
-      <div class="container footer-wrap">
+      <div class="container">
         <div class="footer-row">
-          <span>© 2027 | Hardik Sankhla</span>
+          <span>Hardik Sankhla · Jodhpur, India</span>
           <div class="footer-links">
             <a href="https://github.com/Hardik-Sankhla" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/hardik-sankhla/" target="_blank" rel="noopener noreferrer">linkedin</a>
             <a href="mailto:datascientist.hardiksankhla@gmail.com">email</a>
             <button type="button" class="footer-action-btn" data-copy-email="datascientist.hardiksankhla@gmail.com">copy email</button>
-            <button type="button" class="footer-action-btn" data-toggle-pet>pet: on</button>
           </div>
         </div>
       </div>
